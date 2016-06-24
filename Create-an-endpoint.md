@@ -5,6 +5,7 @@ This is an example of how you add a new data endpoint to the API. I will use the
  - Make sure there is an unique index
  - Add indexes to sortable and filterable columns
  - Full text fields need ts-vector
+ - If your table or view has dependencies on another table, add that to webservices/flow.py
  - [example file](https://github.com/18F/openFEC/blob/ed51a68a7f3084efeb52e1c469b852a321daca32/data/sql_updates/rad_analyst.sql)
 
 ### Make model
