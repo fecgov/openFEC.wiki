@@ -14,7 +14,7 @@ Save your file and update the service:
 
 Restage or redeploy for changes to take effect. Restating can cause downtime so redeploy if you can.
 
-confirm changes took
+Confirm changes took with
 >     cf env api
 
 
