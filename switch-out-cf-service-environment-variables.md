@@ -17,4 +17,4 @@ Restage or redeploy for changes to take effect. Restating can cause downtime so 
 Confirm changes took with
 >     cf env api
 
-
+Delete feaure.env.json and make sure you never check this file into version control.
