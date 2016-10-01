@@ -63,9 +63,9 @@ Once the `vacuum` operation is done and the two checks are performed, you are re
 
 In the Amazon RDS console, find the database instance that you would like to upgrade.  Open the details by clicking on the drop down arrow at the left of the instance name and a small pane will appear with three buttons on the bottom.  Click on the `Instance Actions` button to open a menu and then click on `Modify Instance` in it.
 
-A new screen will open and the very first option listed is the PostgreSQL version.  Click in the menu to select the new version you want to upgrade to, and a few other options further down in the form should automatically adjust to account for the selected version (`option group` and/or `default parameter group` I believe).  Scroll down to the bottom and check the `Apply Immediately` checkbox.  Now click on the `Modify` button at the very bottom.
+A new screen will open and the very first option listed is the PostgreSQL version.  Click in the menu to select the new version you want to upgrade to, and a few other options further down in the form should automatically adjust to account for the selected version (`option group` and/or `default parameter group` I believe).  Scroll down to the bottom and check the `Apply Immediately` checkbox.  Now click on the `Modify Instance` button at the very bottom.
 
-You'll be taken to a confirmation page, so take one more look to make sure everything is correct and then click on the `Confirm` button.  This will start the upgrade process immediately.
+You'll be taken to a confirmation page, so take one more look to make sure everything is correct and then click on the `Modify Instance` button.  This will start the upgrade process immediately.
 
 # Known caveats
 
