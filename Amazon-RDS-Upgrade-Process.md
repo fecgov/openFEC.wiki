@@ -67,10 +67,12 @@ A new screen will open and the very first option listed is the PostgreSQL versio
 
 You'll be taken to a confirmation page, so take one more look to make sure everything is correct and then click on the `Modify Instance` button.  This will start the upgrade process immediately.
 
+## Final steps after a major version upgrade
+
+If you just finished performing a **major** version upgrade, you will need to reboot the database instance one more time to have the parameter group be in sync with the new version configuration.
+
 # Known caveats
 
 1. If you have read replicas associated with any source/parent database, you can only perform **minor** upgrades with them.  **Major** upgrades require you to delete and recreate them.  Furthermore, you must also upgrade them first before you can upgrade the source/parent database.  RDS will inform you of this if you try to upgrade the source/parent first.
 
 2. If you have database traffic going to a read replica, you will want to shut it off and have all traffic go back to the source/parent database first before starting the upgrade.  Unlike the source/parent upgrade, it seems that the read replica is taken completely offline and/or becomes out of sync for the duration of the process.  Once the upgrade is complete, then you can return traffic to it and being working on the source/parent database.
-
-3. After performing a **major** upgrade, you will need to reboot the database instance once more to have the parameter group be in sync with the new version.
