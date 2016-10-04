@@ -7,7 +7,7 @@ This page describes the process for upgrading our Amazon RDS instances to a new 
 3. Performing the upgrade
 4. Known caveats
 
-For more information, you can also read about PostgreSQL upgrades in the [Amazon RDS documentation](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.PostgreSQL).
+For more information, you can also read about PostgreSQL upgrades in the [Amazon RDS documentation](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.PostgreSQL) and the [PostgreSQL Documentation](https://www.postgresql.org/docs/9.5/static/pgupgrade.html).
 
 There is also a GitHub issue in this repo that has some conversation [around this process](https://github.com/18F/openFEC/issues/1897).
 
