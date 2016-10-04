@@ -1,6 +1,6 @@
 # Overview
 
-This page describes the process for creating a replica in Amazon RDS.  For the purposes of the FEC project, we make use of a read replica(s) for managing all of our read traffic so that the source/parent databases can be free for updates at any time.  Due to the fact that we use PostgreSQL, our read replicas also make use of streaming replication via write-ahead logs (WALs).  We'll cover the following:
+This page describes the process for creating a replica in Amazon RDS.  For the purposes of the FEC project, we make use of a read replica(s) for managing all of our read traffic so that the source/parent databases can be free for updates at any time.  Due to the fact that we use PostgreSQL, our read replicas also make use of [streaming replication via write-ahead logs (WALs)](https://www.postgresql.org/docs/9.5/static/warm-standby.html#STREAMING-REPLICATION).  We'll cover the following:
 
 1. Preparing for a read replica
 2. Creating the read replica
