@@ -11,6 +11,8 @@ For more information, you can also read about PostgreSQL upgrades in the [Amazon
 
 There is also a GitHub issue in this repo that has some conversation [around this process](https://github.com/18F/openFEC/issues/1897).
 
+At this point in time, Amazon RDS currently only supports PostgreSQL up to version `9.5.4`, but PostgreSQL `9.6` is the latest stable release.  We are currently running on `9.5.4` in Amazon RDS for all of our instances.
+
 # Major vs. minor upgrades
 
 ## Major upgrades
