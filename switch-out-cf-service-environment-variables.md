@@ -18,4 +18,4 @@ Restage or redeploy for changes to take effect. Restaging can cause downtime so 
 Confirm changes took with
 >     cf env api
 
-Delete `feature.env.jso`n and *make sure you never check this file into version control.*
+Delete `feature.env.json` and *make sure you never check this file into version control.*
