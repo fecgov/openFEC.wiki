@@ -65,3 +65,9 @@ Set up bucket as a website
 Website will be accessible through this URL construct
 
 `http://<bucket_name>.s3-website-<region>.amazonaws.com/`
+
+##Other useful sources
+
+- https://federalist-docs.18f.gov/pages/how-federalist-works/cloud-gov-setup/#provisioning-an-s3-bucket
+- https://cloud.gov/docs/services/s3/#allowing-web-access-from-external-applications
+- https://cloud.gov/docs/services/s3/
