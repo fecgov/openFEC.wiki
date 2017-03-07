@@ -25,14 +25,19 @@ Return JSON of keys
 `cf service-key <service_name> <my_service_key>`
 
 Set up credentials locally to login
-    ```export AWS_ACCESS_KEY_ID='insert_key_id'
-    export AWS_SECRET_ACCESS_KEY='insert_secret_access_key'
-    export BUCKET_NAME='insert_bucket_name'
-    export AWS_DEFAULT_REGION='insert_region'```
+
+
+```
+export AWS_ACCESS_KEY_ID='insert_key_id
+export AWS_SECRET_ACCESS_KEY='insert_secret_access_key'
+export BUCKET_NAME='insert_bucket_name'
+export AWS_DEFAULT_REGION='insert_region'
+```
 
 Adjust CORS AllowedOrigins to known locations. In this case, we are opening up GET in order to allow anyone to view the website.
 
-```cat << EOF > cors.json
+```
+cat << EOF > cors.json
 {
   "CORSRules": [
     {
@@ -42,7 +47,8 @@ Adjust CORS AllowedOrigins to known locations. In this case, we are opening up G
       "ExposeHeaders": ["ETag"]
     }
   ]
-}```
+}
+```
 
 Upload the CORS policy to the bucket
 
