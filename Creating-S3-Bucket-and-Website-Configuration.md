@@ -59,7 +59,8 @@ Upload files
 `aws s3 cp <local_file_location> s3://${BUCKET_NAME}/`
 
 Set up bucket as a website
-aws s3 website s3://${BUCKET_NAME}/ --region us-gov-west-1 --index-document index.html --error-document error.html
+
+`aws s3 website s3://${BUCKET_NAME}/ --region us-gov-west-1 --index-document index.html --error-document error.html`
 
 Website will be accessible through this URL construct
 
