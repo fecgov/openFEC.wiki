@@ -8,13 +8,13 @@ Target space
 
 `cf target -s <space_name>`
 
-Create public bucket
-
-`cf create-service s3 basic-public <service_name>`
-
 Setting space permissions
 
 `cf set-space-role <email> <org> <space> <app_space_role>` 
+
+Create public bucket
+
+`cf create-service s3 basic-public <service_name>`
 
 Create service keys
 
@@ -37,7 +37,6 @@ export AWS_DEFAULT_REGION='insert_region'
 Adjust CORS AllowedOrigins to known locations. In this case, we are opening up GET in order to allow anyone to view the website.
 
 ```
-cat << EOF > cors.json
 {
   "CORSRules": [
     {
@@ -52,7 +51,7 @@ cat << EOF > cors.json
 
 Upload the CORS policy to the bucket
 
-`aws s3api put-bucket-cors --bucket $BUCKET_NAME --cors-configuration <cors_file_location>`
+`aws s3api put-bucket-cors --bucket $BUCKET_NAME --cors-configuration file://<cors_file_location>`
 
 Upload files
 
