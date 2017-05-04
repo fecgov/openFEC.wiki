@@ -34,7 +34,11 @@ export BUCKET_NAME='insert_bucket_name'
 export AWS_DEFAULT_REGION='insert_region'
 ```
 
-Adjust CORS AllowedOrigins to known locations. In this case, we are opening up GET in order to allow anyone to view the website.
+Download the CORS policy from the bucket to local
+
+`aws s3api put-bucket-cors --bucket $BUCKET_NAME --cors-configuration file://cors.json`
+
+Adjust the downloaded CORS AllowedOrigins to known locations. In this case, we are opening up GET in order to allow anyone to view the website.
 
 ```
 {
@@ -49,13 +53,9 @@ Adjust CORS AllowedOrigins to known locations. In this case, we are opening up G
 }
 ```
 
-Upload the CORS policy to the bucket
-
-`aws s3api put-bucket-cors --bucket $BUCKET_NAME --cors-configuration file://<cors_file_location>`
-
 Upload files
 
-`aws s3 cp <local_file_location> s3://${BUCKET_NAME}/`
+`aws s3 cp cors.json s3://${BUCKET_NAME}/`
 
 Set up bucket as a website
 
