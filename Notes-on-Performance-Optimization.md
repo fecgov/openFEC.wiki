@@ -2,7 +2,7 @@
 
 Despite the considerable size of this data set, we have found that it is possible to serve all required queries in an acceptable timeframe (~ < 500 ms) with proper indexing and query construction. 
 
-The full results are written up in [the issue](https://github.com/18F/openFEC/issues/2373), but the methods and conclusions are repeated below.
+The full results are written up in [the issue](https://github.com/18F/openFEC/issues/2373), but the methods and conclusions are summarized below.
 
 ## Methods
 This task was originally tasked as evaluating elastic search for this purpose, and the first step towards that was to find a use case that "broke" postgresql, then the next step would be to see if ES can success for that use case. But, I could never find a use case that broke postgresql once proper indexes were in place. The process to track down & improve performance is to use EXPLAIN or EXPLAIN ANALYZE and see if a table scan is being performed, and if so what clause was leading to that. Postgresql is very mature and supports many complex index patterns for most complex queries, you're better off assuming that if your query is only returning, say, 100 rows of data, there should be a way to define an index that will return that data very quickly. Keep googling! For example, we found that queries slowed down when adding an ORDER BY clause on a column different from that being queried, but some googling pointed to common table expressions and multicolumn indexes being potential solutions (CTEs didn't work but multicolumn indexes did). 
