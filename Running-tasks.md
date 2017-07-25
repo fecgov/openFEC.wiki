@@ -1,6 +1,14 @@
 ## Short tasks
 
-If you have a short task that takes less than a day, use [cf tasks](https://docs.cloudfoundry.org/devguide/using-tasks.html) This is good because it cleans up after its self and uses the code that is already deployed there. Tasks will be interrupted if the apps are redeployed. (We redeploy apps daily.)
+If you have a short task that takes less than a day, use [cf tasks](https://docs.cloudfoundry.org/devguide/using-tasks.html) This is good because it cleans up after its self and uses the code that is already deployed there. Tasks will be interrupted if the apps are redeployed. We redeploy apps daily on prod and dev redeploys when something is merged into the develop branch and tests succeed. 
+
+Select the desired environment and then: 
+
+``$ cf run-task APP-NAME "TASK" --name TASK-NAME``
+
+You can check on your task with:
+
+``$ cf tasks APP-NAME``
 
 ## Long tasks
 
