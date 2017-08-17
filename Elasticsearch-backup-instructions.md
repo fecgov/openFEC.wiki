@@ -1,0 +1,87 @@
+These are the instructions to backup and restore data for the legal API.
+
+Look at the [official docs elastic search on cloud.gov](for https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
+
+## Set up instructions
+
+Set up a service key or, you can set up the variables locally. You will need following variables: 
+
+```
+export es_hostname=""
+export es_port=""
+export es_username=""
+export es_password=""
+
+export s3_region=""
+export s3_bucket=""
+export s3_access_key=""
+export s3_secret_key=""
+```
+
+You can get the elastic search variables with 
+`cf env api`
+You can get the s3 variables with
+`cf env cms`
+You will want to use the *cms backup bucket* in the environment this is our private bucket for backups. 
+
+Make sure you are not running elasticsearch locally, or you will get an `address already in use` error.
+
+After confirming are in the right environment, you are ready to open a connection to elasticsearch via ssh by running:
+```
+cf ssh api -L "9200:${es_hostname}:${es_port}"
+```
+Keep open this ssh session in a tab.
+
+If this is the first time doing this or things were not set up with service keys, you will want to create a repository for elasticsearch this will allow elasticsearch to connect to the bucket. 
+
+In another tab run the following command:
+```
+curl -X PUT -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_repository" -d @<(cat <<EOF
+{
+  "type": "s3",
+  "settings": {
+    "bucket": "${s3_bucket}",
+    "region": "${s3_region}",
+    "access_key": "${s3_access_key}",
+    "secret_key": "${s3_secret_key}"
+  }
+}
+EOF
+)
+```
+
+## Create a backup
+
+After you set up your environment, and have the ssh session going, in a new tab create the snapshot that you can use as a backup with:
+```
+curl -X PUT -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_repository/my_s3_snapshot"
+```
+
+
+##  Restore from a backup
+### Delete existing
+
+[Vraj can you add docs this?]
+
+
+### Restore from backup
+You can restore from backup after you set up your environment, have a backup, and have the ssh session going. In a new tab, run:
+```
+curl -X POST -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_repository/my_s3_snapshot/_restore" -d '{"indices": "docs"}'
+```
+
+You can check the status of the snapshot for errors with:
+```
+curl -X GET -u "${es_username}:${es_password}"  "localhost:9200/_snapshot/_status"
+```
+
+Next you can check the result in the ssh session by looking up the uri with `env` in your ssh session and running:
+```
+curl <uri>/docs/_count
+```
+You will get an `all shards failed` error while the process is loading, but should be fine after it loads. 
+
+Once that looks good check the data on the website. 
+
+Here is the more documentation on elasticsearch snapshots:
+https://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-snapshots.html
