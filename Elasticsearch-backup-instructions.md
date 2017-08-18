@@ -59,9 +59,11 @@ curl -X PUT -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_r
 
 
 ##  Restore from a backup
-### Delete existing
-
-[Vraj can you add docs this?]
+### Delete existing index
+The existing index can be delete using:
+```
+python manage.py delete_index
+```
 
 
 ### Restore from backup
