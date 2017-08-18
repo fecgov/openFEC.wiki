@@ -34,7 +34,7 @@ Keep open this ssh session in a tab.
 
 If this is the first time doing this or things were not set up with service keys, you will want to create a repository for elasticsearch this will allow elasticsearch to connect to the bucket. 
 
-In another tab run the following command:
+In another tab run the following command replace "my" with legal or eregs depending on which elasticsearch instance you are backing up:
 ```
 curl -X PUT -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_repository" -d @<(cat <<EOF
 {
