@@ -12,10 +12,9 @@ Then edit the file remove everything but the value of the credentials dictionary
 Save your file and update the service:
 >     cf uups fec-creds-feature -p ./feature.env.json
 
-
-Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can.
-
 Confirm changes took with
 >     cf env api
+
+Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can.
 
 Delete `feature.env.json` and *make sure you never check this file into version control.*
