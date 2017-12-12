@@ -3,7 +3,7 @@ For things like what RDS, or api url an app points to we use a cf-service to saf
 First dump the environment into a file
 >     cf env api > dev.env.json
 
-Find the "user-provided" dictionary, and find the "credentials" dictionary within it. Then, edit the file remove everything but the value of the value of the "credentials" dictionary.  so your file looks like:
+Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Then, edit the file remove everything but the value of the value of the "credentials" dictionary.  so your file looks like:
 >     {
 >          'secret_1': 'super-secret-password',
 >          'secret_2': 'route-to-something'
