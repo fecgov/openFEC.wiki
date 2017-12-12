@@ -17,7 +17,7 @@ Save your file and update the service:
 Confirm changes took with
 >     cf env api
 
-Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can.
+Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can. No need to redeploy if removing variables no longer in use.
 
 >     rm dev.env.json
 
