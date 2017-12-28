@@ -28,10 +28,10 @@ Set up credentials locally to login
 
 
 ```
-export AWS_ACCESS_KEY_ID='insert_key_id
-export AWS_SECRET_ACCESS_KEY='insert_secret_access_key'
-export BUCKET_NAME='insert_bucket_name'
-export AWS_DEFAULT_REGION='insert_region'
+export AWS_ACCESS_KEY_ID="<insert_key_id_here>"
+export AWS_SECRET_ACCESS_KEY="<insert_secret_access_key_here>"
+export BUCKET_NAME="insert_bucket_name"
+export AWS_DEFAULT_REGION="insert_region"
 ```
 
 Download the CORS policy from the bucket to local
