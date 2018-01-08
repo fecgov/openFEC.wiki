@@ -22,7 +22,7 @@ You can get the elastic search variables with
 `cf env api`
 You can get the s3 variables with
 `cf env cms`
-You will want to use the *cms backup bucket* in the environment this is our private bucket for backups. 
+You will want to use the *cms backup bucket* in the environment - this is our private bucket for backups. (Hint: look for vars starting with `CMS_`)
 
 Make sure you are not running elasticsearch locally, or you will get an `address already in use` error.
 
