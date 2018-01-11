@@ -62,7 +62,7 @@ curl -X PUT -u "${es_username}:${es_password}" "localhost:9200/_snapshot/my_s3_r
 ### Delete existing index
 The existing index can be delete using:
 ```
-python manage.py delete_index
+python manage.py delete_docs_index
 ```
 
 
@@ -82,6 +82,12 @@ Next you can check the result in the ssh session by looking up the uri with `env
 curl <uri>/docs/_count
 ```
 You will get an `all shards failed` error while the process is loading, but should be fine after it loads. 
+
+You will also need to reload current MURs and AO's in the likely case that any have been published or updated since the backup:
+
+```
+python manage.py refresh_current_legal_docs_zero_downtime
+```
 
 Once that looks good check the data on the website. 
 
