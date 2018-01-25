@@ -1,6 +1,6 @@
 These are the instructions to backup and restore data for the legal API.
 
-Look at the [official docs elastic search on cloud.gov](for https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
+Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
 
 ## Set up instructions
 
