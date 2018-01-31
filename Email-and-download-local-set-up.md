@@ -14,11 +14,13 @@ celery beat --app webservices.tasks
 
 Before running the worker. Make sure you have the needed passwords. Look at cf env to get the passwords. You will need to export all the vars locally. Keep in mind you will delete the download bucket if you give it the AWS info, so if you are not testing that aspect of the code you might just want to comment it out. 
 
-vars that need to be set to test email:
+var that needs to be set to test slack and nightly refresh:
 ```
-FEC_EMAIL_RECIPIENTS
-FEC_EMAIL_SENDER
-
+SLACK_HOOK
+```
+var that needs to be set to test nightly refresh:
+```
+NEW_RELIC_APP_NAME
 ```
 vars that need to be set to test download:
 ```
