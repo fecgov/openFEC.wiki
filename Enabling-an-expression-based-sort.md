@@ -65,4 +65,4 @@ If we were going to enable sorting by expression for another column, we would ad
 
 The sorting and paging code takes care of all of the rest for us, including supporting which direction to sort in.  With this property and mapping in place, the expression will be used in the `ORDER BY` clause, and the `ORDER BY` clause in turn will make use of the index setup for the expression.
 
-If you are interested in seeing the full implementation of how this is supporting, [PR #2905](https://github.com/18F/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
+If you are interested in seeing the full implementation of how this is constructed, [PR #2905](https://github.com/18F/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
