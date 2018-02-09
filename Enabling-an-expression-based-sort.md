@@ -9,7 +9,7 @@ There are two steps for accomplishing this:
 * Setting up the expression-based index(es)
 * Setting up the expression-based sort clause to map to the column(s) exposed for sorting in the API
 
-Let's dive into the details of these two steps using issue #2791 as the basis for the example.
+Let's dive into the details of these two steps using [issue #2791](https://github.com/18F/openFEC/issues/2791 as the basis for the example.
 
 
 ### Expression-based indexes
@@ -33,7 +33,7 @@ CREATE INDEX idx_ofec_sched_b_1977_1978_election_cycle_coalesce_disb_dt
 
 Please note that we would do this for all tables in the Schedule B partition.  With an expression-based index created, the `WHERE` and `ORDER BY` clauses can now take advantage of it.  In this case, it's the `COALESCE` statement using the `disb_dt` column.
 
-A full example of this can be seen in PR #2904, where a migration was created to add a group of expression-based indexes for the Schedule B partition.
+A full example of this can be seen in [PR #2904](https://github.com/18F/openFEC/pull/2904), where a migration was created to add a group of expression-based indexes for the Schedule B partition.
 
 
 ### Expression-based sort clauses
@@ -65,4 +65,4 @@ If we were going to enable sorting by expression for another column, we would ad
 
 The sorting and paging code takes care of all of the rest for us, including supporting which direction to sort in.  With this property and mapping in place, the expression will be used in the `ORDER BY` clause, and the `ORDER BY` clause in turn will make use of the index setup for the expression.
 
-If you are interested in seeing the full implementation of how this is supporting, PR #2905 contains the changeset that enables the underlying support for this.
+If you are interested in seeing the full implementation of how this is supporting, [PR #2905](https://github.com/18F/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
