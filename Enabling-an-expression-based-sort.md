@@ -4,10 +4,11 @@ Some of our API endpoints make use of SQL expressions (functions) in the `WHERE`
 
 In order to accomplish this and ensure that the queries remain performant (or become more performant in the case of addressing existing performance issues), we must make use of [indexes on expressions](https://www.postgresql.org/docs/9.6/static/indexes-expressional.html).  With an index setup on the expression itself we can take advantage of the performance gains in both the `WHERE` and `ORDER BY` clauses in the SQL statements generated for the API.
 
-There are two steps for accomplishing this:
+There are three steps for accomplishing this:
 
 * Setting up the expression-based index(es)
 * Setting up the expression-based sort clause to map to the column(s) exposed for sorting in the API
+* Excluding the expression-based sort mapping from the schema tied to the model
 
 Let's dive into the details of these two steps using [issue #2791](https://github.com/18F/openFEC/issues/2791) as the basis for the example.
 
@@ -66,3 +67,75 @@ If we were going to enable sorting by expression for another column, we would ad
 The sorting and paging code takes care of all of the rest for us, including supporting which direction to sort in.  With this property and mapping in place, the expression will be used in the `ORDER BY` clause, and the `ORDER BY` clause in turn will make use of the index setup for the expression.
 
 If you are interested in seeing the full implementation of how this is constructed, [PR #2905](https://github.com/18F/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
+
+
+### Excluding the expressions from the schema
+
+Each end point is tied to a resource, which in turn is usually a mapping between a model and a schema.  If there is a schema associated with a resource, we need to also ignore the `sort_expressions` property in the schema as that should not be returned with the results.
+
+Using Schedule B as the example once more, the Schedule B schema is defined as follows in [webservices/schemas.py](https://github.com/18F/openFEC/blob/develop/webservices/schemas.py):
+
+```python
+ScheduleBSchema = make_schema(
+    models.ScheduleB,
+    fields={
+        'memoed_subtotal': ma.fields.Boolean(),
+        'committee': ma.fields.Nested(schemas['CommitteeHistorySchema']),
+        'recipient_committee': ma.fields.Nested(schemas['CommitteeHistorySchema']),
+        'image_number': ma.fields.Str(),
+        'original_sub_id': ma.fields.Str(),
+        'sub_id': ma.fields.Str(),
+    },
+    options={
+        'exclude': (
+            'recipient_name_text',
+            'disbursement_description_text',
+            'recipient_street_1',
+            'recipient_street_2',
+        ),
+        'relationships': [
+            Relationship(
+                models.ScheduleB.committee,
+                models.CommitteeHistory.name,
+                'committee_name',
+                1
+            ),
+        ],
+    }
+)
+```
+
+The `exclude` key in the `options` dictionary needs an additional entry in it, `sort_expressions`:
+
+```python
+ScheduleBSchema = make_schema(
+    models.ScheduleB,
+    fields={
+        'memoed_subtotal': ma.fields.Boolean(),
+        'committee': ma.fields.Nested(schemas['CommitteeHistorySchema']),
+        'recipient_committee': ma.fields.Nested(schemas['CommitteeHistorySchema']),
+        'image_number': ma.fields.Str(),
+        'original_sub_id': ma.fields.Str(),
+        'sub_id': ma.fields.Str(),
+    },
+    options={
+        'exclude': (
+            'recipient_name_text',
+            'disbursement_description_text',
+            'recipient_street_1',
+            'recipient_street_2',
+            'sort_expressions',
+        ),
+        'relationships': [
+            Relationship(
+                models.ScheduleB.committee,
+                models.CommitteeHistory.name,
+                'committee_name',
+                1
+            ),
+        ],
+    }
+)
+```
+
+This will ensure the `sort_expressions` property does not appear in the JSON output of the API.
