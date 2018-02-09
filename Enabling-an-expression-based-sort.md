@@ -57,7 +57,7 @@ def sort_expressions(self):
 
 Let's unpack what is going on here:
 
-* First, we need to use the [`@hybrid_property](http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/hybrid.html?highlight=hybrid_property#sqlalchemy.ext.hybrid.hybrid_property)) decorator because we are making use of a column defined in the model and a SQLAlchemy construct (the reference to `coalesce` in this case).
+* First, we need to use the [`@hybrid_property`](http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/hybrid.html?highlight=hybrid_property#sqlalchemy.ext.hybrid.hybrid_property) decorator because we are making use of a column defined in the model and a SQLAlchemy construct (the reference to `coalesce` in this case).
 * Second, we create the property as a method and call it `sort_expressions`.  This is important as the sorting code checks for the presence of this property name on a model to see if any columns need to be swapped for expressions.
 * Third, we return a `dict` in the method that contains the column names found in the model as the keys and the expressions we would like to swap them with as the values.  Again, the keys are the column names that are defined on the model, meaning the *model properties*, **not** the database column name itself.  In this example, `disbursement_date` is the model property and `disb_dt` is the database column name.  We need to use `disbursement_date` because that is the model property and what is exposed in the API.
 
