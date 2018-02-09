@@ -8,7 +8,7 @@ There are three steps for accomplishing this:
 
 * Setting up the expression-based index(es)
 * Setting up the expression-based sort clause to map to the column(s) exposed for sorting in the API
-* Excluding the expression-based sort mapping from the schema tied to the model
+* Excluding the expression-based sort mapping from the schema tied to the resource
 
 Let's dive into the details of these two steps using [issue #2791](https://github.com/18F/openFEC/issues/2791) as the basis for the example.
 
