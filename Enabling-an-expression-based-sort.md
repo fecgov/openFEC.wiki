@@ -43,7 +43,15 @@ With expression-based indexes in place, any query with an expression in the `WHE
 
 In order to setup this mapping to enable expression-based sorting for a given field, a [`hybrid_property`](http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/hybrid.html?highlight=hybrid_property#sqlalchemy.ext.hybrid.hybrid_property) must be setup on the **model** associated with the resource that is mapped to the endpoint being modified.  For example, when using the API to [view the Schedule B (disbursement) data](https://api.open.fec.gov/developers/#!/disbursements/get_schedules_schedule_b), you would see this in the URL parameters by default:  `sort=-disbursement_date`.  This is the column name exposed in the API, but under the hood it should actually sort by `COALESCE(ofec_sched_b_master.disb_dt, '9999-12-31'::date)`.  The API **model** is what enables us to do this if we add a new property to it.
 
-Continuing with the Schedule B example, take a look at the [`ScheduleB` model](https://github.com/18F/openFEC/blob/develop/webservices/common/models/itemized.py#L239), and what will be added to it is this:
+Continuing with the Schedule B example, take a look at the [`ScheduleB` model](https://github.com/18F/openFEC/blob/develop/webservices/common/models/itemized.py#L239).  First, we need to make sure we're importing these three things at the top of the file (there will likely be additional import statements):
+
+```python
+import marshmallow as ma
+import sqlalchemy as sa
+
+from sqlalchemy.ext.hybrid import hybrid_property
+```
+With those in place, find the model we want to add the sort expression support to and add this code (again, this is the code built for Schedule B in this example):
 
 ```python
 @hybrid_property
