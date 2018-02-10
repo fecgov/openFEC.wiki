@@ -10,7 +10,7 @@ There are three steps for accomplishing this:
 * Setting up the expression-based sort clause to map to the column(s) exposed for sorting in the API
 * Excluding the expression-based sort mapping from the schema tied to the resource
 
-Let's dive into the details of these two steps using [issue #2791](https://github.com/18F/openFEC/issues/2791) as the basis for the example.
+Let's dive into the details of these three steps using [issue #2791](https://github.com/18F/openFEC/issues/2791) as the basis for the example.
 
 
 ### Expression-based indexes
@@ -49,10 +49,14 @@ Continuing with the Schedule B example, take a look at the [`ScheduleB` model](h
 @hybrid_property
 def sort_expressions(self):
     return {
-        'disbursement_date': sa.func.coalesce(
-            self.disbursement_date,
-            sa.cast('9999-12-31', sa.Date)
-        )
+        'disbursement_date': {
+            'expression': sa.func.coalesce(
+                self.disbursement_date,
+                sa.cast('9999-12-31', sa.Date)
+            ),
+            'field': ma.fields.Date,
+            'type': 'date',
+        },
     }
 ```
 
@@ -60,9 +64,17 @@ Let's unpack what is going on here:
 
 * First, we need to use the [`@hybrid_property`](http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/hybrid.html?highlight=hybrid_property#sqlalchemy.ext.hybrid.hybrid_property) decorator because we are making use of a column defined in the model and a SQLAlchemy construct (the reference to `coalesce` in this case).
 * Second, we create the property as a method and call it `sort_expressions`.  This is important as the sorting code checks for the presence of this property name on a model to see if any columns need to be swapped for expressions.
-* Third, we return a `dict` in the method that contains the column names found in the model as the keys and the expressions we would like to swap them with as the values.  Again, the keys are the column names that are defined on the model, meaning the *model properties*, **not** the database column name itself.  In this example, `disbursement_date` is the model property and `disb_dt` is the database column name.  We need to use `disbursement_date` because that is the model property and what is exposed in the API.
+* Third, we return a `dict` in the method that contains the column names found in the model as the keys and an inner dictionary that contains the expression, marshmallow field, and data type we would like to swap them with as the values.  Again, the outer keys are the column names that are defined on the model, meaning the *model properties*, **not** the database column name itself.  In this example, `disbursement_date` is the model property and `disb_dt` is the database column name.  We need to use `disbursement_date` because that is the model property and what is exposed in the API.
 
-If we were going to enable sorting by expression for another column, we would add another key/value pair in the dictionary of the model property and the expression to order by.
+The inner dictionary always has three parts to it:
+
+* The expression itself
+* The marshmallow field that the value of the expression would be mapped to
+* The data type of the value in the database itself as a lower case string
+
+The expression itself is calculated for its actual value in the pagination code, so we need the marshmallow field because it is used to serialize the value of the expression.  Furthermore, we need the data type of the expression because that is used to help construct the `ORDER BY` clause in the pagination code as well.  Both of these items are derived programmatically from a column, but they cannot be derived from an expression, so we must explicitly map them as a part of this.
+
+If we were going to enable sorting by expression for another column, we would add another key/value pair in the dictionary of the model property and the expression, field, and type to order by.
 
 The sorting and paging code takes care of all of the rest for us, including supporting which direction to sort in.  With this property and mapping in place, the expression will be used in the `ORDER BY` clause, and the `ORDER BY` clause in turn will make use of the index setup for the expression.
 
