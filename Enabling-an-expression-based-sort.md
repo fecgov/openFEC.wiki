@@ -64,6 +64,7 @@ def sort_expressions(self):
             ),
             'field': ma.fields.Date,
             'type': 'date',
+            'null_sort': self.disbursement_date, # This is optional - it will default to the expression itself.
         },
     }
 ```
@@ -74,13 +75,16 @@ Let's unpack what is going on here:
 * Second, we create the property as a method and call it `sort_expressions`.  This is important as the sorting code checks for the presence of this property name on a model to see if any columns need to be swapped for expressions.
 * Third, we return a `dict` in the method that contains the column names found in the model as the keys and an inner dictionary that contains the expression, marshmallow field, and data type we would like to swap them with as the values.  Again, the outer keys are the column names that are defined on the model, meaning the *model properties*, **not** the database column name itself.  In this example, `disbursement_date` is the model property and `disb_dt` is the database column name.  We need to use `disbursement_date` because that is the model property and what is exposed in the API.
 
-The inner dictionary always has three parts to it:
+The inner dictionary always has three parts to it, and one optional part:
 
 * The expression itself
 * The marshmallow field that the value of the expression would be mapped to
 * The data type of the value in the database itself as a lower case string
+* **(OPTIONAL)** The means for accounting how to sort `NULL` values
 
 The expression itself is calculated for its actual value in the pagination code, so we need the marshmallow field because it is used to serialize the value of the expression.  Furthermore, we need the data type of the expression because that is used to help construct the `ORDER BY` clause in the pagination code as well.  Both of these items are derived programmatically from a column, but they cannot be derived from an expression, so we must explicitly map them as a part of this.
+
+The optional field, `null_sort`, is for accounting how to sort in the case of `NULL` values.  In this example with Schedule B, the `disbursement_date` field can be `NULL` and since we expose it in the API as `NULL` as well as in the web site, we need to still be able to sort `NULL` values even though the expression would never yield a `NULL` value.  In this case, we have to provide an alternative value to sort by so the sorting still works as expected.  However, if you are working with an expression that does return a `NULL` value, then this is not needed and the sorting code will default to also using the expression for sorting `NULL` values.
 
 If we were going to enable sorting by expression for another column, we would add another key/value pair in the dictionary of the model property and the expression, field, and type to order by.
 
