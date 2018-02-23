@@ -9,7 +9,7 @@ redis-server
 ```
 In a new terminal tab, you will want to run celery beat:
 ```
-celery beat --app webservices.tasks
+celery beat --app webservices.tasks --loglevel INFO
 ```
 
 Before running the worker. Make sure you have the needed passwords. Look at cf env to get the passwords. You will need to export all the vars locally. Keep in mind you will delete the download bucket if you give it the AWS info, so if you are not testing that aspect of the code you might just want to comment it out. 
@@ -22,12 +22,8 @@ var that needs to be set to test nightly refresh:
 ```
 NEW_RELIC_APP_NAME
 ```
-vars that need to be set to test download:
-```
-FEC_DOWNLOAD_ACCESS_KEY
-FEC_DOWNLOAD_BUCKET
-FEC_DOWNLOAD_SECRET_KEY
-```
+
+You will need AWS variables to test upload and download to s3
 
 Now you are ready to run the celery worker:
 ```
