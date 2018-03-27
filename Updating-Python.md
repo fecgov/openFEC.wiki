@@ -82,7 +82,7 @@ When this finishes, you are ready to start using the new version of Python insta
 pyenv version
 ```
 
-*Note:  (You can also see all versions currently installed by running `pyenv versions`)*
+*Note:  You can also see all versions currently installed by running `pyenv versions`.*
 
 Once the new virtual environment is created be sure to activate that as well, then reinstall all of the Python dependencies with this command:
 
@@ -96,4 +96,40 @@ If no new version of the dependency works with the new version of Python, then i
 
 If things do install fine, then it's time to start testing that the application still works fine.  Run the application locally and poke around, seeing if anything crashes unexpectedly.  At this point you should also run the full test suite locally with `py.test`.  If anything breaks during this local testing, work through the error(s) and see if they can be fixed, making any modifications necessary.
 
-Once everything is working and all changes are accounted for, be sure to commit all work done so far in the new branch.
+Once everything is working and all changes are accounted for, be sure to commit all work done so far in the new branch.  Do not forget to update the `README.md` file with references to the new version!
+
+### CircleCI changes
+
+Only one change is needed to update CircleCI to use the new Python version:  the Docker image.  In the [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) there is a section toward the top that lists a couple of Docker images, one of which is Python.  The easiest way to find out what to update it to is to check the [Docker Hub](https://hub.docker.com/) and search for `circleci`, which will bring up all of CircleCI's Docker images.
+
+The [CircleCI Python image](https://hub.docker.com/r/circleci/python/) is the one that you want, and there is a tab toward the top called [`Tags`](https://hub.docker.com/r/circleci/python/tags/) that will list all versions available.  Unfortunately this is a bit confusing as the versions contain some extra information with them that isn't always clear.  Some of the images contain headless browsers with them, others contain Node.js with them, and still others combine both.
+
+At the time of this writing, the best option seems to be one of the ones with the `jessie` name in the tag, without `node` because of our current Node.js setup with the CircleCI builds.  For example, the `3.6.4-jessie-browsers` image seems to be a reasonable choice here.  In the future we may update the Node.js configuration in our CircleCI setup and could take advantage of one of the builds with Node.js in it, but that's a separate discussion.
+
+Once you find the right image to use, update the [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) file by changing the tag on the Python image line, where `<new tag>` is the tag of the image you've chosen (e.g., `3.6.4-jessie-browsers`):
+
+```yaml
+- image: circleci/python:<new tag>
+```
+
+Commit the change and if you haven't already, push your branch up to GitHub and create a PR.  This will kick off a CircleCI build and use the new image for the new version of Python.  Monitor the test output and see if the build succeeds.  If it does, success!
+
+### cloud.gov changes
+
+The final change is for cloud.gov and is change in one file:  [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt).  This file is what is used by the [Cloud Foundry Python Buildpack](https://docs.cloudfoundry.org/buildpacks/python/index.html).  To see which versions of Python are currently supported by the latest Python buildpack, take a look at the [Python buildpack releases](https://github.com/cloudfoundry/python-buildpack/releases), which each contain a table of all supported versions.
+
+**NOTE:  cloud.gov may not support the latest buildpack right away, and usually doesn't!**  It can take a couple of weeks before cloud.gov makes the latest version available.  Usually you'll know because deployments will start showing messages saying there's a new version of the buildpack available and the current version of Python will no longer be supported in the next release.
+
+If the newest buildpack is available on cloud.gov and supports the version of Python you are upgrading to, then it is okay to modify the [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) file.  At the time of this writing the file has a single line in it that says `3.5.4`.  This is actually sub-optimal, what we should have is `3.5.x`; this ensures that the buildpack always pulls in the latest minor release available, which helps account for security updates.
+
+Going forward, change the file to contain the new version of Python that you are updating to and be sure it always has a `.x` at the end:  e.g., `3.6.x`.
+
+#### Optional
+
+If you are really concerned or want to be extra careful (not a bad idea!), you can also do a manual deployment to the `dev` space in cloud.gov once you update `runtime.txt`.  If the build succeeds, you are in good shape!
+
+Finally, commit the change and push it up to GitHub and the PR.
+
+## Wrapping up
+
+With all of these steps done and local testing complete, CircleCI tests and builds passing, and the `runtime.txt` file updated for cloud.gov (and again, don't forget about the documentation in `README.md`!), the application is set to go with the new version of Python.  These steps should continue to work going forward for several more releases, but as with anything things can change.  Should that be the case, please do not forget to update these instructions as well! 😃
