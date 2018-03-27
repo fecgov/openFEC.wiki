@@ -132,4 +132,8 @@ Finally, commit the change and push it up to GitHub and the PR.
 
 ## Wrapping up
 
-With all of these steps done and local testing complete, CircleCI tests and builds passing, and the `runtime.txt` file updated for cloud.gov (and again, don't forget about the documentation in `README.md`!), the application is set to go with the new version of Python.  These steps should continue to work going forward for several more releases, but as with anything things can change.  Should that be the case, please do not forget to update these instructions as well! 😃
+With all of these steps done and local testing complete, CircleCI tests and builds passing, and the `runtime.txt` file updated for cloud.gov (and again, don't forget about the documentation in `README.md`!), the application is set to go with the new version of Python.  The final step is to merge the branch back into `develop` after review.
+
+These steps should continue to work going forward for several more releases, but as with anything things can change.  Should that be the case, please do not forget to update these instructions as well! 😃
+
+Happy updating!
