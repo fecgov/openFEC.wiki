@@ -35,7 +35,7 @@ The update process is relatively light-weight; the bulk of the work is in the te
 * Run the full test suite
 * Fix any issues and install dependency updates as necessary
 * Modify [`README.md`](https://github.com/fecgov/openFEC/blob/develop/README.md) to account for the new version being used by the project
-* Modify [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) in the project root contain the new version, using `.x` at the end to automatically use the latest minor release in cloud.gov (e.g., `3.6.x`)
+* Modify [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) in the project root contain the new version, using `.x` at the end to automatically use the latest minor release in cloud.gov (e.g., `python-3.6.x`)
 * Modify [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) to load the new Docker image for the testing environment
 * Commit all changes, push the branch to GitHub, and create a PR for review
 * Check that CircleCI passes all tests
