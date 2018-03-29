@@ -70,7 +70,7 @@ With `pyenv` installed/updated you can now install Python itself on your system.
 pyenv install -l
 ```
 
-A rather large list will display, but the versions that we care about are the ones listed purely by version number  at the beginning of the output.  To install a new version, run this command, where `<version>` is the desired version number (e.g., `3.6.4`):
+A rather large list will display, but the versions that we care about are the ones listed purely by version number  at the beginning of the output.  To install a new version, run this command, where `<version>` is the desired version number (e.g., `3.6.5`):
 
 ```sh
 pyenv install <version>
