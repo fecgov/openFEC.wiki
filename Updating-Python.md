@@ -120,6 +120,8 @@ The final change is for cloud.gov and is change in one file:  [`runtime.txt`](ht
 
 **NOTE:  cloud.gov may not support the latest buildpack right away, and usually doesn't!**  It can take a couple of weeks before cloud.gov makes the latest version available.  Usually you'll know because deployments will start showing messages saying there's a new version of the buildpack available and the current version of Python will no longer be supported in the next release.
 
+**NOTE:**  If you follow these steps, you'll only need to modify this file when there's a major version update.  By following the paradigm with the `.x` at the end instead of a specific number, e.g., `python-3.6.x`, you wouldn't need to modify this file until you're ready to update to Python 3.7.  Be sure to keep this in mind for the future!
+
 If the newest buildpack is available on cloud.gov and supports the version of Python you are upgrading to, then it is okay to modify the [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) file.  At the time of this writing the file has a single line in it that says `python-3.5.4`.  This is actually sub-optimal, what we should have is `python-3.5.x`; this ensures that the buildpack always pulls in the latest minor release available, which helps account for security updates.
 
 Going forward, change the file to contain the new version of Python that you are updating to and be sure it always has a `.x` at the end:  e.g., `python-3.6.x`.
