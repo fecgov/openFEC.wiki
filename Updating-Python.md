@@ -100,13 +100,13 @@ Once everything is working and all changes are accounted for, be sure to commit 
 
 ### CircleCI changes
 
-Only one change is needed to update CircleCI to use the new Python version:  the Docker image.  In the [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) there is a section toward the top that lists a couple of Docker images, one of which is Python.  The easiest way to find out what to update it to is to check the [Docker Hub](https://hub.docker.com/) and search for `circleci`, which will bring up all of CircleCI's Docker images.
+Only one change is needed to update CircleCI to use the new Python version:  the Docker image.  In the [`.circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) there is a section toward the top that lists a couple of Docker images, one of which is Python.  The easiest way to find out what to update it to is to check the [Docker Hub](https://hub.docker.com/) and search for `circleci`, which will bring up all of CircleCI's Docker images.
 
 The [CircleCI Python image](https://hub.docker.com/r/circleci/python/) is the one that you want, and there is a tab toward the top called [`Tags`](https://hub.docker.com/r/circleci/python/tags/) that will list all versions available.  Unfortunately this is a bit confusing as the versions contain some extra information with them that isn't always clear.  Some of the images contain headless browsers with them, others contain Node.js with them, and still others combine both.
 
 At the time of this writing, the best option seems to be one of the ones with the `jessie` name in the tag, without `node` because of our current Node.js setup with the CircleCI builds.  For example, the `3.6.4-jessie-browsers` image seems to be a reasonable choice here.  In the future we may update the Node.js configuration in our CircleCI setup and could take advantage of one of the builds with Node.js in it, but that's a separate discussion.
 
-Once you find the right image to use, update the [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) file by changing the tag on the Python image line, where `<new tag>` is the tag of the image you've chosen (e.g., `3.6.4-jessie-browsers`):
+Once you find the right image to use, update the [`.circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) file by changing the tag on the Python image line, where `<new tag>` is the tag of the image you've chosen (e.g., `3.6.4-jessie-browsers`):
 
 ```yaml
 - image: circleci/python:<new tag>
