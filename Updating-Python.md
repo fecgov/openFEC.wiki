@@ -26,7 +26,7 @@ If all of these things check out and it is safe to update, then proceed on to go
 
 ## Updating Python on the project level
 
-The update process is relatively light-weight; the bulk of the work is in the testing.  Here are all of the steps to update the project at a high level. To update your local environment, see the [Local changes section below](https://github.com/fecgov/openFEC/wiki/Updating-Python/_edit#local-changes).
+The update process is relatively light-weight; the bulk of the work is in the testing.  Here are all of the steps to update the project at a high level. To update your local environment, see the [local changes section below](https://github.com/fecgov/openFEC/wiki/Updating-Python/#local-changes).
 
 * Install the new version locally via [`pyenv`](https://github.com/pyenv/pyenv) (be sure to update `pyenv` first)
 * Create a new virtual environment against the new version installed
