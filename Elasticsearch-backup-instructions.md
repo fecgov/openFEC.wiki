@@ -50,6 +50,11 @@ EOF
 )
 ```
 
+You can see all snapshots in legal by running:
+```
+curl -X GET -u "${es_username}:${es_password}" "localhost:9200/_snapshot/legal_s3_repository/_all" | python -m json.tool | less
+```
+
 ## Create a backup
 
 After you set up your environment, and have the ssh session going, in a new tab create the snapshot that you can use as a backup with:
