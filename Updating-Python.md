@@ -76,13 +76,21 @@ A rather large list will display, but the versions that we care about are the on
 pyenv install <version>
 ```
 
-When this finishes, you are ready to start using the new version of Python installed.  The next thing you'll want to do is create a new virtual environment with it.  I recommend keeping your existing one until you're sure the new version is working fine with everything.  How you want to create the new virtual environment is up to you; `pyenv` can manage them for you or you can create one manually.  Just be sure the new version of Python you installed is the active Python first!  You can check this with `pyenv` by running this command:
+When this finishes, you are ready to start using the new version of Python installed.  Just be sure the new version of Python you installed is the active Python first!  You can check this with `pyenv` by running this command:
 
 ```sh
 pyenv version
 ```
 
 *Note:  You can also see all versions currently installed by running `pyenv versions`.*
+
+And then switch to the desired version for your entire system (the recommended step) by running this command:
+
+```sh
+pyenv global <version>
+```
+
+The next thing you'll want to do is create a new virtual environment with it.  I recommend keeping your existing one until you're sure the new version is working fine with everything.  How you want to create the new virtual environment is up to you; `pyenv` can manage them for you or you can create one manually.
 
 Once the new virtual environment is created be sure to activate that as well, then reinstall all of the Python dependencies with this command:
 
