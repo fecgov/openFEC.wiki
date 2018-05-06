@@ -10,7 +10,7 @@ There are three steps for accomplishing this:
 * Setting up the expression-based sort clause to map to the column(s) exposed for sorting in the API
 * Excluding the expression-based sort mapping from the schema tied to the resource
 
-Let's dive into the details of these three steps using [issue #2791](https://github.com/18F/openFEC/issues/2791) as the basis for the example.
+Let's dive into the details of these three steps using [issue #2791](https://github.com/fecgov/openFEC/issues/2791) as the basis for the example.
 
 
 ### Expression-based indexes
@@ -34,7 +34,7 @@ CREATE INDEX idx_ofec_sched_b_1977_1978_election_cycle_coalesce_disb_dt
 
 Please note that we would do this for all tables in the Schedule B partition.  With an expression-based index created, the `WHERE` and `ORDER BY` clauses can now take advantage of it.  In this case, it's the `COALESCE` statement using the `disb_dt` column.
 
-A full example of this can be seen in [PR #2904](https://github.com/18F/openFEC/pull/2904), where a migration was created to add a group of expression-based indexes for the Schedule B partition.
+A full example of this can be seen in [PR #2904](https://github.com/fecgov/openFEC/pull/2904), where a migration was created to add a group of expression-based indexes for the Schedule B partition.
 
 
 ### Expression-based sort clauses
@@ -43,7 +43,7 @@ With expression-based indexes in place, any query with an expression in the `WHE
 
 In order to setup this mapping to enable expression-based sorting for a given field, a [`hybrid_property`](http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/hybrid.html?highlight=hybrid_property#sqlalchemy.ext.hybrid.hybrid_property) must be setup on the **model** associated with the resource that is mapped to the endpoint being modified.  For example, when using the API to [view the Schedule B (disbursement) data](https://api.open.fec.gov/developers/#!/disbursements/get_schedules_schedule_b), you would see this in the URL parameters by default:  `sort=-disbursement_date`.  This is the column name exposed in the API, but under the hood it should actually sort by `COALESCE(ofec_sched_b_master.disb_dt, '9999-12-31'::date)`.  The API **model** is what enables us to do this if we add a new property to it.
 
-Continuing with the Schedule B example, take a look at the [`ScheduleB` model](https://github.com/18F/openFEC/blob/develop/webservices/common/models/itemized.py#L239).  First, we need to make sure we're importing these three things at the top of the file (there will likely be additional import statements):
+Continuing with the Schedule B example, take a look at the [`ScheduleB` model](https://github.com/fecgov/openFEC/blob/develop/webservices/common/models/itemized.py#L239).  First, we need to make sure we're importing these three things at the top of the file (there will likely be additional import statements):
 
 ```python
 import marshmallow as ma
@@ -90,14 +90,14 @@ If we were going to enable sorting by expression for another column, we would ad
 
 The sorting and paging code takes care of all of the rest for us, including supporting which direction to sort in.  With this property and mapping in place, the expression will be used in the `ORDER BY` clause, and the `ORDER BY` clause in turn will make use of the index setup for the expression.
 
-If you are interested in seeing the full implementation of how this is constructed, [PR #2905](https://github.com/18F/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
+If you are interested in seeing the full implementation of how this is constructed, [PR #2905](https://github.com/fecgov/openFEC/pull/2905) contains the changeset that enables the underlying support for this.
 
 
 ### Excluding the expressions from the schema
 
 Each end point is tied to a resource, which in turn is usually a mapping between a model and a schema.  If there is a schema associated with a resource, we need to also ignore the `sort_expressions` property in the schema as that should not be returned with the results.
 
-Using Schedule B as the example once more, the Schedule B schema is defined as follows in [webservices/schemas.py](https://github.com/18F/openFEC/blob/develop/webservices/schemas.py):
+Using Schedule B as the example once more, the Schedule B schema is defined as follows in [webservices/schemas.py](https://github.com/fecgov/openFEC/blob/develop/webservices/schemas.py):
 
 ```python
 ScheduleBSchema = make_schema(
