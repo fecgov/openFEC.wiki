@@ -1,4 +1,4 @@
-These are the instructions to backup and restore data for the legal API.
+These are the instructions to create a snapshot/backup and restore data for the legal API.
 
 Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
 
@@ -18,9 +18,9 @@ export s3_access_key=""
 export s3_secret_key=""
 ```
 
-You can get the elastic search variables with 
+You can get the elastic search(es*_) environment variables with 
 `cf env api`
-You can get the s3 variables with
+You can get the s3 bucket(s3_*) environment variables with
 `cf env cms`
 You will want to use the *cms backup bucket* in the environment - this is our private bucket for backups. (Hint: look for vars starting with `CMS_`)
 
