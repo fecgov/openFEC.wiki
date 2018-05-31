@@ -18,7 +18,7 @@ export s3_access_key=""
 export s3_secret_key=""
 ```
 
-You can get the elastic search(es*_) environment variables with 
+You can get the elastic search(es_*) environment variables with 
 `cf env api`
 You can get the s3 bucket(s3_*) environment variables with
 `cf env cms`
