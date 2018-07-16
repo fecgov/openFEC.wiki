@@ -22,7 +22,7 @@ You can get the elastic search(es_*) environment variables with
 `cf env api`
 You can get the s3 bucket(s3_*) environment variables with
 `cf env cms`
-You will want to use the *cms backup bucket* in the environment - this is our private bucket for backups. (Hint: look for vars starting with `CMS_`)
+You will want to use the *cms backup bucket* in the environment - this is our private bucket for backups. (Hint: look for vars starting with `CMS_`) *Note* if you can't use these credentials, look for the `content-s3` service and get the credentials (see the [cloud foundry docs](https://docs.cloudfoundry.org/devguide/services/service-keys.html))
 
 Make sure you are not running elasticsearch locally, or you will get an `address already in use` error.
 
@@ -32,7 +32,8 @@ cf ssh api -L "9200:${es_hostname}:${es_port}"
 ```
 Keep open this ssh session in a tab.
 
-If this is the first time doing this or things were not set up with service keys, you will want to create a repository for elasticsearch this will allow elasticsearch to connect to the bucket. 
+### One-time setup
+If this is the first time doing this or things were not set up with service keys, you will want to create a repository for elasticsearch. This will allow elasticsearch to connect to the bucket. 
 
 In another tab run the following command replace "my" with legal or eregs depending on which elasticsearch instance you are backing up:
 ```
@@ -94,7 +95,7 @@ You will also need to reload current MURs and AO's in the likely case that any h
 python manage.py refresh_current_legal_docs_zero_downtime
 ```
 
-Once that looks good check the data on the website. 
+Once that looks good, check the data on the website. 
 
 Here is the more documentation on elasticsearch snapshots:
-https://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-snapshots.html
+https://www.elastic.co/guide/en/elasticsearch/reference/5.6/modules-snapshots.html
