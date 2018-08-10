@@ -10,7 +10,7 @@ Open the file, find the "user-provided" dictionary, and find the "credentials" d
  "user-provided": [ 
    {
      "credentials": {
-          "ENV_VAR_NAME": "your-new-super-secret-password",
+          "ENV_VAR_NAME": "super-secret-password",
           "ENV_VAR_NAME_2": "route-to-something",
           "ENV_VAR_NAME_15": "super-secret-password"
            .... A bunch of other creds ....
