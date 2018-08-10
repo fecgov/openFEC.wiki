@@ -5,9 +5,22 @@ Target the space you're working on:  `cf target -s dev`.
 First dump the environment into a file
 >     cf env api > dev.env.json
 
-Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Delete everything in the file except for this "credentials" dictionary.
+Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Below is an example of what this looks like:
+```
+ "user-provided": [ 
+   {
+     "credentials": {
+          "ENV_VAR_NAME": "your-new-super-secret-password",
+          "ENV_VAR_NAME_2": "route-to-something",
+          "ENV_VAR_NAME_15": "super-secret-password"
+           .... A bunch of other creds ....
+     }
+   }
+```
 
-Then edit the credentials dictionary to change **only** the value of the credentials that you want to modify. Make sure to only change the credentials you're editing, and leave the rest of them as-is. Your file should look like:
+Delete everything in the file except for the "credentials" dictionary block, that's the text between the `{}` in the credentials dictionary.
+
+Then edit the credentials dictionary to change **ONLY** the value of the credentials that you want to modify. Make sure to only change the credentials you're editing, and leave the rest of them as-is. Your file should look like:
 >     {
 >          'ENV_VAR_NAME': 'your-new-super-secret-password',
 >          'ENV_VAR_NAME_2': 'route-to-something',
