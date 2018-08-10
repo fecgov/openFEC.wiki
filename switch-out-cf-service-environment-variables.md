@@ -5,10 +5,12 @@ Target the space you're working on:  `cf target -s dev`.
 First dump the environment into a file
 >     cf env api > dev.env.json
 
-Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Then, edit the file remove everything but the value of the value of the "credentials" dictionary.  so your file looks like:
+Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Then, edit the file to update the value of the credentials that you want to change.  Your file should look like:
 >     {
->          'secret_1': 'super-secret-password',
->          'secret_2': 'route-to-something'
+>          'ENV_VAR_NAME': 'super-secret-password',
+>          'ENV_VAR_NAME_2': 'route-to-something',
+>           .... all the other ones....
+>          'ENV_VAR_NAME_15': 'super-secret-password'
 >     }
 
 Save your file and update the service:
