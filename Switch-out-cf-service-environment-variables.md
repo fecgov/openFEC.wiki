@@ -3,7 +3,9 @@ For things like what RDS, or api url an app points to we use a cf-service to saf
 Target the space you're working on:  `cf target -s dev`. 
 
 First dump the environment into a file
->     cf env api > dev.env.json
+```
+cf env api > dev.env.json
+```
 
 Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Below is an example of what this looks like:
 ```
@@ -21,21 +23,28 @@ Open the file, find the "user-provided" dictionary, and find the "credentials" d
 Delete everything in the file except for the "credentials" dictionary block, that's the text between the `{}` in the credentials dictionary.
 
 Then edit the credentials dictionary to change **ONLY** the value of the credentials that you want to modify. Make sure to only change the credentials you're editing, and leave the rest of them as-is. Your file should look like:
->     {
->          'ENV_VAR_NAME': 'your-new-super-secret-password',
->          'ENV_VAR_NAME_2': 'route-to-something',
->           .... don't change all the other ones....
->          'ENV_VAR_NAME_15': 'super-secret-password'
->     }
+```
+{
+    'ENV_VAR_NAME': 'your-new-super-secret-password',
+    'ENV_VAR_NAME_2': 'route-to-something',
+    .... don't change all the other ones....
+    'ENV_VAR_NAME_15': 'super-secret-password'
+}
+```
 
 Save your file and update the service:
->     cf uups fec-creds-dev -p ./dev.env.json
+```
+cf uups fec-creds-dev -p ./dev.env.json
+```
 
 Confirm changes took with
->     cf env api
+```
+cf env api
+```
 
 Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can. No need to redeploy if removing variables no longer in use.
-
->     rm dev.env.json
+```
+rm dev.env.json
+```
 
 Delete `dev.env.json` and *make sure you never check this file into version control.*
