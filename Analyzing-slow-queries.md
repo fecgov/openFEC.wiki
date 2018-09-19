@@ -13,7 +13,7 @@ Or can use the following to download all the logs for a given day
 for i in $(seq -f "%02g" 0 23)
 do
 aws rds download-db-log-file-portion --db-instance-identifier fec-govcloud-prod-replica-1 --log-file-name "error/postgresql.log.2018-09-12-${i}" --output text > rep1.log.replica-1.2018-09-12-${i}.log
-aws rds download-db-log-file-portion --db-instance-identifier fec-govcloud-prod-replica-2 --log-file-name "error/postgresql.log.2018-09-12-${i}" --output text > rep2.log.replica-1.2018-09-12-${i}.log
+aws rds download-db-log-file-portion --db-instance-identifier fec-govcloud-prod-replica-2 --log-file-name "error/postgresql.log.2018-09-12-${i}" --output text > rep2.log.replica-2.2018-09-12-${i}.log
 done
 ```
 
