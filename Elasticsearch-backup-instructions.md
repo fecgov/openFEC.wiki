@@ -2,6 +2,28 @@ These are the instructions to create a snapshot/backup and restore data for the 
 
 Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
 
+# Management Commands
+
+### Configure backup repository 
+
+This should only have to be run once, if it's never been run before.
+
+`cf run-task api "python manage.py create_backup_repository" -m 4G --name es-backup-1`
+
+### **Create a backup**
+
+- Create a backup: `cf run-task api "python manage.py create_elasticsearch_backup" -m 4G --name es-backup-1`
+- Create a backup with a special name: `cf run-task api "python manage.py create_elasticsearch_backup -s my_test_backup" -m 4G --name es-backup-2`
+
+
+### **Restore from backup**
+- Go to the latest backup: `cf run-task api "python manage.py restore_elasticsearch_backup" -m 4G --name es-backup-1`
+- Go to specific backup: `cf run-task api "python manage.py restore_elasticsearch_backup -s 20180725_archived_mur_reload_in_progress" -m 4G --name es-backup-2`
+
+Wait a couple minutes
+
+# Manual Instructions
+
 ## Set up instructions
 
 Set up a service key or, you can set up the variables locally. You will need following variables: 
