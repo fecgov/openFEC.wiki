@@ -8,7 +8,7 @@ Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/s
 
 This should only have to be run once, if it's never been run before.
 
-`cf run-task api "python manage.py create_backup_repository" -m 4G --name es-backup-1`
+- Configure repository: `cf run-task api "python manage.py create_backup_repository" -m 4G --name es-backup-1`
 
 ### **Create a backup**
 
