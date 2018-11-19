@@ -18,11 +18,9 @@ export s3_access_key=""
 export s3_secret_key=""
 ```
 
-You can get the elastic search(es_*) environment variables with 
+You can get the elastic search(es_*) and s3 bucket(s3_*) environment variables with 
 `cf env api`
-You can get the s3 bucket(s3_*) environment variables with
-`cf env cms`
-You will want to use the *cms backup bucket* in the environment - this is our private bucket for backups. (Hint: look for vars starting with `CMS_`) *Note* if you can't use these credentials, look for the `content-s3` service and get the credentials (see the [cloud foundry docs](https://docs.cloudfoundry.org/devguide/services/service-keys.html))
+You will want to use the *api backup bucket* in the environment.
 
 Make sure you are not running elasticsearch locally, or you will get an `address already in use` error.
 
