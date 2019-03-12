@@ -7,7 +7,7 @@ First dump the environment into a file
 cf env api > dev.env.json
 ```
 
-Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Below is an example of what this looks like:
+Open the file, find the "user-provided" dictionary, and find the "credentials" dictionary within it. Note: There may be two blocks - choose the block with the value you want to update, and note the `instance_name` of the block. Below is an example of what this looks like:
 ```
  "user-provided": [ 
    {
