@@ -42,7 +42,7 @@ Confirm changes took with
 cf env api
 ```
 
-Restage or redeploy for changes to take effect. Restaging can cause downtime so redeploy if you can. No need to redeploy if removing variables no longer in use.
+**Rebuild the app in CircleCI** because `cf restage` causes downtime. Disregard the restage "tip" from cloud foundry. No need to rebuild the app if you are removing variables no longer in use.
 ```
 rm dev.env.json
 ```
