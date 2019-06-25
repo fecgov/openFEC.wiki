@@ -44,7 +44,8 @@ Arguments are where we define what fields can be sortable and filterable.
 
  - Fields must have been indexed in the table to be sortable
  - Assign the right field types
- - [example args](https://github.com/18F/openFEC/blob/ed51a68a7f3084efeb52e1c469b852a321daca32/webservices/args.py#L524)
+ - [example args](https://github.com/fecgov/openFEC/blob/develop/webservices/args.py#L804)
+
 
 
 ### Make schemas 
