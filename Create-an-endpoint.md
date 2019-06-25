@@ -46,14 +46,15 @@ Arguments are where we define what fields can be sortable and filterable.
  - Assign the right field types
  - [example args](https://github.com/18F/openFEC/blob/ed51a68a7f3084efeb52e1c469b852a321daca32/webservices/args.py#L524)
 
+
 ### Make schemas 
 Schemas are used to format the data served from the API.
 
  - You can derive a schema from the model
  - Make a page schema to enable pagination 
  - Exclude tsvector columns, these are handled separately in the resource
- - [example schemas](https://github.com/18F/openFEC/blob/ed51a68a7f3084efeb52e1c469b852a321daca32/webservices/schemas.py#L486)
-
+ - [example schemas]
+(https://github.com/fecgov/openFEC/blob/develop/webservices/args.py#L804)
 ### Make resource
 Resources handle the logic for the API. The following example is from our newer endpoints that inherits from an extensive base class. These are easier to build and extend. Note that some of the older endpoints have more custom code in them. 
 
