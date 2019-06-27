@@ -23,7 +23,15 @@ var that needs to be set to test nightly refresh:
 NEW_RELIC_APP_NAME
 ```
 
-You will need AWS variables to test upload and download to s3
+You will need AWS variables to test upload and download to s3. 
+```
+target -s <space>
+cf env api
+export access_key_id="xxxxxxx"
+export secret_access_key="xxxxxxx"
+export bucket="xxxxxxx"
+export region="xxxxxxx"
+```
 
 Now you are ready to run the celery worker:
 ```
