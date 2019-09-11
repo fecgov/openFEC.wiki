@@ -22,4 +22,4 @@ Welcome to the openFEC wiki!
 - [Creating S3 Bucket and Website Configuration](https://github.com/fecgov/openFEC/wiki/Creating-S3-Bucket-and-Website-Configuration)
 - [Elasticsearch backup instructions](https://github.com/fecgov/openFEC/wiki/Elasticsearch-backup-instructions)
 - [Running cf tasks](https://github.com/fecgov/openFEC/wiki/Running-tasks)
-- [Switch out cf service environment variables](https://github.com/fecgov/openFEC/wiki/switch-out-cf-service-environment-variables)
+- [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
