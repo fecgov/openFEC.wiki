@@ -49,5 +49,6 @@ cf env api
 ```
 rm dev.env.json
 ```
-
 Delete `dev.env.json` and *make sure you never check this file into version control.*
+
+**If you're updating API keys** make sure to update the in fec-accounts: https://github.com/fecgov/fec-accounts/wiki/API-public-and-private-key-information
