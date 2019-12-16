@@ -6,7 +6,7 @@ In times of high load, the best course of action may be to create an additional 
 
 - Create the replica by making a pull request to the `fec-infrastructure` repo ([Example PR](https://github.com/fecgov/fec-infrastructure/pull/80/files))
 
-- Tag a reviewer on the DB team 
+- Tag a reviewer on the database team 
 
 - Reviewer will enable the changes in CircleCI, merge your PR, and let you know when the replica has finished being created in RDS
 
