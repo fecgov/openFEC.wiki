@@ -3,7 +3,7 @@ Welcome to the openFEC wiki!
 ## Database
 **AWS**
 - [Amazon RDS upgrade process](https://github.com/fecgov/openFEC/wiki/Amazon-RDS-upgrade-process)
-- [Creating and configuring a read replica in Amazon RDS](https://github.com/fecgov/openFEC/wiki/Creating-and-configuring-a-read-replica-in-Amazon-RDS)
+- [Creating and linking a read replica in Amazon RDS to the API](https://github.com/fecgov/openFEC/wiki/Creating-and-linking-a-read-replica-in-Amazon-RDS-to-the-API)
 
 **Query Performance**
 - [Analyzing slow queries with AWS and PGBadger](https://github.com/fecgov/openFEC/wiki/Analyzing-slow-queries)
