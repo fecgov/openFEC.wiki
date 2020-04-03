@@ -35,7 +35,7 @@ The update process is relatively light-weight; the bulk of the work is in the te
 * Run the full test suite
 * Fix any issues and install dependency updates as necessary
 * Modify [`README.md`](https://github.com/fecgov/openFEC/blob/develop/README.md) to account for the new version being used by the project
-* Modify [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) in the project root contain the new version, using `.x` at the end to automatically use the latest minor release in cloud.gov (e.g., `python-3.6.x`)
+* Modify [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) in the project root contain the new version, using `.x` at the end to automatically use the latest minor release in cloud.gov (e.g., `python-3.7.x`)
 * Modify [`circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) to load the new Docker image for the testing environment
 * Commit all changes, push the branch to GitHub, and create a PR for review
 * Check that CircleCI passes all tests
@@ -70,7 +70,7 @@ With `pyenv` installed/updated you can now install Python itself on your system.
 pyenv install -l
 ```
 
-A rather large list will display, but the versions that we care about are the ones listed purely by version number  at the beginning of the output.  To install a new version, run this command, where `<version>` is the desired version number (e.g., `3.6.5`):
+A rather large list will display, but the versions that we care about are the ones listed purely by version number  at the beginning of the output.  To install a new version, run this command, where `<version>` is the desired version number (e.g., `3.7.5`):
 
 ```sh
 pyenv install <version>
@@ -112,9 +112,9 @@ Only one change is needed to update CircleCI to use the new Python version:  the
 
 The [CircleCI Python image](https://hub.docker.com/r/circleci/python/) is the one that you want, and there is a tab toward the top called [`Tags`](https://hub.docker.com/r/circleci/python/tags/) that will list all versions available.  Unfortunately this is a bit confusing as the versions contain some extra information with them that isn't always clear.  Some of the images contain headless browsers with them, others contain Node.js with them, and still others combine both.
 
-At the time of this writing, the best option seems to be one of the ones with the `jessie` name in the tag, without `node` because of our current Node.js setup with the CircleCI builds.  For example, the `3.6.4-jessie-browsers` image seems to be a reasonable choice here.  In the future we may update the Node.js configuration in our CircleCI setup and could take advantage of one of the builds with Node.js in it, but that's a separate discussion.
+At the time of this writing, the best option seems to be one of the ones with the `jessie` name in the tag, without `node` because of our current Node.js setup with the CircleCI builds.  For example, the `3.7.4-jessie-browsers` image seems to be a reasonable choice here.  In the future we may update the Node.js configuration in our CircleCI setup and could take advantage of one of the builds with Node.js in it, but that's a separate discussion.
 
-Once you find the right image to use, update the [`.circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) file by changing the tag on the Python image line, where `<new tag>` is the tag of the image you've chosen (e.g., `3.6.4-jessie-browsers`):
+Once you find the right image to use, update the [`.circleci/config.yml`](https://github.com/fecgov/openFEC/blob/develop/.circleci/config.yml) file by changing the tag on the Python image line, where `<new tag>` is the tag of the image you've chosen (e.g., `3.7.4-jessie-browsers`):
 
 ```yaml
 - image: circleci/python:<new tag>
@@ -128,11 +128,11 @@ The final change is for cloud.gov and is change in one file:  [`runtime.txt`](ht
 
 **NOTE:  cloud.gov may not support the latest buildpack right away, and usually doesn't!**  It can take a couple of weeks before cloud.gov makes the latest version available.  Usually you'll know because deployments will start showing messages saying there's a new version of the buildpack available and the current version of Python will no longer be supported in the next release.
 
-**NOTE:**  If you follow these steps, you'll only need to modify this file when there's a major version update.  By following the paradigm with the `.x` at the end instead of a specific number, e.g., `python-3.6.x`, you wouldn't need to modify this file until you're ready to update to Python 3.7.  Be sure to keep this in mind for the future!
+**NOTE:**  If you follow these steps, you'll only need to modify this file when there's a major version update.  By following the paradigm with the `.x` at the end instead of a specific number, e.g., `python-3.7.x`, you wouldn't need to modify this file until you're ready to update to Python 3.8.  Be sure to keep this in mind for the future!
 
-If the newest buildpack is available on cloud.gov and supports the version of Python you are upgrading to, then it is okay to modify the [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) file.  At the time of this writing the file has a single line in it that says `python-3.5.4`.  This is actually sub-optimal, what we should have is `python-3.5.x`; this ensures that the buildpack always pulls in the latest minor release available, which helps account for security updates.
+If the newest buildpack is available on cloud.gov and supports the version of Python you are upgrading to, then it is okay to modify the [`runtime.txt`](https://github.com/fecgov/openFEC/blob/develop/runtime.txt) file.  At the time of this writing the file has a single line in it that says `python-3.7.4`.  This is actually sub-optimal, what we should have is `python-3.7.x`; this ensures that the buildpack always pulls in the latest minor release available, which helps account for security updates.
 
-Going forward, change the file to contain the new version of Python that you are updating to and be sure it always has a `.x` at the end:  e.g., `python-3.6.x`.
+Going forward, change the file to contain the new version of Python that you are updating to and be sure it always has a `.x` at the end:  e.g., `python-3.7.x`.
 
 #### Optional
 
