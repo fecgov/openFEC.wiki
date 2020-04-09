@@ -1,5 +1,5 @@
 # Deprecation policy
-Occasionally the Federal Election Commission (FEC) will decide to deprecate an API endpoint, feature or service.
+Occasionally the Federal Election Commission (FEC) will decide to deprecate or make a breaking change to an API endpoint, feature or service.
 
 If a replacement will be provided, the FEC will make the replacement available before beginning the deprecation process. The deprecation process happens in steps:
 1. We send an email to known customers letting them know we are planning to deprecate an API endpoint, feature or service.
