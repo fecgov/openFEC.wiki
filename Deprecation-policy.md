@@ -13,3 +13,9 @@ First, the FEC determines `/ordinary_endpoint/` is not serving customers as well
 * On October 15 access to `/ordinary_endpoint/` will end.
 
 On September 15 we send a reminder email containing the same information as the original email. On October 15, we shut down access to `/ordinary_endpoint/`.
+
+Example text:
+ 
+>This email provides information about changes to the Federal Election Commission’s (FEC) API, openFEC. We are contacting you because an API key associated with your email address accessed a /committee/ endpoint sometime during the past three months. On December 20, the FEC will deprecate nine endpoints. Those endpoints to be deprecated and their replacements are listed in the table below.
+ 
+>Should you have any questions, please contact APIinfo@fec.gov.
