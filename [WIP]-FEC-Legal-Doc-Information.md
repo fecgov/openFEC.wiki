@@ -5,7 +5,7 @@ These are the information for FEC seven legal documents
 | 2 | Current MUR | murs | MUR | fecmur | modified/5min |
 | 3 | Administrative fines | admin_fines | AF | fecmur | modified/5min |
 | 4 | Alternative dispute resolution | adrs | ADR | fecmur | modified/5min |
-| 5 | statutes | statutes | -- | -- | Sunday |
+| 5 | statutes | statutes | -- | -- | http://uscode.house.gov |
 | 6 | regulations | regulations | -- | ereg |year |
 | 7 | Archived MUR | arc_murs | -- | mur_arch | -- |
 
