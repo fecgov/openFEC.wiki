@@ -1,6 +1,6 @@
 These are the instructions to create a snapshot/backup and restore data for the legal API.
 
-Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/services/elasticsearch24/) to check for changes and to add more context
+Look at the [official docs elastic search on cloud.gov](https://cloud.gov/docs/services/elasticsearch56/) to check for changes and to add more context
 
 # Management Commands
 
