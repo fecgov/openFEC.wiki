@@ -32,6 +32,7 @@ export secret_access_key="xxxxxxx"
 export bucket="xxxxxxx"
 export region="xxxxxxx"
 ```
+**Be sure to set these in the window you're running celery worker as well as the API"
 
 Now you are ready to run the celery worker:
 ```
