@@ -1,4 +1,4 @@
-# <a a name="deprecation-policy"></a>Deprecation and breaking change policy (last updated July 27, 2020)
+# <a a name="deprecation-policy"></a>Deprecation and breaking change policy
 
 Occasionally the Federal Election Commission (FEC) will decide to deprecate, including making breaking changes to an API endpoint, feature, or service. An endpoint, feature, or service that has been *deprecated* will eventually be removed entirely, introducing a *breaking change*. In some cases, a removed endpoint, feature, or service will be replaced by another endpoint, feature, or service. This documentation serves as a guide to handling the cases of an endpoint, feature, or service being:
 
