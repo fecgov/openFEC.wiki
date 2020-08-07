@@ -42,4 +42,5 @@ An example initial email to our API users:
 >Should you have any questions, please contact APIinfo@fec.gov. You can also review our [deprecation policy](https://github.com/fecgov/openFEC/wiki/Deprecation-policy) for more information.
 An example endpoint notice:
 >`/ordinary_endpoint/ Deprecated. To be removed after March 15, 2020. Please use /improved_endpoint/ instead.`
+
 On February 14, 2020, we will send a reminder email containing the same information as the original email. We can shut down access to `/ordinary_endpoint/` on or after March 15, 2020.
