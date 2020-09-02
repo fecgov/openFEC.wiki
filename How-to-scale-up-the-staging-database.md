@@ -1,6 +1,6 @@
 Feel free to copy this checklist into your issue:
 
-- [ ] Let the team know and set up a maintenance window in Pingdom, this could cause downtime
+- [ ] Let the team know and set up a maintenance window in Pingdom, this will likely cause downtime
 
 In the console:
 
