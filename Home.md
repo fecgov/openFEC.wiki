@@ -3,6 +3,7 @@ Welcome to the openFEC wiki!
 ## Database
 **AWS**
 - [Amazon RDS upgrade process](https://github.com/fecgov/openFEC/wiki/Amazon-RDS-upgrade-process)
+- [How to scale up the staging database](https://github.com/fecgov/openFEC/wiki/How-to-scale-up-the-staging-database)
 
 
 **Query Performance**
