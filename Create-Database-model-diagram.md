@@ -163,6 +163,8 @@ digraph {
 "staging.ref_zip_to_district" -> "public.ofec_sched_a_aggregate_state_recipient_totals_mv";            
 }
 ```
-4. Run following statement from the directory where you save the above {name}.dot file
+4. Run following statement from the directory where you save the above {name}.dot file:
+```
 dot -Tsvg -o {name}.svg {name}.dot
+```
 (Change the output file type by changing  -Tsvg to -Tpdf)
