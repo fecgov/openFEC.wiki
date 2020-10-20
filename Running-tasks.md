@@ -4,7 +4,7 @@ If you have a short task that takes less than a day, use [cf tasks](https://docs
 
 Select the desired environment and then: 
 
-``$ cf run-task APP-NAME "TASK" --name TASK-NAME``
+``$ cf run-task APP-NAME --command "TASK" --name TASK-NAME``
 
 You can check on your task with:
 
