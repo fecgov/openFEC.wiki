@@ -1,22 +1,19 @@
 # Test ElasticSearch 7.x.0 locally
 ### 1. Install Elasticsearch 7.x.0 locally (both 7.4.0 and 7.6.0 work well)
-1) Check Java version run: `java -version`
+1)Check Java version run: `java -version`
 jdk: openjdk version "11.0.2" 2019-01-15
 jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
-
-<br />2) you can create folder: es7
+<br />2)you can create folder: es7
 <br />3)run these two commands to install
 <br />`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.4.0-darwin-x86_64.tar.gz`
 <br />`tar -xvf elasticsearch-7.4.0-darwin-x86_64.tar.gz`
-or if you want to install 7.6.0:
+<br /><br />or if you want to install 7.6.0:
 <br />`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.0-darwin-x86_64.tar.gz`
 <br />`tar -xvf elasticsearch-7.6.0-darwin-x86_64.tar.gz`
-
-<br />4) To fix "controller.app can't be opened erroro, open elasticsearch-7.x.0/config/elasticsearch.yml
-below line 37:#path.logs: /path/to/logs
-add: xpack.ml.enabled: false
-
-<br />5) start Elasticsearch
+<br /><br />4) To fix "controller.app can't be opened error", open elasticsearch-7.x.0/config/elasticsearch.yml
+<br />below line 37: `#path.logs: /path/to/logs`
+<br />add: `xpack.ml.enabled: false`
+<br /><br />5) start Elasticsearch
 <br />`cd elasticsearch-7.x.0/bin`
 <br />`./elasticsearch`
 <br />6) Test your local elasticsearch server on browser: http://127.0.0.1:9200/
