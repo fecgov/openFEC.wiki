@@ -1,4 +1,3 @@
-# Test ElasticSearch 7.x.0 locally
 ### 1. Install Elasticsearch 7.x.0 locally (both 7.4.0 and 7.6.0 work well)
 1)Check Java version run: `java -version`
 jdk: openjdk version "11.0.2" 2019-01-15
