@@ -22,6 +22,6 @@ Welcome to the openFEC wiki!
 
 ## Cloud foundry/cloud.gov
 - [Creating S3 Bucket and Website Configuration](https://github.com/fecgov/openFEC/wiki/Creating-S3-Bucket-and-Website-Configuration)
-- [Elasticsearch backup instructions](https://github.com/fecgov/openFEC/wiki/Elasticsearch-backup-instructions)
+- [Elasticsearch 5.6 backup instructions](https://github.com/fecgov/openFEC/wiki/Elasticsearch-backup-instructions)
 - [Running cf tasks](https://github.com/fecgov/openFEC/wiki/Running-tasks)
 - [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
