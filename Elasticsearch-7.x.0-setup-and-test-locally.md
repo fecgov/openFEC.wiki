@@ -32,12 +32,21 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />Example2: create index: **archived_murs** and two aliases: archived_murs_index and docs_search
 <br />`python manage.py create_index -i archived_murs -a archived_murs_index,docs_search`
 
-### 4. Check you local Elasticsearch resources on browser
-a) two indexes : http://localhost:9200/_cat/indices?v
-<br />b) aliases under each index: http://localhost:9200/_aliases?pretty
-<br />c) mappings under each index: http://localhost:9200/_mappings
+### 4. Display local Elasticsearch resources
+1)Display index and alias
+<br />From terminal: `python manage.py display_index_alias`
+<br />From browser: http://localhost:9200/_cat/indices?v
+<br />http://localhost:9200/_aliases?pretty
+<br /><br />2)display mappings
+<br />From terminal: `python manage.py display_mappings`
+<br />From browser: http://localhost:9200/_mappings
 
-### 5. Run: upload single archived MUR on terminal:
+### 5. Delete index and alias
+`python manage.py delete_index -i <index_name>`
+<br /><br />Example1: `python manage.py delete_index -i docs`
+<br />Example2: `python manage.py delete_index -i archived_murs`
+
+### 6. Run: upload single archived MUR on terminal:
 a) set DEBUG mode: uncomment webservices/legal_docs/archived_murs.py line 17)
 <br />b) Run command to upload a single archived MUR on terminal:
 <br />`python manage.py load_archived_murs -m 179`
