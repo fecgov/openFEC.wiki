@@ -48,23 +48,28 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 
 ### 6. Upload legal docs to local elasticsearch server
 Notes:
-<br />a)The legal pdf file won't upload to S3 bucket when you upload from local.
-<br />b)You can un-comment this line (`logger.setLevel(logging.DEBUG)`)on the top of each upload python file to set DEBUG mode.
-<br />c)All document types Under index 'docs':   
+<br />a)The legal pdf files won't upload to S3 bucket when you upload from local.
+<br />b)You can un-comment this line (`logger.setLevel(logging.DEBUG)`) on the top of each upload python file to enable DEBUG mode.
+<br />c)All document types (ES mapping type) Under index 'docs':   
     `'advisory_opinions',`
     `'murs',`
     `'adrs',`
     `'admin_fines',`
     `'statutes',`
     `'regulations'`
-<br /><br />d)The document type Under index 'archived_murs':
+<br />d)The document type (ES mapping type) Under index 'archived_murs':
     `'murs'`
-<br /><br />1) Upload AO (type = advisory_opinions; advisory_opinions.py)
+<br /><br />1) Upload AO (advisory_opinions.py)
 <br />`python manage.py load_advisory_opinions -f YYYY-MM`
-<br />(load AO docs from YYYY-MM to now)
+<br />(this command will load AO docs from YYYY-MM to now)
 <br />Example: `python manage.py load_advisory_opinions -f 2020-03`
-<br />Test on browser: http://localhost:9200/docs/_doc/YYYY-MM
-<br />Example: http://localhost:9200/docs/_doc/2020-05
+<br />Test on browser: http://localhost:9200/docs/_doc/2020-05
+<br /><br />
+<br /><br />2) Upload current murs (current_case.py)
+<br />`python manage.py load_current_murs` (upload all current murs docs)
+<br />`python manage.py load_current_murs -s <mur_no>` (upload one current murs doc)
+<br />ex: `python manage.py load_current_murs -s 7217`
+<br />Test on browser: http://localhost:9200/docs/_doc/mur_7212
 <br /><br />
 
 
