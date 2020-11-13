@@ -6,7 +6,7 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />3)run these two commands to install
 <br />`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.4.0-darwin-x86_64.tar.gz`
 <br />`tar -xvf elasticsearch-7.4.0-darwin-x86_64.tar.gz`
-<br /><br />or if you want to install 7.6.0:
+<br /><br />or if you want to install ES7.6.0:
 <br />`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.0-darwin-x86_64.tar.gz`
 <br />`tar -xvf elasticsearch-7.6.0-darwin-x86_64.tar.gz`
 <br /><br />4) To fix "controller.app can't be opened error", open elasticsearch-7.x.0/config/elasticsearch.yml
@@ -17,16 +17,20 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />`./elasticsearch`
 <br />6) Test your local elasticsearch server on browser: http://127.0.0.1:9200/
 
-### 2. Get your local openFEC repo ready
-a) Check out dev branch
-<br />b) enter virtual env
-<br />c) point to dev db
+### 2. Setup openFEC repo environment 
+1)Check out branch: **feature/upgrade-es7-service**
+<br />(checkout **develop** branch after merging [PR#4657: Upgrade es7 service](https://github.com/fecgov/openFEC/pull/4657))
+<br />2) run: `pip install -r requirements.txt` 
+<br />3) point to dev db
 
-### 3. Create es-index, alias, mapping (run commands on terminal)
-a) create index: docs
-<br />`./manage.py create_docs_index`
-<br />b) create index: archived_murs
-<br />`./manage.py create_archived_murs_index`
+### 3. Create es-index, alias and mapping
+1)Start local elasticsearch server 7.x.0
+<br />2)Create index
+<br />`python manage.py create_index -i <index_name> -a [alias1,alias2,...]`
+<br /><br />Example1: create index **docs** and two aliases: docs_index and docs_search
+<br />`python manage.py create_index`
+<br />Example2: create index: **archived_murs** and two aliases: archived_murs_index and docs_search
+<br />`python manage.py create_index -i archived_murs -a archived_murs_index,docs_search`
 
 ### 4. Check you local Elasticsearch resources on browser
 a) two indexes : http://localhost:9200/_cat/indices?v
