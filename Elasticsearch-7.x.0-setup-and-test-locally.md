@@ -29,8 +29,8 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />`python manage.py create_index -i <index_name> -a [alias1,alias2,...]`
 <br /><br />Example1: create index **docs** and two aliases: docs_index and docs_search
 <br />`python manage.py create_index`
-<br />Example2: create index: **archived_murs** and two aliases: archived_murs_index and docs_search
-<br />`python manage.py create_index -i archived_murs -a archived_murs_index,docs_search`
+<br />Example2: create index: **archived_murs** and two aliases: archived_murs_alias and docs_search
+<br />`python manage.py create_index -i archived_murs -a archived_murs_alias,docs_search`
 
 ### 4. Display local Elasticsearch resources
 1)Display index and alias
@@ -46,20 +46,29 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br /><br />Example1: `python manage.py delete_index -i docs`
 <br />Example2: `python manage.py delete_index -i archived_murs`
 
-### 6. Run: upload single archived MUR on terminal:
-a) set DEBUG mode: uncomment webservices/legal_docs/archived_murs.py line 17)
-<br />b) Run command to upload a single archived MUR on terminal:
-<br />`python manage.py load_archived_murs -m 179`
-<br />`python manage.py load_archived_murs -m 1252`
-<br /><br />Check the MURs you just upload from browser:
-<br />(total archived_murs count:)
-http://localhost:9200/archived_murs/_count?q=:
-<br />(single pdf:)
-http://localhost:9200/archived_murs/murs/mur_179/?pretty
-<br />(multi pdf:)
-http://localhost:9200/archived_murs/murs/mur_1252/?pretty
+### 6. Upload legal docs to local elasticsearch server
+Notes:
+<br />a)The legal pdf file won't upload to S3 bucket when you upload from local.
+<br />b)You can un-comment this line (`logger.setLevel(logging.DEBUG)`)on the top of each upload python file to set DEBUG mode.
+<br />c)All document types Under index 'docs':   
+    `'advisory_opinions',`
+    `'murs',`
+    `'adrs',`
+    `'admin_fines',`
+    `'statutes',`
+    `'regulations'`
+<br /><br />d)The document type Under index 'archived_murs':
+    `'murs'`
+<br /><br />1) Upload AO (type = advisory_opinions; advisory_opinions.py)
+<br />`python manage.py load_advisory_opinions -f YYYY-MM`
+<br />(load AO docs from YYYY-MM to now)
+<br />Example: `python manage.py load_advisory_opinions -f 2020-03`
+<br />Test on browser: http://localhost:9200/docs/_doc/YYYY-MM
+<br />Example: http://localhost:9200/docs/_doc/2020-05
+<br /><br />
 
-### 6. Run: upload all archived MURs on terminal:
+
+### 7. upload all archived MURs:
 (take about 3.5 hours locally, you can ctr+c to stop any time)
 <br />`python manage.py load_archived_murs`
 <br />(total archived murs: 4448)
