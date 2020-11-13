@@ -71,9 +71,35 @@ Notes:
 <br />ex: `python manage.py load_current_murs -s 7217`
 <br />Test on browser: http://localhost:9200/docs/_doc/mur_7212
 <br /><br />
-
-
-### 7. upload all archived MURs:
-(take about 3.5 hours locally, you can ctr+c to stop any time)
-<br />`python manage.py load_archived_murs`
-<br />(total archived murs: 4448)
+<br /><br />3) Upload adrs (current_case.py)
+<br />`python manage.py load_adrs` (upload all adr docs)
+<br />`python manage.py load_adrs -s <adr_no>` (upload one adr doc)
+<br />ex: `python manage.py load_adrs -s 008`
+<br />Test on browser: http://localhost:9200/docs/_doc/adr_008
+<br /><br />
+<br /><br />4) Upload admin fines (current_case.py)
+<br />`python manage.py load_admin_fines` (upload all admin fines docs)
+<br />`python manage.py load_admin_fines -s <admin_fines_no>` (upload one admin fines doc)
+<br />ex: `python manage.py load_admin_fines -s 3314`
+<br />Test on browser: http://localhost:9200/docs/_doc/af_3314
+<br /><br />
+<br /><br />5) Upload regulations (regulations.py)
+<br />`python manage.py load_regulations` (upload all regulations docs)
+<br />Test on browser: http://localhost:9200/docs/_doc/9039_3
+<br /><br />
+<br /><br />6) Upload statutes (statutes.py)
+<br />`python manage.py load_statutes` (upload all statutes docs)
+<br />Test on browser: http://localhost:9200/docs/_doc/us/usc/t26/s9009
+<br /><br />
+<br /><br />7) Upload archived MURs (archived_murs.py)
+<br />`python manage.py load_archived_murs` (upload all archived murs docs)
+<br />`python manage.py load_archived_murs -m <mur_no>` (upload one archived murs doc)
+<br />ex: `python manage.py load_archived_murs -m 1252`
+<br />Test on browser: http://localhost:9200/docs/_doc/mur_1252
+<br /><br />
+### 7. Test endpoints
+<br />http://127.0.0.1:5000/v1/legal/search/
+<br />1)path: `/legal/docs/<doc_type>/<no>` (class:GetLegalDocument)
+<br />test url: http://127.0.0.1:5000/v1/legal/docs/murs/7212
+<br /><br />2)path: `/legal/search/` (class:UniversalSearch)
+<br />test url: http://127.0.0.1:5000/v1/legal/search/?case_no=3744&type=murs
