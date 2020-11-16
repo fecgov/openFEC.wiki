@@ -47,7 +47,14 @@
 <br /><br />2)refresh current legal_docs with zero downtime
 <br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
 <br /><br />
-### 5. Upload individual document type of legal data
+### 5. public and private s3 bucket
+=======on **feature** space======
+<br />1)public s3 bucket (fec-s3-api): store all legal pdf files
+<br />aws s3 ls s3://cg-b7414a07-e23d-4c51-b411-69e83c1d8d12
+<br /><br />2)private s3 bucket (fec-s3-snapshot): store es snapshot files
+<br />aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/ 
+<br /><br />
+### 6. Upload individual document type of legal data
 1)Upload AO (type=advisory_opinions)
 <br />`cf run-task api --command "python manage.py load_advisory_opinions" -m 4G  --name load_advisory_opinions`
 <br /><br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
@@ -68,6 +75,32 @@
 <br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
 <br /><br />ex: `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
 <br /><br />
-### 6. Test endpoints
-
+### 7. Test endpoints
+=====on **feature** space====
+<br />1)Endpoint path: `/legal/search/`
+<br />Show all legal data: https://fec-feature-api.app.cloud.gov/v1/legal/search/
+<br /><br />Test filter by type:
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=advisory_opinions
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=adrs
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=admin_fines
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=regulations
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=statutes
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=archived
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=current
+<br /><br />Test search document keyword:
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=advisory_opinions
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=murs
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=action&type=adrs
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=admin_fines
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=regulations
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=statutes
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&q=peruse
+<br /><br />2)Endpoint path: `/legal/docs/<doc_type>/<no>`
+<br />Test urls:
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/advisory_opinions/2020-05
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/murs/7212
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/murs/179
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/adrs/008
+<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
 
