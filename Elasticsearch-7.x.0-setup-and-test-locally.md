@@ -55,8 +55,8 @@ Notes:
     `'murs',`
     `'adrs',`
     `'admin_fines',`
-    `'statutes',`
-    `'regulations'`
+    `'regulations',`
+    `'statutes'`
 <br />d)The document type (ES mapping type) Under index 'archived_murs':
     `'murs'`
 <br /><br />1) Upload AO (advisory_opinions.py)
