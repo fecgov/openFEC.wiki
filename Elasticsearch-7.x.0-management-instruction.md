@@ -46,5 +46,28 @@
 <br /> `cf run-task api --command "python manage.py initialize_archived_mur_docs" -m 4G --name initialize_arch_mur_data`
 <br /><br />2)refresh current legal_docs with zero downtime
 <br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
-<br />
+<br /><br />
+### 5. Upload individual document type of legal data
+1)Upload AO (type=advisory_opinions)
+<br />`cf run-task api --command "python manage.py load_advisory_opinions" -m 4G  --name load_advisory_opinions`
+<br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
+<br /><br />2)Upload current murs (type=murs and mur_type=current)
+<br />`cf run-task api --command "python manage.py load_current_murs" -m 4G --name load_current_murs`
+<br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
+<br /><br />3)Upload adrs (type=adrs)
+<br />`cf run-task api --command "python manage.py load_adrs"  -m 4G --name load_adrs`
+<br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
+<br /><br />4)Upload admin fines (type=admin_fines)
+<br />`cf run-task api --command "python manage.py load_admin_fines" --name load_admin_fines`
+<br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
+<br /><br />5)Upload regulations (type=regulations)
+<br />`cf run-task api --command "python manage.py load_regulations" --name load_regulations`
+<br /><br />6)Upload statutes (type=statutes)
+<br />`cf run-task api --command "python manage.py load_statutes"--name load_statutes`
+<br /><br />7)Upload archived murs(type=murs and mur_type=archived)
+<br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
+<br />ex: `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
+<br /><br />
+### 6. Test endpoints
+
 
