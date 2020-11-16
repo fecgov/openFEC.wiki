@@ -91,12 +91,12 @@ Notes:
 <br /><br />7) Upload archived MURs (archived_murs.py)
 <br />`python manage.py load_archived_murs` (upload all archived mur docs)
 <br />`python manage.py load_archived_murs -m <mur_no>` (upload single archived murs doc)
-<br />ex: `python manage.py load_archived_murs -m 179`
-<br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_179
+<br />ex: `python manage.py load_archived_murs -m 400`
+<br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_400
 
 ### 7. Test endpoints
 Start server: `./manage.py runserver`
-<br />1)Endpoint path: `/legal/search/` (class:UniversalSearch)
+<br />1)Endpoint path: `/legal/search/` (class: UniversalSearch)
 <br />Show all legal data: http://127.0.0.1:5000/v1/legal/search/
 <br />Test filter by type: 
 <br />http://127.0.0.1:5000/v1/legal/search/?type=advisory_opinions
@@ -107,8 +107,16 @@ Start server: `./manage.py runserver`
 <br />http://127.0.0.1:5000/v1/legal/search/?type=statutes
 <br />http://127.0.0.1:5000/v1/legal/search/?type=murs&mur_type=archived
 <br />http://127.0.0.1:5000/v1/legal/search/?type=murs&mur_type=current
-<br /><br />2)path: `/legal/docs/<doc_type>/<no>` (class:GetLegalDocument)
-<br />test url: 
+<br /><br />Test search document keyword:
+<br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=advisory_opinions
+<br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=murs
+<br />http://127.0.0.1:5000/v1/legal/search/?q=action&type=adrs
+<br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=admin_fines
+<br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=regulations
+<br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=statutes
+<br />http://127.0.0.1:5000/v1/legal/search/?type=murs&q=peruse
+<br /><br />2)path: `/legal/docs/<doc_type>/<no>` (class: GetLegalDocument)
+<br />Test urls: 
 <br />http://127.0.0.1:5000/v1/legal/docs/advisory_opinions/2020-05
 <br />http://127.0.0.1:5000/v1/legal/docs/murs/7212
 <br />http://127.0.0.1:5000/v1/legal/docs/murs/179
