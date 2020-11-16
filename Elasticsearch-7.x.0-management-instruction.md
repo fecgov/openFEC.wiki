@@ -1,44 +1,44 @@
 ### 1. Index management
 1)Create index (default to create index 'docs', 'docs_alias' and 'docs_search')
 <br /> `cf run-task api --command "python manage.py create_index -i <index_name> -a [alias_name1,alias_name2]" -m 2G --name create_index`
-<br />ex1: `cf run-task api --command "python manage.py create_index" -m 2G --name create_index`
+<br /><br />ex1: `cf run-task api --command "python manage.py create_index" -m 2G --name create_index`
 <br />ex2: `cf run-task api --command "python manage.py create_index -i archived_murs -a archived_murs_index,docs_search" -m 2G --name create_index`
 <br /><br />2)Display index and alias
 <br />`cf run-task api --command "python manage.py display_index_alias" -m 2G --name display_index_alias`
 <br /><br />3)Delete an index
 <br /> `cf run-task api --command "python manage.py delete_index -i <index_name>" -m 2G --name delete_index`
-<br /> ex: `cf run-task api --command "python manage.py delete_index -i test_index" -m 2G --name delete_index`
+<br /><br />ex: `cf run-task api --command "python manage.py delete_index -i test_index" -m 2G --name delete_index`
 <br /><br />
 ### 2. Repository management
 1)Create/Configure a repository
 <br />`cf run-task api --command "python manage.py configure_snapshot_repository -r <repository_name>" -m 4G --name configure_snapshot_repository`
-<br />ex1: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_docs" -m 4G --name configure_snapshot_repository`
+<br /><br />ex1: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_docs" -m 4G --name configure_snapshot_repository`
 <br />ex2: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_archived_murs" -m 4G --name configure_snapshot_repository`
 <br /><br />2)Display repository
 <br />`cf run-task api --command "python manage.py display_repositories" -m 2G --name display_repositories`
 <br /><br />3)Delete a repository
 <br />`cf run-task api --command "python manage.py delete_repository -r <repository_name>" -m 4G --name delete_repository`
-<br />ex: `cf run-task api --command "python manage.py delete_repository -r test_repository" -m 4G --name delete_repository`
+<br /><br />ex: `cf run-task api --command "python manage.py delete_repository -r test_repository" -m 4G --name delete_repository`
 <br /><br />
 ### 3. Snapshot and restore management
 1)Create snapshot
 <br />`cf run-task api --command "python manage.py create_es_snapshot -r <repository_name> -i <index_name>" -m 4G --name snapshot_docs`
-<br />ex1: `cf run-task api --command "python manage.py create_es_snapshot -r repository_docs -i docs" -m 4G --name snapshot_docs`
+<br /><br />ex1: `cf run-task api --command "python manage.py create_es_snapshot -r repository_docs -i docs" -m 4G --name snapshot_docs`
 <br />ex2: `cf run-task api --command "python manage.py create_es_snapshot -r repository_archived_murs -i archived_murs -m 4G --name snapshot_archived_murs`
 <br /><br />2)Display snapshot detail 
 <br />Returns all the snapshot details (include uuid) in the repository.
 <br />`cf run-task api --command "python manage.py display_snapshot_detail -s <snapshot pattern>" -m 2G --name display_snapshot_detail`
-<br />ex1: `cf run-task api --command "python manage.py display_snapshot_detail -s docs_202010*" -m 2G --name display_snapshot_detail`
+<br /><br />ex1: `cf run-task api --command "python manage.py display_snapshot_detail -s docs_202010*" -m 2G --name display_snapshot_detail`
 <br />ex2: `cf run-task api --command "python manage.py display_snapshot_detail -r repository_archived_murs -s archived_murs*" -m 2G --name display_snapshot_detail`
 <br /><br />3)Delete a snapshot
 <br />`cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s <snapshot_name>" -m 2G --name delete_snapshot`
-<br />ex1: `cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s docs_202010272134_auto_backup" -m 2G --name delete_snapshot`
+<br /><br />ex: `cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s docs_202010272134_auto_backup" -m 2G --name delete_snapshot`
 <br /><br />4)Restore snapshot without downtime
 <br />`cf run-task api --command "python manage.py restore_es_snapshot -r repository_docs -s <snapshot_name> -i <index_name>" -m 4G --name restore_es_snapshot`
-<br />ex1: `cf run-task api --command "python manage.py restore_es_snapshot -r repository_docs -s docs_202010272132_auto_backup -i docs" -m 4G --name restore_es_snapshot`
+<br /><br />ex: `cf run-task api --command "python manage.py restore_es_snapshot -r repository_docs -s docs_202010272132_auto_backup -i docs" -m 4G --name restore_es_snapshot`
 <br /><br />5)Restore snapshot with downtime (only take 1 second)
 <br />`cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s <snapshot_name -i <index_name>" -m 4G --name restore_es_snapshot_downtime`
-<br />ex: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
+<br /><br />ex: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
 <br /><br />
 ### 4. Upload all legal documents
 1)Initialize upload
@@ -50,23 +50,23 @@
 ### 5. Upload individual document type of legal data
 1)Upload AO (type=advisory_opinions)
 <br />`cf run-task api --command "python manage.py load_advisory_opinions" -m 4G  --name load_advisory_opinions`
-<br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
+<br /><br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
 <br /><br />2)Upload current murs (type=murs and mur_type=current)
 <br />`cf run-task api --command "python manage.py load_current_murs" -m 4G --name load_current_murs`
-<br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
+<br /><br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
 <br /><br />3)Upload adrs (type=adrs)
 <br />`cf run-task api --command "python manage.py load_adrs"  -m 4G --name load_adrs`
-<br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
+<br /><br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
 <br /><br />4)Upload admin fines (type=admin_fines)
 <br />`cf run-task api --command "python manage.py load_admin_fines" --name load_admin_fines`
-<br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
+<br /><br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
 <br /><br />5)Upload regulations (type=regulations)
 <br />`cf run-task api --command "python manage.py load_regulations" --name load_regulations`
 <br /><br />6)Upload statutes (type=statutes)
-<br />`cf run-task api --command "python manage.py load_statutes"--name load_statutes`
+<br />`cf run-task api --command "python manage.py load_statutes" --name load_statutes`
 <br /><br />7)Upload archived murs(type=murs and mur_type=archived)
 <br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
-<br />ex: `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
+<br /><br />ex: `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
 <br /><br />
 ### 6. Test endpoints
 
