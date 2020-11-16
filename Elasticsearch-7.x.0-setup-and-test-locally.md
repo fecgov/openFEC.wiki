@@ -27,9 +27,9 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 1)Start local elasticsearch server 7.x.0
 <br />2)Create index
 <br />`python manage.py create_index -i <index_name> -a [alias1,alias2,...]`
-<br /><br />ex1: create index **docs** and two aliases: docs_index and docs_search
+<br /><br />ex1: create index **docs** and two aliases: docs_alias and docs_search
 <br />`python manage.py create_index`
-<br />ex2: create index: **archived_murs** and two aliases: archived_murs_alias and docs_search
+<br /><br />ex2: create index: **archived_murs** and two aliases: archived_murs_alias and docs_search
 <br />`python manage.py create_index -i archived_murs -a archived_murs_alias,docs_search`
 
 ### 4. Display local Elasticsearch resources
