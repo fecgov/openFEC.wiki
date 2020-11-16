@@ -115,7 +115,7 @@ Start server: `./manage.py runserver`
 <br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=regulations
 <br />http://127.0.0.1:5000/v1/legal/search/?q=house&type=statutes
 <br />http://127.0.0.1:5000/v1/legal/search/?type=murs&q=peruse
-<br /><br />2)path: `/legal/docs/<doc_type>/<no>` (class: GetLegalDocument)
+<br /><br />2)Endpoint path: `/legal/docs/<doc_type>/<no>` (class: GetLegalDocument)
 <br />Test urls: 
 <br />http://127.0.0.1:5000/v1/legal/docs/advisory_opinions/2020-05
 <br />http://127.0.0.1:5000/v1/legal/docs/murs/7212
