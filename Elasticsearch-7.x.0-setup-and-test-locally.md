@@ -93,6 +93,7 @@ Notes:
 <br />`python manage.py load_archived_murs -m <mur_no>` (upload single archived murs doc)
 <br />ex: `python manage.py load_archived_murs -m 400`
 <br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_400
+<br /><br />8)Show all legal data (under all indices): http://localhost:9200/docs/_doc/_search?
 
 ### 7. Test endpoints
 Start server: `./manage.py runserver`
