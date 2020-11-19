@@ -2,7 +2,7 @@
 1)Check Java version run: `java -version`
 jdk: openjdk version "11.0.2" 2019-01-15
 jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
-<br />2)you can create folder: es7
+<br />2)you can create a folder: es7
 <br />3)run these two commands to install
 <br />`curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.4.0-darwin-x86_64.tar.gz`
 <br />`tar -xvf elasticsearch-7.4.0-darwin-x86_64.tar.gz`
@@ -20,8 +20,8 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 ### 2. Setup openFEC repo environment 
 1)Check out branch: **feature/upgrade-es7-service**
 <br />(checkout **develop** branch after merging [PR#4657: Upgrade es7 service](https://github.com/fecgov/openFEC/pull/4657))
-<br />2) run: `pip install -r requirements.txt` 
-<br />3) point to dev db
+<br />2) create a new virtual environment and run: `pip install -r requirements.txt` 
+<br />3) set SQLA_CONN to **dev** db
 
 ### 3. Create es-index, alias and mapping
 1)Start local elasticsearch server 7.x.0
