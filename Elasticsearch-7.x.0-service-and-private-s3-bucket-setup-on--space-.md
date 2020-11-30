@@ -1,4 +1,4 @@
-### 1. Create ES 7.x.0 service instance (~15 minetues)
+### 1. Create ES 7.x.0 service instance (~15 minutes)
 `cf create-service aws-elasticsearch <service_plan_name> <fec_instance_name>`
 <br />ex: `cf create-service aws-elasticsearch  es-medium-ha fec-api-elasticsearch`
 <br />
