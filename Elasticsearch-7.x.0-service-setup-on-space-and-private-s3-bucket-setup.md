@@ -55,4 +55,6 @@
 <br /><br />(4)Add ES_SNAPSHOT_ROLE_ARN to env variable on space
 <br />follow this instruction: [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
 <br />
+### 4. Create repository and test snapshot, restore
+follow this:[Elasticsearch 7.x.0 management instruction](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-management-instruction)
 
