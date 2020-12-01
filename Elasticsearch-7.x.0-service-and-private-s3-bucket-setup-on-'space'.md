@@ -33,7 +33,7 @@
 <br />`}`
 <br /><br />upload to s3 bucket on space
 <br />['dev' space]:
-<br />
+<br />`aws s3api put-bucket-cors --bucket cg-55a0b774-46d0-41ca-bdbd-39c931854856 --cors-configuration file://cors.json --profile s3-dev-snapshot`
 <br /><br />['stage' space]:
 <br />`aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
 <br /><br />['feature' space]:
