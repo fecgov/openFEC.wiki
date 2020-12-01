@@ -48,11 +48,29 @@
 <br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
 <br /><br />
 ### 5. public and private s3 bucket
+=======on **dev** space======
+<br />1)public s3 bucket (fec-s3-api): store all legal pdf files
+<br />`aws s3 ls s3://`
+<br /><br />2)private s3 bucket (fec-s3-snapshot): store es snapshot files
+<br />`aws s3 ls s3://..../es-backups/` 
+<br /><br />
+=======on **stage** space======
+<br />1)public s3 bucket (fec-s3-api): store all legal pdf files
+<br />`aws s3 ls s3://cg-d3527d7d-0344-45b5-aab6-5a39d2aa409f`
+<br /><br />2)private s3 bucket (fec-s3-snapshot): store es snapshot files
+<br />`aws s3 ls s3://cg-52c16ed3-879b-4163-951a-50b1c8b79f8b/es-backups/`
+<br /><br />
+=======on **prod** space======
+<br />1)public s3 bucket (fec-s3-api): store all legal pdf files
+<br />`aws s3 ls s3://....`
+<br /><br />2)private s3 bucket (fec-s3-snapshot): store es snapshot files
+<br />`aws s3 ls s3://.../es-backups/` 
+<br /><br />
 =======on **feature** space======
 <br />1)public s3 bucket (fec-s3-api): store all legal pdf files
-<br />aws s3 ls s3://cg-b7414a07-e23d-4c51-b411-69e83c1d8d12
+<br />`aws s3 ls s3://cg-b7414a07-e23d-4c51-b411-69e83c1d8d12`
 <br /><br />2)private s3 bucket (fec-s3-snapshot): store es snapshot files
-<br />aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/ 
+<br />`aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/` 
 <br /><br />
 ### 6. Upload individual document type of legal data
 1)Upload AO (type=advisory_opinions)
