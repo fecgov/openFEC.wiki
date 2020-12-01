@@ -20,9 +20,9 @@
 <br />check env s3_credentials value: `echo "${s3_credentials}"`
 <br /><br />`s3_bucket=$(echo "${s3_credentials}" | jq -r '.bucket')`
 <br />check env s3_bucket value: `echo "${s3_bucket}"`
-<br /><br />d)Generate a **cors.json**:
-<br />
-`{"CORSRules": [`
+<br /><br />d)Upload the CORS policy to private s3 bucket
+<br />Create a **cors.json** on local and copy below rules into **cors.json**
+<br />`{"CORSRules": [`
 <br />    `{`
 <br />      `"AllowedOrigins": ["*"],`
 <br />      `"AllowedHeaders": ["*"],`
@@ -33,10 +33,11 @@
 <br />`}`
 <br /><br />upload to s3 bucket on space
 <br />['dev' space]:
-<br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
+<br />
 <br /><br />['stage' space]:
 <br />`aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
 <br /><br />['feature' space]:
+<br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
 <br />
 <br /><br />['prod' space]:
 <br />
@@ -47,11 +48,11 @@
 <br /><br />(2)Get service key for fec es instance
 <br />`cf service-key <fec_es_instance_name> <fec_es_instance_name_key>`
 <br />ex: `cf service-key fec-api-elasticsearch fec-api-elasticsearch-key`
-<br /><br />(3)Get Elasticsearch service snapshotRoleARN
+<br /><br />(3)Get Elasticsearch service **snapshotRoleARN**
 <br />`es_arn=$(cf service-key fec-api-elasticsearch fec-api-elasticsearch-key | tail -n +3)`
 <br />`echo "${es_arn}"`
 <br />`snapshotRoleARN=$(echo "${es_arn}" | jq -r '.snapshotRoleARN')`
-<br />`echo “${snapshotRoleARN}"`
+<br />`echo "${snapshotRoleARN}"`
 <br /><br />(4)Add ES_SNAPSHOT_ROLE_ARN to env variable on space
 <br />follow this instruction: [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
 <br />
