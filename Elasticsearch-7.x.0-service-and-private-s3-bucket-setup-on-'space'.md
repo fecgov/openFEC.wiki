@@ -20,7 +20,7 @@
 <br />check env s3_credentials value: `echo "${s3_credentials}"`
 <br /><br />`s3_bucket=$(echo "${s3_credentials}" | jq -r '.bucket')`
 <br />check env s3_bucket value: `echo "${s3_bucket}"`
-<br /><br />d)Upload the CORS policy to private s3 bucket
+<br /><br />d)Connect to new S3 bucket and upload the CORS policy to private s3 bucket
 <br />Create a **cors.json** on local and copy below rules into **cors.json**
 <br />`{"CORSRules": [`
 <br />    `{`
