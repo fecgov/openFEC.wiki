@@ -58,4 +58,23 @@
 <br />
 ### 4. Create repository and test snapshot, restore
 follow this:[Elasticsearch 7.x.0 management instruction](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-management-instruction)
-
+<br />
+### 5. How to put back ES56 service
+(1)Re-name s3 service
+<br />`cf rename-service <org_instance_name> <new_instance_name>`
+<br />ex(maybe need type commend manually):`cf rename-service fec-s3-api fec-s3-dev`
+<br /><br />
+(2)push your test openFEC branch to circleci
+<br />this will bind-service api fec-api-search56
+<br /><br />
+(3)unbind ES74 (manually)
+<br />`cf unbind-service api <fec_es_instance_name>`
+<br />ex: `cf unbind-service api fec-api-elasticsearch`
+<br />ex: `cf unbind-service celery-beat fec-api-elasticsearch`
+<br />ex: `cf unbind-service celery-worker fec-api-elasticsearch`
+<br /><br />
+(4)Delete ES7 service
+<br />`cf delete-service-key <fec_es_instance_name> <fec_es_instance_key>`
+<br />ex: `cf delete-service-key fec-api-elasticsearch fec-api-elasticsearch-key`
+<br />ex: `cf delete-service-key fec-api-elasticsearch fec-api-elasticsearch-key`
+<br />ex: `cf delete-service fec-api-elasticsearch`
