@@ -2,7 +2,7 @@
 1) Create index (by default creates 'docs' index, and two aliases - 'docs_alias' and 'docs_search')
 <br /> `cf run-task api --command "python manage.py create_index -i <index_name> -a [alias_name1,alias_name2]" -m 2G --name create_index`
 <br />ex1: `cf run-task api --command "python manage.py create_index" -m 2G --name create_index`
-<br />ex2: `cf run-task api --command "python manage.py create_index -i archived_murs -a archived_murs_index,docs_search" -m 2G --name create_index`
+<br />ex2: `cf run-task api --command "python manage.py create_index -i archived_murs -a archived_murs_alias,docs_search" -m 2G --name create_index`
 <br /><br />
 2) Display index and alias
 <br />`cf run-task api --command "python manage.py display_index_alias" -m 2G --name display_index_alias`
