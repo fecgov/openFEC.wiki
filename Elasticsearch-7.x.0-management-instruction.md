@@ -42,13 +42,14 @@
 <br />`cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s <snapshot_name>" -m 2G --name delete_snapshot`
 <br />ex: `cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s docs_202010272134_auto_backup" -m 2G --name delete_snapshot`
 <br /><br />
-4) Restore snapshot without downtime
+4) Restore snapshot without downtime, this command restores 'docs' index snapshot only.
 <br />`cf run-task api --command "python manage.py restore_es_snapshot -r repository_docs -s <snapshot_name> -i <index_name>" -m 4G --name restore_es_snapshot`
 <br />ex: `cf run-task api --command "python manage.py restore_es_snapshot -r repository_docs -s docs_202010272132_auto_backup -i docs" -m 4G --name restore_es_snapshot`
 <br /><br />
 5) Restore snapshot with downtime (takes approximately < a second to restore)
 <br />`cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s <snapshot_name -i <index_name>" -m 4G --name restore_es_snapshot_downtime`
-<br />ex: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
+<br />ex1: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
+<br />ex2: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_archived_murs -s archived_murs_202010272130_auto_backup -i archived_murs" -m 4G --name restore_es_snapshot_downtime`
 <br /><br />
 
 ### 4. **Upload all legal documents**
