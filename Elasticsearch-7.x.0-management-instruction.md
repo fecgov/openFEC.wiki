@@ -15,8 +15,8 @@
 ### 2. **Repository management**
 1) Register or Configure a repository
 <br />`cf run-task api --command "python manage.py configure_snapshot_repository -r <repository_name>" -m 4G --name configure_docs_snapshot_repository`
-<br />ex1: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_docs" -m 4G --name configure_archived_murs_snapshot_repository`
-<br />ex2: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_archived_murs" -m 4G --name configure_snapshot_repository`
+<br />ex1: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_docs" -m 4G --name configure_docs_snapshot_repository`
+<br />ex2: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_archived_murs" -m 4G --name configure_archived_murs_snapshot_repository`
 <br /><br />
 2) Display repository
 <br />`cf run-task api --command "python manage.py display_repositories" -m 2G --name display_repositories`
