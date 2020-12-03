@@ -153,4 +153,9 @@
 <br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/murs/179
 <br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/adrs/008
 <br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
-
+<br /><br />=====on **dev** space====
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/
+<br /><br />=====on **stage** space====
+<br />https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
+<br /><br />=====on **prod** space====
+<br /> https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
