@@ -2,8 +2,9 @@
 `cf create-service aws-elasticsearch <service_plan_name> <fec_instance_name>`
 <br />ex: `cf create-service aws-elasticsearch  es-medium-ha fec-api-elasticsearch`
 <br />
-### 2. Setup private S3 bucket
-(1)Create private s3 bucket (It will store the ES snapshot files)
+### 2. Setup private S3 bucket (one time setup)
+Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups)
+<br />(1)Create private s3 bucket (It will store the ES snapshot files)
 <br />`cf create-service s3 basic <s3_bucket_instance_name>`
 <br />ex:  `cf create-service s3 basic fec-s3-snapshot`
 <br /><br />(2)Get S3 bucket name
@@ -43,17 +44,14 @@
 <br />
 ### 3. Bind private S3 bucket to ES7 service and get snapshotRoleARN
 (1)Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
-<br />`cf create-service-key <fec_es_instance_name> <fec_es_instance_name_key> -c '{"bucket":"${s3_bucket}"}'`
+<br />`export s3_bucket=<bucket_name>`
+`cf create-service-key <fec_es_instance_name> <fec_es_instance_name_key> -c '{"bucket":"${s3_bucket}"}'`
 <br />ex: `cf create-service-key fec-api-elasticsearch fec-api-elasticsearch-key -c '{"bucket":"${s3_bucket}"}'`
 <br /><br />(2)Get service key for fec es instance
 <br />`cf service-key <fec_es_instance_name> <fec_es_instance_name_key>`
 <br />ex: `cf service-key fec-api-elasticsearch fec-api-elasticsearch-key`
-<br /><br />(3)Get Elasticsearch service **snapshotRoleARN**
-<br />`es_arn=$(cf service-key fec-api-elasticsearch fec-api-elasticsearch-key | tail -n +3)`
-<br />`echo "${es_arn}"`
-<br />`snapshotRoleARN=$(echo "${es_arn}" | jq -r '.snapshotRoleARN')`
-<br />`echo "${snapshotRoleARN}"`
-<br /><br />(4)Add ES_SNAPSHOT_ROLE_ARN to env variable on space
+<br /><br />(3)Get Elasticsearch service **snapshotRoleARN** from step (2)
+<br /><br />(4)Add/Update 'ES_SNAPSHOT_ROLE_ARN' env variable on <space>
 <br />follow this instruction: [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
 <br />
 ### 4. Create repository and test snapshot, restore
