@@ -44,8 +44,8 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />
 ### 3. Bind private S3 bucket to ES7 service and get snapshotRoleARN
 (1)Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
-<br />`export s3_bucket=<bucket_name>`
-`cf create-service-key <fec_es_instance_name> <fec_es_instance_name_key> -c '{"bucket":"${s3_bucket}"}'`
+<br />run: `export s3_bucket=<bucket_name>`
+<br />`cf create-service-key <fec_es_instance_name> <fec_es_instance_name_key> -c '{"bucket":"${s3_bucket}"}'`
 <br />ex: `cf create-service-key fec-api-elasticsearch fec-api-elasticsearch-key -c '{"bucket":"${s3_bucket}"}'`
 <br /><br />(2)Get service key for fec es instance
 <br />`cf service-key <fec_es_instance_name> <fec_es_instance_name_key>`
