@@ -4,10 +4,11 @@
 <br />
 ### 2. Setup private S3 bucket (one time setup)
 Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups)
-<br />(1)Create private s3 bucket (It will store the ES snapshot files)
+1) Create private s3 bucket (It will store the ES snapshot files)
 <br />`cf create-service s3 basic <s3_bucket_instance_name>`
 <br />ex:  `cf create-service s3 basic fec-s3-snapshot`
-<br /><br />(2)Get S3 bucket name
+<br /><br />
+2) Get S3 bucket name
 <br />a)Create a service key to access S3 credentials 
 <br />`cf create-service-key <service_instance_name> <service_key_name>`
 <br />ex:  `cf create-service-key fec-s3-snapshot fec-s3-snapshot-key`
@@ -39,11 +40,10 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />`aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
 <br /><br />['feature' space]:
 <br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
-<br />
 <br /><br />['prod' space]:
-<br />
+<br />` `
 ### 3. Bind private S3 bucket to ES7 service and get snapshotRoleARN
-(1)Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
+1) Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
 <br />a)run: `export s3_bucket=<bucket_name>`
 <br /> on dev: `export s3_bucket=cg-55a0b774-46d0-41ca-bdbd-39c931854856`
 <br /> on stage: `export s3_bucket=cg-52c16ed3-879b-4163-951a-50b1c8b79f8b`
@@ -51,32 +51,33 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br /> on feature: `export s3_bucket=cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569`
 <br /><br />b)run: `cf create-service-key <fec_es_instance_name> <fec_es_instance_name_key> -c '{"bucket":"${s3_bucket}"}'`
 <br />ex: `cf create-service-key fec-api-elasticsearch fec-api-elasticsearch-key -c '{"bucket":"${s3_bucket}"}'`
-<br /><br />(2)Get service key for fec es instance
+<br /><br />
+2) Get service key for fec es instance
 <br />`cf service-key <fec_es_instance_name> <fec_es_instance_name_key>`
 <br />ex: `cf service-key fec-api-elasticsearch fec-api-elasticsearch-key`
-<br /><br />(3)Get Elasticsearch service **snapshotRoleARN** from step (2)
-<br /><br />(4)Add/Update 'ES_SNAPSHOT_ROLE_ARN' env variable on <space>
+<br /><br />
+3) Get Elasticsearch service **snapshotRoleARN** from step (2)
+<br /><br />
+4) Add/Update 'ES_SNAPSHOT_ROLE_ARN' env variable on <space>
 <br />follow this instruction: [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
-<br />
 ### 4. Create repository and test snapshot, restore
 follow this:[Elasticsearch 7.x.0 management instruction](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-management-instruction)
-<br />
 ### 5. How to put back ES56 service
-(1)Re-name s3 service
+1) Re-name s3 service
 <br />`cf rename-service <org_instance_name> <new_instance_name>`
 <br />ex(maybe need type commend manually):
 <br />`cf rename-service fec-s3-api fec-s3-dev`
 <br /><br />
-(2)Rebuild the latest api to circleci
+2) Rebuild the latest api to circleci
 <br />this will bind-service api, celery-beat, celery-worker to fec-api-search56
 <br /><br />
-(3)unbind app from ES74 (manually)
+3) unbind app from ES74 (manually)
 <br />`cf unbind-service api <fec_es_instance_name>`
 <br />ex: `cf unbind-service api fec-api-elasticsearch`
 <br />ex: `cf unbind-service celery-beat fec-api-elasticsearch`
 <br />ex: `cf unbind-service celery-worker fec-api-elasticsearch`
 <br /><br />
-(4)Delete ES7 service
+4) Delete ES7 service
 <br />`cf delete-service-key <fec_es_instance_name> <fec_es_instance_key>`
 <br />ex: `cf delete-service-key fec-api-elasticsearch fec-api-elasticsearch-key`
 <br />ex: `cf delete-service fec-api-elasticsearch`
