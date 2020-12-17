@@ -23,6 +23,7 @@ You will need AWS variables to test upload and download to s3.
 ```
 cf target -s <space>
 cf env api
+# Look for the s3 service named 'fec-s3-api'
 export AWS_ACCESS_KEY_ID ="xxxxxxx"
 export AWS_SECRET_ACCESS_KEY ="xxxxxxx"
 export AWS_PUBLIC_BUCKET ="xxxxxxx"
