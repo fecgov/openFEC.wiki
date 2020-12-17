@@ -18,19 +18,15 @@ var that needs to be set to test slack and nightly refresh:
 ```
 SLACK_HOOK
 ```
-var that needs to be set to test nightly refresh:
-```
-NEW_RELIC_APP_NAME
-```
 
 You will need AWS variables to test upload and download to s3. 
 ```
 cf target -s <space>
 cf env api
-export access_key_id="xxxxxxx"
-export secret_access_key="xxxxxxx"
-export bucket="xxxxxxx"
-export region="xxxxxxx"
+export AWS_ACCESS_KEY_ID ="xxxxxxx"
+export AWS_SECRET_ACCESS_KEY ="xxxxxxx"
+export AWS_PUBLIC_BUCKET ="xxxxxxx"
+export AWS_DEFAULT_REGION ="xxxxxxx"
 ```
 **Be sure to set these in the window you're running celery worker as well as the API"
 
