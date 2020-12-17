@@ -29,7 +29,7 @@ export AWS_SECRET_ACCESS_KEY="xxxxxxx"
 export AWS_PUBLIC_BUCKET="xxxxxxx"
 export AWS_DEFAULT_REGION="xxxxxxx"
 ```
-**Be sure to set these in the window you're running celery worker as well as the API"
+**Be sure to set these in the window you're running celery worker as well as the API**
 
 Now you are ready to run the celery worker:
 ```
