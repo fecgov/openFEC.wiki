@@ -24,10 +24,10 @@ You will need AWS variables to test upload and download to s3.
 cf target -s <space>
 cf env api
 # Look for the s3 service named 'fec-s3-api'
-export AWS_ACCESS_KEY_ID ="xxxxxxx"
-export AWS_SECRET_ACCESS_KEY ="xxxxxxx"
-export AWS_PUBLIC_BUCKET ="xxxxxxx"
-export AWS_DEFAULT_REGION ="xxxxxxx"
+export AWS_ACCESS_KEY_ID="xxxxxxx"
+export AWS_SECRET_ACCESS_KEY="xxxxxxx"
+export AWS_PUBLIC_BUCKET="xxxxxxx"
+export AWS_DEFAULT_REGION="xxxxxxx"
 ```
 **Be sure to set these in the window you're running celery worker as well as the API"
 
