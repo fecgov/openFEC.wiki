@@ -24,8 +24,9 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />check env s3_credentials value: `echo "${s3_credentials}"`
 <br /><br />`s3_bucket=$(echo "${s3_credentials}" | jq -r '.bucket')`
 <br />check env s3_bucket value: `echo "${s3_bucket}"`
-<br /><br />d)Connect to new S3 bucket and upload the CORS policy to private s3 bucket
-<br />Create a **cors.json** on local and copy below rules into **cors.json**
+<br /><br />d)Connect to new S3 bucket :
+<br /> `aws configure` and enter the bucket creds 
+<br /> Create a **cors.json** on local and copy below rules into **cors.json**. Upload the CORS policy to private s3 bucket.
 <br />`{"CORSRules": [`
 <br />    `{`
 <br />      `"AllowedOrigins": ["*"],`
@@ -37,13 +38,17 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />`}`
 <br /><br />upload to s3 bucket on space
 <br />['dev' space]:
+<br /> `aws s3 ls s3://cg-55a0b774-46d0-41ca-bdbd-39c931854856/`
 <br />`aws s3api put-bucket-cors --bucket cg-55a0b774-46d0-41ca-bdbd-39c931854856 --cors-configuration file://cors.json --profile s3-dev-snapshot`
 <br /><br />['stage' space]:
+<br /> `aws s3 ls s3://cg-52c16ed3-879b-4163-951a-50b1c8b79f8b/`
 <br />`aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
 <br /><br />['feature' space]:
+<br /> `aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/`
 <br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
 <br /><br />['prod' space]:
-<br />`aws s3api put-bucket-cors --bucket cg-a779d3fe-b4a5-4f36-ac11-704d858e0032 --cors-configuration file://cors.json --profile s3-prod-snapshot`
+<br /> `aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/`
+<br /> `aws s3api put-bucket-cors --bucket cg-a779d3fe-b4a5-4f36-ac11-704d858e0032 --cors-configuration file://cors.json --profile s3-prod-snapshot`
 ### 3. Bind private S3 bucket to ES7 service and get snapshotRoleARN
 1) Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
 <br />a)run: `export s3_bucket=<bucket_name>`
