@@ -43,7 +43,7 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br /><br />['feature' space]:
 <br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
 <br /><br />['prod' space]:
-<br />` `
+<br />`aws s3api put-bucket-cors --bucket cg-a779d3fe-b4a5-4f36-ac11-704d858e0032 --cors-configuration file://cors.json --profile s3-prod-snapshot`
 ### 3. Bind private S3 bucket to ES7 service and get snapshotRoleARN
 1) Assign the new s3 bucket to Elasticsearch instance (keep in the same terminal)
 <br />a)run: `export s3_bucket=<bucket_name>`
