@@ -1,6 +1,6 @@
 ### 1. Create ES 7.x.0 service instance (~15 minutes)
 `cf create-service aws-elasticsearch <service_plan_name> <fec_instance_name>`
-<br />on prod: `cf create-service aws-elasticsearch  es-medium-ha fec-api-elasticsearch`
+<br />on prod: `cf create-service aws-elasticsearch  es-medium fec-api-elasticsearch`
 <br />on stage: `cf create-service aws-elasticsearch  es-medium fec-api-elasticsearch`
 <br />on dev: `cf create-service aws-elasticsearch  es-dev fec-api-elasticsearch`
 <br />
@@ -85,6 +85,8 @@ follow this:[Elasticsearch 7.x.0 management instruction](https://github.com/fecg
 <br />ex: `cf unbind-service celery-worker fec-api-elasticsearch`
 <br /><br />
 4) Delete ES7 service
+<br />Check service key: `cf service-keys <fec_es_instance_name>`
+<br />ex: `cf service-keys fec-api-elasticsearch
 <br />`cf delete-service-key <fec_es_instance_name> <fec_es_instance_key>`
 <br />ex: `cf delete-service-key fec-api-elasticsearch fec-api-elasticsearch-key`
 <br />ex: `cf delete-service fec-api-elasticsearch`
