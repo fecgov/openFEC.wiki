@@ -17,15 +17,8 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br /><br />b)Get s3 credentials
 <br />`cf service-key <service_instance_name> <service_key_name>`
 <br />ex:  `cf service-key fec-s3-snapshot fec-s3-snapshot-key`
-<br /><br />c)Install jq(Lightweight command-line JSON processor) to get s3 bucket name (keep in same terminal)
-<br />`brew list`
-<br />`brew install jq`
-<br /><br />`s3_credentials=$(cf service-key fec-s3-snapshot fec-s3-snapshot-key | tail -n +3)`
-<br />check env s3_credentials value: `echo "${s3_credentials}"`
-<br /><br />`s3_bucket=$(echo "${s3_credentials}" | jq -r '.bucket')`
-<br />check env s3_bucket value: `echo "${s3_bucket}"`
-<br /><br />d)Connect to new S3 bucket :
-<br /> `aws configure` and enter the bucket creds 
+<br /><br />c)Connect to new S3 bucket :
+<br /> `aws configure` and enter the bucket credentials 
 <br /> Create a **cors.json** on local and copy below rules into **cors.json**. Upload the CORS policy to private s3 bucket.
 <br />`{"CORSRules": [`
 <br />    `{`
@@ -36,16 +29,16 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />    `}`
 <br />  `]`
 <br />`}`
-<br /><br />upload to s3 bucket on space
+<br /><br />upload **cors.json** to s3 bucket on space
 <br />['dev' space]:
 <br /> `aws s3 ls s3://cg-55a0b774-46d0-41ca-bdbd-39c931854856/`
-<br />`aws s3api put-bucket-cors --bucket cg-55a0b774-46d0-41ca-bdbd-39c931854856 --cors-configuration file://cors.json --profile s3-dev-snapshot`
+<br /> `aws s3api put-bucket-cors --bucket cg-55a0b774-46d0-41ca-bdbd-39c931854856 --cors-configuration file://cors.json --profile s3-dev-snapshot`
 <br /><br />['stage' space]:
 <br /> `aws s3 ls s3://cg-52c16ed3-879b-4163-951a-50b1c8b79f8b/`
-<br />`aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
+<br /> `aws s3api put-bucket-cors --bucket cg-52c16ed3-879b-4163-951a-50b1c8b79f8b --cors-configuration file://cors.json --profile s3-stage-snapshot`
 <br /><br />['feature' space]:
 <br /> `aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/`
-<br />`aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
+<br /> `aws s3api put-bucket-cors --bucket cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569 --cors-configuration file://cors.json --profile s3-feature-snapshot`
 <br /><br />['prod' space]:
 <br /> `aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/`
 <br /> `aws s3api put-bucket-cors --bucket cg-a779d3fe-b4a5-4f36-ac11-704d858e0032 --cors-configuration file://cors.json --profile s3-prod-snapshot`
