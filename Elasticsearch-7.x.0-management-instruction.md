@@ -175,14 +175,14 @@
 4) Open log terminal: `cf logs <task_name>`
 wait 2 hours to load legal docs
 5) Unbind headless app from services
-`cf us pre-load-legal-doc-kill-12222020 fec-api-elasticsearch`
+<br />`cf us pre-load-legal-doc-kill-12222020 fec-api-elasticsearch`
 <br />`cf us pre-load-legal-doc-kill-12222020 fec-elasticache-redis`
 <br />`cf us pre-load-legal-doc-kill-12222020 fec-s3-api`
 <br />`cf us pre-load-legal-doc-kill-12182020 fec-s3-snapshot`
-<br />1cf us pre-load-legal-doc-kill-12182020 fec-creds-<space>`
-6) Recreate ARN and update env variable
+<br />`cf us pre-load-legal-doc-kill-12182020 fec-creds-<space>`
+6) Re-create ARN and update env variable
 Follow wiki: [Elasticsearch 7.x.0 service and private s3 bucket setup on 'space'](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-service-and-private-s3-bucket-setup-on-'space')
-7) rebuild the least api from circleci
+7) Rebuild the least api from circleci
 8) Create repository
 
 
