@@ -18,8 +18,8 @@ Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https
 <br />`cf service-key <service_instance_name> <service_key_name>`
 <br />ex:  `cf service-key fec-s3-snapshot fec-s3-snapshot-key`
 <br /><br />c)Connect to new S3 bucket :
-<br /> `aws configure` and enter the bucket credentials 
-<br /> Create a **cors.json** on local and copy below rules into **cors.json**. Upload the CORS policy to private s3 bucket.
+<br /> run: `aws configure` and enter the bucket credentials 
+<br /><br />d)Create a **cors.json** on local and copy below rules into **cors.json**. Upload the CORS policy to private s3 bucket.
 <br />`{"CORSRules": [`
 <br />    `{`
 <br />      `"AllowedOrigins": ["*"],`
