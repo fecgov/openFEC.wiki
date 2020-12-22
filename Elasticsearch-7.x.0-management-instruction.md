@@ -159,3 +159,20 @@
 <br />https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
 <br /><br />=====on **prod** space====
 <br /> https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
+<br /><br />
+### 8. **Pre-load legal docs using heapless app**
+1) Make a copy manifest_task_<space>.yml.template to manifest_task_<space>.yml
+2) Modify manifest_task_<space>.yml
+<br />`name: pre-load-legal-doc-kill-12182020`
+<br />`memory: 4G`
+<br />`disk_quota: 4G`
+<br />`command: "(python manage.py initialize_current_legal_docs && echo SUCCESS || echo FAIL) && sleep infinity"`
+<br />...
+<br />`fec-api-elasticsearch-<space`
+3) Push headless app to space 
+<br /> `cf push -f manifests/manifest_task_<space>.yml`
+<br />check headless app: `cf apps`
+4) Open log terminal: `cf logs <task_name>`
+
+
+ 
