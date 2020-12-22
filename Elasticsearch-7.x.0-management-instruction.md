@@ -161,18 +161,28 @@
 <br /> https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
 <br /><br />
 ### 8. **Pre-load legal docs using heapless app**
-1) Make a copy manifest_task_<space>.yml.template to manifest_task_<space>.yml
-2) Modify manifest_task_<space>.yml
+1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
+2) Modify `manifest_task_<space>.yml`
 <br />`name: pre-load-legal-doc-kill-12182020`
 <br />`memory: 4G`
 <br />`disk_quota: 4G`
 <br />`command: "(python manage.py initialize_current_legal_docs && echo SUCCESS || echo FAIL) && sleep infinity"`
 <br />...
-<br />`fec-api-elasticsearch-<space`
+<br />`fec-api-elasticsearch-<space>`
 3) Push headless app to space 
 <br /> `cf push -f manifests/manifest_task_<space>.yml`
 <br />check headless app: `cf apps`
 4) Open log terminal: `cf logs <task_name>`
+wait 2 hours to load legal docs
+5) Unbind headless app from services
+`cf us pre-load-legal-doc-kill-12222020 fec-api-elasticsearch`
+<br />`cf us pre-load-legal-doc-kill-12222020 fec-elasticache-redis`
+<br />`cf us pre-load-legal-doc-kill-12222020 fec-s3-api`
+<br />`cf us pre-load-legal-doc-kill-12182020 fec-s3-snapshot`
+<br />1cf us pre-load-legal-doc-kill-12182020 fec-creds-<space>`
+6) Recreate ARN and update env variable
+Follow wiki: [Elasticsearch 7.x.0 service and private s3 bucket setup on 'space'](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-service-and-private-s3-bucket-setup-on-'space')
+7) rebuild the least api from circleci
+8) Create repository
 
 
- 
