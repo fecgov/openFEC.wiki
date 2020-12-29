@@ -99,20 +99,20 @@
 <br /><br />
 
 ### 6. **Upload individual legal documents**
-1) Upload AO (type=advisory_opinions)
-<br />`cf run-task api --command "python manage.py load_advisory_opinions" -m 4G  --name load_advisory_opinions`
+1) Upload AO (type=advisory_opinions)[beginning with FROM_AO_NO through newest AO]
+<br />`cf run-task api --command "python manage.py load_advisory_opinions [-f FROM_AO_NO]" -m 4G --name load_advisory_opinions`
 <br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
 
-2) Upload current murs (type=murs and mur_type=current)
-<br />`cf run-task api --command "python manage.py load_current_murs" -m 4G --name load_current_murs`
+2) Upload current murs (type=murs and mur_type=current) [only one MUR_NO]
+<br />`cf run-task api --command "python manage.py load_current_murs [-s MUR_NO]" -m 4G --name load_current_murs`
 <br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
 <br /><br />
-3) Upload adrs (type=adrs)
-<br />`cf run-task api --command "python manage.py load_adrs"  -m 4G --name load_adrs`
+3) Upload adrs (type=adrs) [only one ADR_NO]
+<br />`cf run-task api --command "python manage.py load_adrs [-s ADR_NO]"  -m 4G --name load_adrs`
 <br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
 <br /><br />
-4) Upload admin fines (type=admin_fines)
-<br />`cf run-task api --command "python manage.py load_admin_fines" --name load_admin_fines`
+4) Upload admin fines (type=admin_fines) [only one AF_NO]
+<br />`cf run-task api --command "python manage.py load_admin_fines [-s AF_NO]" --name load_admin_fines`
 <br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
 <br /><br />
 5) Upload regulations (type=regulations)
@@ -123,7 +123,8 @@
 <br /><br />
 7) Upload archived murs(type=murs and mur_type=archived)
 <br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
-<br />ex: `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
+<br />ex1(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
+<br />ex2(load all arch_mur): `cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
 <br /><br />
 ### 7. **Test endpoints**
 =====on **feature** space====
