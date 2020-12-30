@@ -1,43 +1,77 @@
 ### 1. **Index management**
-1) Create index (by default creates 'docs' index, and two aliases - 'docs_alias' and 'docs_search')
+1) Display index and alias
+<br />`cf run-task api --command "python manage.py display_index_alias" -m 2G --name display_index_alias`
+<br /><br />
+2) Create index (by default creates 'docs' index, and two aliases - 'docs_alias' and 'docs_search')
 <br /> `cf run-task api --command "python manage.py create_index -i <index_name> -a [alias_name1,alias_name2]" -m 2G --name create_index`
 <br />ex1: `cf run-task api --command "python manage.py create_index" -m 2G --name create_index`
 <br />ex2: `cf run-task api --command "python manage.py create_index -i archived_murs -a archived_murs_alias,docs_search" -m 2G --name create_index`
-<br /><br />
-2) Display index and alias
-<br />`cf run-task api --command "python manage.py display_index_alias" -m 2G --name display_index_alias`
 <br /><br />
 3) Delete an index
 <br /> `cf run-task api --command "python manage.py delete_index -i <index_name>" -m 2G --name delete_index`
 <br />ex: `cf run-task api --command "python manage.py delete_index -i test_index" -m 2G --name delete_index`
 <br /><br />
-
-### 2. **Repository management**
-1) Register or Configure a repository
+### 2. **Upload all legal documents**
+1) Initialize commands to upload legal docs with downtime
+<br /> `cf run-task api --command "python manage.py initialize_current_legal_docs" -m 4G --name initialize_docs_data`
+<br /> `cf run-task api --command "python manage.py initialize_archived_mur_docs" -m 4G --name initialize_arch_mur_data`
+<br /><br />
+2) Refresh current legal_docs with zero downtime
+<br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
+<br /><br />
+### 3. **Upload individual legal documents**
+1) Upload AO (type=advisory_opinions)[beginning with FROM_AO_NO through newest AO]
+<br />`cf run-task api --command "python manage.py load_advisory_opinions [-f FROM_AO_NO]" -m 4G --name load_advisory_opinions`
+<br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
+<br /><br />
+2) Upload current murs (type=murs and mur_type=current) [only one MUR_NO]
+<br />`cf run-task api --command "python manage.py load_current_murs [-s MUR_NO]" -m 4G --name load_current_murs`
+<br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
+<br /><br />
+3) Upload adrs (type=adrs) [only one ADR_NO]
+<br />`cf run-task api --command "python manage.py load_adrs [-s ADR_NO]"  -m 4G --name load_adrs`
+<br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
+<br /><br />
+4) Upload admin fines (type=admin_fines) [only one AF_NO]
+<br />`cf run-task api --command "python manage.py load_admin_fines [-s AF_NO]" --name load_admin_fines`
+<br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
+<br /><br />
+5) Upload regulations (type=regulations)
+<br />`cf run-task api --command "python manage.py load_regulations" --name load_regulations`
+<br /><br />
+6) Upload statutes (type=statutes)
+<br />`cf run-task api --command "python manage.py load_statutes" --name load_statutes`
+<br /><br />
+7) Upload archived murs(type=murs and mur_type=archived)
+<br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
+<br />ex1(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
+<br />ex2(load all arch_mur): `cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
+<br /><br />
+### 4. **Repository management**
+1) Display repository
+<br />`cf run-task api --command "python manage.py display_repositories" -m 2G --name display_repositories`
+<br /><br />
+2) Register or Configure a repository
 <br />`cf run-task api --command "python manage.py configure_snapshot_repository -r <repository_name>" -m 4G --name configure_docs_snapshot_repository`
 <br />ex1: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_docs" -m 4G --name configure_docs_snapshot_repository`
 <br />ex2: `cf run-task api --command "python manage.py configure_snapshot_repository -r repository_archived_murs" -m 4G --name configure_archived_murs_snapshot_repository`
-<br /><br />
-2) Display repository
-<br />`cf run-task api --command "python manage.py display_repositories" -m 2G --name display_repositories`
 <br /><br />
 3) Delete a repository
 <br />`cf run-task api --command "python manage.py delete_repository -r <repository_name>" -m 4G --name delete_repository`
 <br />ex: `cf run-task api --command "python manage.py delete_repository -r test_repository" -m 4G --name delete_repository`
 <br /><br />
-
-### 3. **Snapshot and restore management**
-1) Create snapshot
-<br />`cf run-task api --command "python manage.py create_es_snapshot -r <repository_name> -i <index_name>" -m 4G --name snapshot_docs`
-<br />ex1: `cf run-task api --command "python manage.py create_es_snapshot -r repository_docs -i docs" -m 4G --name snapshot_docs`
-<br />ex2: `cf run-task api --command "python manage.py create_es_snapshot -r repository_archived_murs -i archived_murs" -m 4G --name snapshot_archived_murs`
-<br /><br />
-2) Display snapshot detail 
+### 5. **Snapshot and restore management**
+1) Display snapshot detail 
 <br /> - Returns all the snapshot details (include uuid) in the repository.
 <br />`cf run-task api --command "python manage.py display_snapshot_detail -s <snapshot pattern>" -m 2G --name display_snapshot_detail`
 <br />ex1: `cf run-task api --command "python manage.py display_snapshot_detail -s docs_202010*" -m 2G --name display_snapshot_detail`
 <br />ex2: `cf run-task api --command "python manage.py display_snapshot_detail -r repository_archived_murs -s archived_murs*" -m 2G --name display_snapshot_detail`
 <br /><br /> 
+2) Create snapshot
+<br />`cf run-task api --command "python manage.py create_es_snapshot -r <repository_name> -i <index_name>" -m 4G --name snapshot_docs`
+<br />ex1: `cf run-task api --command "python manage.py create_es_snapshot -r repository_docs -i docs" -m 4G --name snapshot_docs`
+<br />ex2: `cf run-task api --command "python manage.py create_es_snapshot -r repository_archived_murs -i archived_murs" -m 4G --name snapshot_archived_murs`
+<br /><br />
 3) Delete a snapshot
 <br />`cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s <snapshot_name>" -m 2G --name delete_snapshot`
 <br />ex: `cf run-task api --command "python manage.py delete_snapshot -r repository_docs -s docs_202010272134_auto_backup" -m 2G --name delete_snapshot`
@@ -51,17 +85,7 @@
 <br />ex1: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
 <br />ex2: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_archived_murs -s archived_murs_202010272130_auto_backup -i archived_murs" -m 4G --name restore_es_snapshot_downtime`
 <br /><br />
-
-### 4. **Upload all legal documents**
-1) Initialize commands to upload legal docs
-<br /> `cf run-task api --command "python manage.py initialize_current_legal_docs" -m 4G --name initialize_docs_data`
-<br /> `cf run-task api --command "python manage.py initialize_archived_mur_docs" -m 4G --name initialize_arch_mur_data`
-<br /><br />
-2) Refresh current legal_docs with zero downtime
-<br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
-<br /><br />
-
-### 5. **Access public and private s3 buckets**
+### 6. **Access public and private s3 buckets**
 =======on **dev** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
@@ -96,35 +120,6 @@
 <br /><br />
 2) Private s3 bucket (fec-s3-snapshot): store es snapshot files
 <br />`aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/` 
-<br /><br />
-
-### 6. **Upload individual legal documents**
-1) Upload AO (type=advisory_opinions)[beginning with FROM_AO_NO through newest AO]
-<br />`cf run-task api --command "python manage.py load_advisory_opinions [-f FROM_AO_NO]" -m 4G --name load_advisory_opinions`
-<br />ex: `cf run-task api --command "python manage.py load_advisory_opinions -f 2020-03" -m 4G  --name load_advisory_opinions`
-
-2) Upload current murs (type=murs and mur_type=current) [only one MUR_NO]
-<br />`cf run-task api --command "python manage.py load_current_murs [-s MUR_NO]" -m 4G --name load_current_murs`
-<br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 4G --name load_current_murs`
-<br /><br />
-3) Upload adrs (type=adrs) [only one ADR_NO]
-<br />`cf run-task api --command "python manage.py load_adrs [-s ADR_NO]"  -m 4G --name load_adrs`
-<br />ex: `cf run-task api --command "python manage.py load_adrs -s 008"  -m 4G --name load_adrs`
-<br /><br />
-4) Upload admin fines (type=admin_fines) [only one AF_NO]
-<br />`cf run-task api --command "python manage.py load_admin_fines [-s AF_NO]" --name load_admin_fines`
-<br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" --name load_admin_fines`
-<br /><br />
-5) Upload regulations (type=regulations)
-<br />`cf run-task api --command "python manage.py load_regulations" --name load_regulations`
-<br /><br />
-6) Upload statutes (type=statutes)
-<br />`cf run-task api --command "python manage.py load_statutes" --name load_statutes`
-<br /><br />
-7) Upload archived murs(type=murs and mur_type=archived)
-<br />`cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
-<br />ex1(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" --name upload_arch_mur`
-<br />ex2(load all arch_mur): `cf run-task api --command "python manage.py load_archived_murs" --name upload_arch_mur`
 <br /><br />
 ### 7. **Test endpoints**
 =====on **feature** space====
