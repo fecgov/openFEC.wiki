@@ -2,7 +2,7 @@
 `cf create-service aws-elasticsearch <service_plan_name> <fec_instance_name>`
 <br />on prod: `cf create-service aws-elasticsearch  es-medium fec-api-elasticsearch`
 <br />on stage: `cf create-service aws-elasticsearch  es-medium fec-api-elasticsearch`
-<br />on dev: `cf create-service aws-elasticsearch  es-dev fec-api-elasticsearch`
+<br />on dev: `cf create-service aws-elasticsearch  es-medium fec-api-elasticsearch`
 <br />
 ### 2. Setup private S3 bucket (one time setup)
 Ref: [https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups](https://cloud.gov/docs/services/aws-elasticsearch/#managing-backups)
