@@ -79,7 +79,7 @@ follow this:[Elasticsearch 7.x.0 management instruction](https://github.com/fecg
 <br /><br />
 4) Delete ES7 service
 <br />Check service key: `cf service-keys <fec_es_instance_name>`
-<br />ex: `cf service-keys fec-api-elasticsearch
+<br />ex: `cf service-keys fec-api-elasticsearch`
 <br />`cf delete-service-key <fec_es_instance_name> <fec_es_instance_key>`
 <br />ex: `cf delete-service-key fec-api-elasticsearch fec-api-elasticsearch-key`
 <br />ex: `cf delete-service fec-api-elasticsearch`
