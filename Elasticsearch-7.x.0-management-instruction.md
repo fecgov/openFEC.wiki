@@ -89,10 +89,10 @@
 =======on **dev** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
-<br />`aws s3 ls s3://`
+<br />`aws s3 ls s3://cg-cc8e3d72-34c9-411d-b369-96c0ce6572fd`
 <br /><br />
-2) Private s3 bucket (fec-s3-snapshot): store es snapshot files
-<br />`aws s3 ls s3://..../es-backups/` 
+2) Private s3 bucket (fec-s3-snapshot): store elasticsearch snapshot files
+<br />`aws s3 ls s3://cg-55a0b774-46d0-41ca-bdbd-39c931854856/es-backups/` 
 <br /><br />
 
 =======on **stage** space======
@@ -100,17 +100,17 @@
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
 <br />`aws s3 ls s3://cg-d3527d7d-0344-45b5-aab6-5a39d2aa409f`
 <br /><br />
-2) Private s3 bucket (fec-s3-snapshot): store es snapshot files
+2) Private s3 bucket (fec-s3-snapshot): store elasticsearch snapshot files
 <br />`aws s3 ls s3://cg-52c16ed3-879b-4163-951a-50b1c8b79f8b/es-backups/`
 <br /><br />
 
 =======on **prod** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
-<br />`aws s3 ls s3://....`
+<br />`aws s3 ls s3://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74`
 <br /><br />
-2) Private s3 bucket (fec-s3-snapshot): store es snapshot files
-<br />`aws s3 ls s3://.../es-backups/` 
+2) Private s3 bucket (fec-s3-snapshot): store elasticsearch snapshot files
+<br />`aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/es-backups/` 
 <br /><br />
 
 =======on **feature** space======
@@ -118,7 +118,7 @@
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
 <br />`aws s3 ls s3://cg-b7414a07-e23d-4c51-b411-69e83c1d8d12`
 <br /><br />
-2) Private s3 bucket (fec-s3-snapshot): store es snapshot files
+2) Private s3 bucket (fec-s3-snapshot): store elasticsearch snapshot files
 <br />`aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/` 
 <br /><br />
 ### 7. **Test endpoints**
