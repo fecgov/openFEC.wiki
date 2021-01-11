@@ -156,7 +156,7 @@
 <br /><br />=====on **prod** space====
 <br /> https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
 <br /><br />
-### 8. **Pre-load legal docs using heapless app**
+### 8. **Pre-load legal docs using headless app**
 1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
 2) Modify `manifest_task_<space>.yml`
 <br />`name: pre-load-legal-doc-kill-12182020`
