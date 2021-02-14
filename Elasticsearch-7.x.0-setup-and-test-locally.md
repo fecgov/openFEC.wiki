@@ -18,8 +18,7 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />6) Test your local elasticsearch server on browser: http://127.0.0.1:9200/
 
 ### 2. Setup openFEC repo environment 
-1)Check out branch: **feature/upgrade-es7-service**
-<br />(checkout **develop** branch after merging [PR#4657: Upgrade es7 service](https://github.com/fecgov/openFEC/pull/4657))
+1)Check out branch: **develop** branch
 <br />2) create a new virtual environment and run: `pip install -r requirements.txt` 
 <br />3) set SQLA_CONN to **dev** db
 
