@@ -179,6 +179,6 @@ wait 2 hours to load legal docs
 6) Re-create ARN and update env variable
 Follow wiki: [Elasticsearch 7.x.0 service and private s3 bucket setup on 'space'](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-service-and-private-s3-bucket-setup-on-'space')
 7) Rebuild the least api from circleci
-8) Create repository
+8) Run the management commands to create snapshot/backup repositories.
 
 
