@@ -1,7 +1,7 @@
 | API endpoint     | Cache interval |
 | ----------- | ----------- |
-| /calendar-dates/   | Text        |
-| /efile/   | Text        |
-| /legal/   | Text        |
-| /schedules/   | Text        |
-| default  | Text        |
+| /calendar-dates/   | 5 mins        |
+| /efile/   | 0        |
+| /legal/   | 5 mins       |
+| /schedules/   |        |
+| default  | 60 mins       |
