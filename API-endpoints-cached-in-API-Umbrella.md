@@ -5,3 +5,4 @@
 | /legal/   | 5 mins       |
 | /schedules/   |        |
 | default  | 60 mins       |
+|  |        |
