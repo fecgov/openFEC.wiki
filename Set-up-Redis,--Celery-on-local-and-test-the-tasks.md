@@ -17,7 +17,7 @@ to
 'url': redis_url(),
 ```
 
-## 1. Set up Redis, Celery-beat, Celery-worker, fec-api, fec-cms on local
+## 1. Set up redis, celery-beat, celery-worker, api, cms on local
 **Open Terminal #1---Redis server** 
 - start redis sever in any location, don't need run into Python virtual env. 
 ```
