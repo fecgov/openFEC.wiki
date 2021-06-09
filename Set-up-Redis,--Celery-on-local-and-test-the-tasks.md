@@ -7,8 +7,8 @@ App will send message to Slack at end of task.
  
 The task code is in the [tasks folder](https://github.com/fecgov/openFEC/tree/develop/webservices/tasks).  
 
-To test the tasks, We need modify the `webservices/tasks/__init__.py` file temporarily.
-- Change line 81
+To test the tasks on local, modify the `webservices/tasks/__init__.py` file temporarily.
+- Change line 81 from 
 ```
 'url': redis_url() + “?ssl=true",
 ```
@@ -19,7 +19,7 @@ to
 
 ## 1. Set up redis, celery-beat, celery-worker, api, cms on local
 **Open Terminal #1---Redis server** 
-- start redis sever in any location, don't need run into Python virtual env. 
+- start redis server. No need to activate python virtualenv. 
 ```
 redis-server
 ```
@@ -47,7 +47,7 @@ export SLACK_HOOK="xxxxx"
 ```
 **Open Terminal #3---celery-beat** 
 - Only for testing cron jobs
-- Go to openFEC repo and active Python virtual env
+- Go to openFEC repo and active python virtualenv
 ```
 pip install -r requirements.txt
 pyenv activate <virtual_env>
@@ -56,8 +56,8 @@ celery beat --app webservices.tasks --loglevel INFO
 - Make sure message shows on terminal: INFO/MainProcess] beat: Starting...
 
 **Open Terminal #4---celery-worker**
-- Go to openFEC repo and active Python virtual env
-- Export the necessary AWS variables that get from Terminal #2
+- Go to openFEC repo and active python virtualenv
+- Export the necessary AWS variables from Terminal #2
 ```
 pyenv activate <virtual_env>
 export AWS_ACCESS_KEY_ID="xxxxx"
@@ -75,14 +75,14 @@ export SQLA_CONN=<space db connection>
 ```
 export SQLA_CONN=<your local db connection>
 ```
-- Start Celery-worker,  
+- Start celery-worker  
 ```
 celery worker --app webservices.tasks --loglevel INFO
 ```
 - Make sure message shows on terminal: Connected to redis://localhost:6379/0
 if you don't see this message which means Redis connection fail.
 
-**Open Terminal #5---fec-api (openFEC repo)**
+**Open Terminal #5---api (openFEC repo)**
 - Go to openFEC repo and active Python virtual env
 - Export the necessary AWS variables that get from Terminal #2
 ```
@@ -96,7 +96,7 @@ export SLACK_HOOK="xxxxx"
 export SQLA_CONN=<space db connection>
 ./manage.py runserver
 ```
-**Open Terminal #6---fec-cms**
+**Open Terminal #6---cms**
 - Go to fec-cms repo and active Python virtual env
 - Export the necessary env variables and points to local api.
 ```
@@ -119,6 +119,11 @@ http://127.0.0.1:8000/data/disbursements/?data_type=efiling&committee_id=C004378
 
 **Test cron jobs**
 - modify webservices/task/__init__.py to different schedule.
+
+- Start celery-beat  
+```
+celery beat --app webservices.tasks --loglevel INFO
+```
 
 **Test Slack message**
 - Modify webservices/tasks/refresh.py or webservices/tasks/legal_docs.py
