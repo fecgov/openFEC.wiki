@@ -1,5 +1,24 @@
 We use a Celery worker and celery beat for tasks that require cron jobs or need queues to maintain performance. We have a nightly update process that sends message to Slack on success and downloads can be very large and are processed from a queue. 
 
+To test the tasks, We need modify the `webservices/tasks/__init__.py` file temporarily.
+- Comment out these lines (about line 61-66)
+```
+ # broker_use_ssl={
+    #     'ssl_cert_reqs': ssl.CERT_NONE,
+    # },
+    # redis_backend_use_ssl={
+    #     'ssl_cert_reqs': ssl.CERT_NONE,
+    # },
+```
+- Change line 81
+```
+'url': redis_url() + “?ssl=true",
+```
+to
+```
+'url': redis_url(),
+```
+ 
 These tasks are in the [tasks folder](https://github.com/18F/openFEC/tree/develop/webservices/tasks).  
 
 ## 1. Set up Redis, Celery-beat, Celery-worker, fec-api, fec-cms on local
