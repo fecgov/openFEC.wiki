@@ -94,8 +94,20 @@ export FEC_CMS_ENVIRONMENT=LOCAL
 
 ./manage.py runserver
 ```
+## 2. Test tasks
+**Test download function**
+- Go to http://127.0.0.1:8000 and get the data you want to download
+- click “Export”  button.
+- examples:
+http://127.0.0.1:8000/data/disbursements/?data_type=efiling&committee_id=C00702944
+http://127.0.0.1:8000/data/disbursements/?data_type=efiling&committee_id=C00437889&disbursement_description=meal
 
+**Test cron jobs**
+- modify webservices/task/__init__.py to different schedule.
 
+**Test Slack message**
+- Modify webservices/tasks/refresh.py or webservices/tasks/legal_docs.py
+#bots —> #test-bot
  
-Keep in mind you will delete the download bucket if you give it the AWS info, so if you are not testing that aspect of the code you might just want to comment it out. 
+(Keep in mind you will delete the download bucket if you give it the AWS info, so if you are not testing that aspect of the code you might just want to comment it out.) 
 
