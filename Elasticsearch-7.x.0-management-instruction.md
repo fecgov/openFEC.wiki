@@ -113,14 +113,6 @@
 <br />`aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/es-backups/` 
 <br /><br />
 
-=======on **feature** space======
-<br />
-1) Public s3 bucket (fec-s3-api): store all legal pdf files
-<br />`aws s3 ls s3://cg-b7414a07-e23d-4c51-b411-69e83c1d8d12`
-<br /><br />
-2) Private s3 bucket (fec-s3-snapshot): store elasticsearch snapshot files
-<br />`aws s3 ls s3://cg-1a47b3a6-7351-4414-9ad8-cbe8a8949569/es-backups/` 
-<br /><br />
 ### 7. **Test endpoints**
 =====on **feature** space====
 <br />1) Endpoint path: `/legal/search/`
