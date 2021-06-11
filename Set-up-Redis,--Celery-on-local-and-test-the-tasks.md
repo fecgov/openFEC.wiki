@@ -8,7 +8,7 @@ App will send message to Slack at end of task.
 The task code is in the [tasks folder](https://github.com/fecgov/openFEC/tree/develop/webservices/tasks).  
 
 To test the tasks on local, modify the `webservices/tasks/__init__.py` file temporarily.
-- Change line 81 from 
+- Disable SSL on local. Change line 81 from 
 ```
 'url': redis_url() + “?ssl=true",
 ```
@@ -16,7 +16,15 @@ to
 ```
 'url': redis_url(),
 ```
-
+- Comment the broker_use_ssl and redis_backend_use_ssl variables. 
+```
+    # broker_use_ssl={
+    #     'ssl_cert_reqs': ssl.CERT_NONE,
+    # },
+    # redis_backend_use_ssl={
+    #     'ssl_cert_reqs': ssl.CERT_NONE,
+    # },
+```
 ## 1. Set up redis, celery-beat, celery-worker, api, cms on local
 **Open Terminal #1---Redis server** 
 - start redis server. No need to activate python virtualenv. 
