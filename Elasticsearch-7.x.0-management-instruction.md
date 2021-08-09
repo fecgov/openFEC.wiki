@@ -142,7 +142,32 @@
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/adrs/008
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
 <br /><br />=====on **stage** space====
-<br />https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
+<br />1) Endpoint path: `/legal/search/`
+<br />Show all legal data: https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
+<br /><br />Test filter by type:
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=advisory_opinions&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=adrs&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=admin_fines&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=regulations&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=statutes&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&mur_type=archived&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&mur_type=current&api_key=DEMO_KEY
+<br /><br /> Test search document keyword:
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=advisory_opinions&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=murs&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=action&type=adrs&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=admin_fines&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=regulations&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=statutes&api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&q=peruse&api_key=DEMO_KEY
+<br /><br />2) Endpoint path: `/legal/docs/<doc_type>/<no>`
+<br />Test urls:
+<br />https://api-stage.open.fec.gov/v1/legal/docs/advisory_opinions/2020-05/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/murs/7212/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/murs/179/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
 <br /><br />=====on **prod** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
