@@ -114,35 +114,33 @@
 <br /><br />
 
 ### 7. **Test endpoints**
-=====on **feature** space====
+=====on **dev** space====
 <br />1) Endpoint path: `/legal/search/`
-<br />Show all legal data: https://fec-feature-api.app.cloud.gov/v1/legal/search/
+<br />Show all legal data: https://fec-dev-api.app.cloud.gov/v1/legal/search/
 <br /><br />Test filter by type:
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=advisory_opinions
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=adrs
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=admin_fines
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=regulations
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=statutes
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=archived
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=current
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=advisory_opinions
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=adrs
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=admin_fines
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=regulations
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=statutes
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=archived
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=current
 <br /><br /> Test search document keyword:
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=advisory_opinions
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=murs
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=action&type=adrs
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=admin_fines
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=regulations
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?q=house&type=statutes
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/search/?type=murs&q=peruse
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=advisory_opinions
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=murs
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=action&type=adrs
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=admin_fines
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=regulations
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=statutes
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&q=peruse
 <br /><br />2) Endpoint path: `/legal/docs/<doc_type>/<no>`
 <br />Test urls:
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/advisory_opinions/2020-05
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/murs/7212
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/murs/179
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/adrs/008
-<br />https://fec-feature-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
-<br /><br />=====on **dev** space====
-<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/advisory_opinions/2020-05
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/murs/7212
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/murs/179
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/adrs/008
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
 <br /><br />=====on **stage** space====
 <br />https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
 <br /><br />=====on **prod** space====
