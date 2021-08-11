@@ -62,7 +62,51 @@
 <br />`cf run-task api --command "python manage.py load_archived_murs [-m MUR_NO]" -m 2G --name upload_one_arch_mur`
 <br />ex(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" -m 2G --name upload_one_arch_mur`
 <br /><br />
-### 4. **Repository management**
+### 4. **Delete individual legal documents**
+1) Advisory opinions(type/DOC_TYPE=advisory_opinions)
+<br />a) Delete all AO data
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_advisory_opinions`
+<br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d advisory_opinions" -m 2G  --name delete_all_advisory_opinions`
+<br /><br />b) Delete single AO
+<br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID]" -m 2G --name delete_one_advisory_opinions`
+<br />ex: `cf run-task api --command "python manage.py delete_single_doctype_from_es -i docs -d advisory_opinions -n advisory_opinions_2021-08" -m 2G  --name delete_one_advisory_opinions`
+<br /><br />
+2) Current murs(type/DOC_TYPE=murs and mur_type=current)
+<br />a) Delete all current mur data
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_current_murs`
+<br /><br />b) Delete single current mur
+<br />`cf run-task api --command "python manage.py load_current_murs [-s MUR_NO]" -m 2G --name load_one_current_mur`
+<br />ex: `cf run-task api --command "python manage.py load_current_murs -s 7212" -m 2G --name load_one_current_mur`
+<br /><br />
+3) Alternative Dispute Resolution(type=adrs) 
+<br />a) Delete all adr data
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_adrs`
+<br /><br />b) Delete single adr
+<br />`cf run-task api --command "python manage.py load_adrs [-s ADR_NO]" -m 2G --name load_one_adrs`
+<br />ex: `cf run-task api --command "python manage.py load_adrs -s 008" -m 2G --name load_one_adrs`
+<br /><br />
+4) Admin fines (type=admin_fines)
+<br />a) Delete all af data
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_admin_fines`
+<br /><br />b) Delete single af
+<br />`cf run-task api --command "python manage.py load_admin_fines [-s AF_NO]" -m 2G --name load_sing_admin_fines`
+<br />ex: `cf run-task api --command "python manage.py load_admin_fines -s 3314" -m 2G --name load_single_admin_fines`
+<br /><br />
+5) Regulations (type=regulations)
+<br />a) Delete all regulations data
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_regulations`
+<br /><br />
+6) Statutes (type=statutes)
+<br />No delete statutes feature
+<br /><br />
+7) Archived murs(type=murs and mur_type=archived)
+<br />a) Delete all archived murs data
+<br />`cf run-task api --command "python manage.py load_archived_murs" -m 2G --name upload_all_arch_mur`
+<br /><br />b) Delete single archived mur
+<br />`cf run-task api --command "python manage.py load_archived_murs [-m MUR_NO]" -m 2G --name upload_one_arch_mur`
+<br />ex(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" -m 2G --name upload_one_arch_mur`
+<br /><br />
+### 5. **Repository management**
 1) Display repository
 <br />`cf run-task api --command "python manage.py display_repositories" -m 2G --name display_repositories`
 <br /><br />
@@ -75,7 +119,7 @@
 <br />`cf run-task api --command "python manage.py delete_repository -r <repository_name>" -m 4G --name delete_repository`
 <br />ex: `cf run-task api --command "python manage.py delete_repository -r test_repository" -m 4G --name delete_repository`
 <br /><br />
-### 5. **Snapshot and restore management**
+### 6. **Snapshot and restore management**
 1) Display snapshot detail 
 <br /> - Returns all the snapshot details (include uuid) in the repository.
 <br />`cf run-task api --command "python manage.py display_snapshot_detail -s <snapshot pattern>" -m 2G --name display_snapshot_detail`
@@ -100,7 +144,7 @@
 <br />ex1: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_docs -s docs_202010272130_auto_backup -i docs" -m 4G --name restore_es_snapshot_downtime`
 <br />ex2: `cf run-task api --command "python manage.py restore_es_snapshot_downtime -r repository_archived_murs -s archived_murs_202010272130_auto_backup -i archived_murs" -m 4G --name restore_es_snapshot_downtime`
 <br /><br />
-### 6. **Access public and private s3 buckets**
+### 7. **Access public and private s3 buckets**
 =======on **dev** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
@@ -128,7 +172,7 @@
 <br />`aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/es-backups/` 
 <br /><br />
 
-### 7. **Test endpoints**
+### 8. **Test endpoints**
 =====on **dev** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://fec-dev-api.app.cloud.gov/v1/legal/search/
@@ -211,7 +255,7 @@
 <br />https://api.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
 <br /><br />
-### 8. **Pre-load legal docs using headless app**
+### 9. **Pre-load legal docs using headless app**
 1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
 2) Modify `manifest_task_<space>.yml`
 <br />`name: pre-load-legal-doc-kill-12182020`
