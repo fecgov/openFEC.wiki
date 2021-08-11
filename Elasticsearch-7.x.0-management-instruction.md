@@ -73,7 +73,7 @@
 <br /><br />
 2) Current murs(type/DOC_TYPE=murs and mur_type=current)
 <br />a) Delete all current mur data
-<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_current_murs`
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_current_murs`
 <br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d murs" -m 2G --name delete_all_current_murs`
 <br /><br />b) Delete single current mur
 <br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_current_mur`
@@ -81,15 +81,15 @@
 <br /><br />
 3) Alternative Dispute Resolution(type=adrs) 
 <br />a) Delete all adr data
-<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_adrs`
-<br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d adrs" -m 2G  --name delete_all_advisory_opinions`
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_adrs`
+<br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d adrs" -m 2G  --name delete_all_adrs`
 <br /><br />b) Delete single adr
-<br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_adrs`
-<br />ex: `cf run-task api --command "python manage.py delete_single_doctype_from_es -i docs -d adrs -n adr_008" -m 2G --name delete_one_adrs`
+<br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_adr`
+<br />ex: `cf run-task api --command "python manage.py delete_single_doctype_from_es -i docs -d adrs -n adr_008" -m 2G --name delete_one_adr`
 <br /><br />
 4) Admin fines (type=admin_fines)
 <br />a) Delete all af data
-<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_admin_fines`
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_admin_fines`
 <br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d admin_fines" -m 2G  --name delete_all_admin_fines`
 <br /><br />b) Delete single af
 <br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_sing_admin_fines`
@@ -97,7 +97,7 @@
 <br /><br />
 5) Regulations (type=regulations)
 <br />a) Delete all regulations data
-<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name load_all_regulations`
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_regulations`
 <br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d regulations" -m 2G  --name delete_all_regulations`
 <br /><br />
 6) Statutes (type=statutes)
@@ -105,11 +105,11 @@
 <br /><br />
 7) Archived murs(type=murs and mur_type=archived)
 <br />a) Delete all archived murs data
-<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name upload_all_arch_mur`
-<br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i archived_murs -d murs" -m 2G  --name delete_all_advisory_opinions`
+<br />`cf run-task api --command "python manage.py delete_doctype_from_es -i INDEX_NAME -d DOC_TYPE" -m 2G --name delete_all_archived_murs`
+<br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i archived_murs -d murs" -m 2G  --name delete_all_archived_murs`
 <br /><br />b) Delete single archived mur
-<br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_arch_mur`
-<br />ex(load one arch_mur): `cf run-task api --command "python manage.py delete_single_doctype_from_es -i archived_murs -d murs -n mur_400" -m 2G --name delete_one_arch_mur`
+<br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_archived_mur`
+<br />ex(load one arch_mur): `cf run-task api --command "python manage.py delete_single_doctype_from_es -i archived_murs -d murs -n mur_400" -m 2G --name delete_one_archived_mur`
 <br /><br />
 ### 5. **Repository management**
 1) Display repository
