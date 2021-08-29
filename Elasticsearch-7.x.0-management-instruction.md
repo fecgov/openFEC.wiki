@@ -62,6 +62,8 @@
 <br />`cf run-task api --command "python manage.py load_archived_murs [-m MUR_NO]" -m 2G --name upload_one_arch_mur`
 <br />ex(load one arch_mur): `cf run-task api --command "python manage.py load_archived_murs -m 400" -m 2G --name upload_one_arch_mur`
 <br /><br />
+Open log terminal `cf logs api |grep "<task_name>"`
+<br /><br />
 ### 4. **Delete individual legal documents**
 1) Advisory opinions(type/DOC_TYPE=advisory_opinions)
 <br />a) Delete all AO data
@@ -110,6 +112,8 @@
 <br /><br />b) Delete single archived mur
 <br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_one_archived_mur`
 <br />ex(load one arch_mur): `cf run-task api --command "python manage.py delete_single_doctype_from_es -i archived_murs -d murs -n mur_400" -m 2G --name delete_one_archived_mur`
+<br /><br />
+Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
 ### 5. **Repository management**
 1) Display repository
