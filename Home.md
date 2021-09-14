@@ -16,7 +16,7 @@ Welcome to the openFEC wiki!
 ## API
 - [Create an endpoint](https://github.com/fecgov/openFEC/wiki/Create-an-endpoint)
 - [Enabling an expression based sort](https://github.com/fecgov/openFEC/wiki/Enabling-an-expression-based-sort)
-- [Set up Redis, Celery on local and test downloads](https://github.com/fecgov/openFEC/wiki/Set-up-Redis,--Celery-on-local-and-test-the-downloads)
+- [Set up redis and celery on local and test the tasks](https://github.com/fecgov/openFEC/wiki/Set-up-redis-and-celery-on-local-and-test-the-tasks)
 - [Updating Python](https://github.com/fecgov/openFEC/wiki/Updating-Python)
 - [Deprecation policy](https://github.com/fecgov/openFEC/wiki/Deprecation-policy)
 
