@@ -16,7 +16,7 @@ to
 ```
 'url': redis_url(),
 ```
-- Comment the broker_use_ssl and redis_backend_use_ssl variables. line 61-66
+- Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 61-66
 ```
     # broker_use_ssl={
     #     'ssl_cert_reqs': ssl.CERT_NONE,
@@ -45,9 +45,9 @@ export AWS_SECRET_ACCESS_KEY="xxxxx"
 export AWS_PUBLIC_BUCKET="xxxxx"
 export AWS_DEFAULT_REGION="xxxxx"
 ```
-- Test download:
+- Test download (don't need FEC_DOWNLOAD_API_KEY if test on dev space):
 ```
-export FEC_DOWNLOAD_API_KEY="xxxxx"
+export FEC_DOWNLOAD_API_KEY="xxxxx" # don't need this if test on 'dev' space
 ```
 - Test cron jobs to send Slack message:
 ```
@@ -57,7 +57,7 @@ export SLACK_HOOK="xxxxx"
 - Only for testing cron jobs
 - Go to openFEC repo and active python virtualenv
 ```
-pip install -r requirements.txt
+pip install -r requirements.txt # if there are some package version changes)
 pyenv activate <virtual_env>
 celery beat --app webservices.tasks --loglevel INFO
 ```
@@ -72,12 +72,12 @@ export AWS_ACCESS_KEY_ID="xxxxx"
 export AWS_SECRET_ACCESS_KEY="xxxxx"
 export AWS_PUBLIC_BUCKET="xxxxx"
 export AWS_DEFAULT_REGION="xxxxx"
-export FEC_DOWNLOAD_API_KEY="xxxxx"
+export FEC_DOWNLOAD_API_KEY="xxxxx"  # don't need this if test on 'dev' space
 export SLACK_HOOK="xxxxx"
 ```
 - For testing download, set SQLA_CONN
 ```
-export SQLA_CONN=<space db connection>
+export SQLA_CONN=<space db connection> 
 ```
 - For testing cron job, set SQLA_CONN to your local db and make sure your cfdm_test has sample data and all MVs
 ```
@@ -99,7 +99,6 @@ export AWS_ACCESS_KEY_ID="xxxxx"
 export AWS_SECRET_ACCESS_KEY="xxxxx "
 export AWS_PUBLIC_BUCKET="xxxxx"
 export AWS_DEFAULT_REGION="xxxxx"
-export FEC_DOWNLOAD_API_KEY="xxxxx"
 export SLACK_HOOK="xxxxx"
 export SQLA_CONN=<space db connection>
 ./manage.py runserver
@@ -110,9 +109,8 @@ export SQLA_CONN=<space db connection>
 ```
 export DATABASE_URL=postgresql://:@/cfdm_cms_test
 export FEC_API_URL=http://localhost:5000
-export FEC_WEB_API_KEY_PRIVATE=xxxxx
-export FEC_WEB_API_KEY_PUBLIC=xxxxx
-export FEC_FEATURE_HOME_MAP=1&&export FEC_FEATURE_HOME_BARCHARTS=1&& export FEC_FEATURE_AGGR_TOTS=1
+export FEC_WEB_API_KEY_PRIVATE=xxxxx # don't need this if point to local or 'dev' api
+export FEC_WEB_API_KEY_PUBLIC=xxxxx  # don't need this if point to local or 'dev' api
 export FEC_CMS_ENVIRONMENT=LOCAL
 
 ./manage.py runserver
