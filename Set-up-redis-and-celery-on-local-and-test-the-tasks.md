@@ -33,6 +33,7 @@ redis-server
 ```
 **Open Terminal #2---Cloud.gov foundry** 
 - Login Cloud.gov foundry and get AWS s3 bucket credentials and user-provided credentials. 
+Prepare below variables and export them in other terminals as needed. 
 ```
 cf login --sso
 cf target -s <space>
