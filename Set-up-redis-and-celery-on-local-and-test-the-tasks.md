@@ -10,11 +10,11 @@ The task code is in the [tasks folder](https://github.com/fecgov/openFEC/tree/de
 To test the tasks on local, modify the `webservices/tasks/__init__.py` file temporarily.
 - Disable SSL on local. Change line 81 from 
 ```
-'url': redis_url() + “?ssl=true",
+"url": redis_url() + "?ssl=true",
 ```
 to
 ```
-'url': redis_url(),
+"url": redis_url(),
 ```
 - Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 61-66
 ```
