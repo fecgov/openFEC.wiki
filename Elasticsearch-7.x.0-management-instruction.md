@@ -18,7 +18,7 @@
 2) Refresh current legal_docs with zero downtime
 <br /> `cf run-task api --command "python manage.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
 <br /><br />
-### 3. **Upload individual legal documents**
+### 3. **Upload individual legal document**
 1) Advisory opinions(type=advisory_opinions)
 <br />a) Upload all AO data
 <br />`cf run-task api --command "python manage.py load_advisory_opinions" -m 2G --name load_all_advisory_opinions`
