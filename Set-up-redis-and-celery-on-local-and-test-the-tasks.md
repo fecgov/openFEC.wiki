@@ -60,7 +60,7 @@ export SLACK_HOOK="xxxxx"
 ```
 pip install -r requirements.txt # if there are some package version changes)
 pyenv activate <virtual_env>
-celery beat --app webservices.tasks --loglevel INFO
+celery --app webservices.tasks beat --loglevel INFO
 ```
 - Make sure message shows on terminal: INFO/MainProcess] beat: Starting...
 
@@ -86,7 +86,7 @@ export SQLA_CONN=<your local db connection>
 ```
 - Start celery-worker  
 ```
-celery worker --app webservices.tasks --loglevel INFO
+celery --app webservices.tasks worker --loglevel INFO
 ```
 - Make sure message shows on terminal: Connected to redis://localhost:6379/0
 if you don't see this message which means Redis connection fail.
@@ -129,7 +129,7 @@ http://127.0.0.1:8000/data/disbursements/?data_type=efiling&committee_id=C004378
 
 - Start celery-beat  
 ```
-celery beat --app webservices.tasks --loglevel INFO
+celery --app webservices.tasks beat --loglevel INFO
 ```
 
 **Test Slack message**
