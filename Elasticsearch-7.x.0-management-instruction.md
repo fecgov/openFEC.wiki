@@ -95,7 +95,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />ex: `cf run-task api --command "python manage.py delete_doctype_from_es -i docs -d admin_fines" -m 2G  --name delete_all_admin_fines`
 <br /><br />b) Delete single af
 <br />`cf run-task api --command "python manage.py delete_single_doctype_from_es -i INDEX_NAME -d DOC_TYPE -n DOC_ID" -m 2G --name delete_sing_admin_fines`
-<br />ex: `cf run-task api --command "python manage.py delete_single_doctype_from_es -i docs -d admin_fines -n af_35" -m 2G --name delete_single_admin_fines`
+<br />ex: `cf run-task api --command "python manage.py delete_single_doctype_from_es -i docs -d admin_fines -n 35" -m 2G --name delete_single_admin_fines`
 <br /><br />
 5) Regulations (type=regulations)
 <br />a) Delete all regulations data
