@@ -1,4 +1,4 @@
-For things like what RDS, or api url an app points to we use a cf-service to safely hold our passwords. Here is how you would change a setting for the API on the dev space. Do this from inside the openFEC repo folder on your computer. 
+For things like what RDS, or api url an app points to we use a cf-service to safely hold our passwords. Here is how you would change a setting for the API on the dev space. Do this outside the your git repo on your computer to make it harder to accidentally check these files in. 
 
 Target the space you're working on:  
 ```
