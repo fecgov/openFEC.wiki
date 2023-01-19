@@ -11,6 +11,10 @@
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
 <br />ex: `cf run-task api --command "python cli.py delete_index test_index" -m 2G --name delete_index`
 <br /><br />
+4) Display mappings
+<br /> `cf run-task api --command "python cli.py display_mappings" -m 2G --name display_mappings`
+<br />ex: `cf run-task api --command "python cli.py display_mappings" -m 2G --name display_mappings`
+<br /><br />
 ### 2. **Upload all legal documents**
 1) Initialize commands to upload legal docs with downtime
 <br /> `cf run-task api --command "python cli.py initialize_current_legal_docs" -m 4G --name initialize_docs_data`
