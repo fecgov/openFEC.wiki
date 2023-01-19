@@ -3,9 +3,9 @@
 <br />`cf run-task api --command "python cli.py display_index_alias" -m 2G --name display_index_alias`
 <br /><br />
 2) Create index (by default creates 'docs' index, and two aliases - 'docs_alias' and 'docs_search')
-<br /> `cf run-task api --command "python cli.py create_index <index_name> [alias_name1,alias_name2]" -m 2G --name create_index`
+<br /> `cf run-task api --command "python cli.py create_index <index_name>" -m 2G --name create_index`
 <br />ex1: `cf run-task api --command "python cli.py create_index" -m 2G --name create_index`
-<br />ex2: `cf run-task api --command "python cli.py create_index archived_murs archived_murs_alias, docs_search" -m 2G --name create_index`
+<br />ex2: `cf run-task api --command "python cli.py create_index archived_murs" -m 2G --name create_archmur_index`
 <br /><br />
 3) Delete an index
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
