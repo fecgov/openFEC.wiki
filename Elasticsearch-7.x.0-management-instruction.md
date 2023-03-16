@@ -1,70 +1,72 @@
 ### 1. **Index management**
-1) Display index and alias
+1) Display all indices and aliases
 <br />`cf run-task api --command "python cli.py display_index_alias" -m 2G --name display_index_alias`
 <br /><br />
-2) Create index (by default creates 'docs' index, and two aliases - 'docs_alias' and 'docs_search')
-<br /> `cf run-task api --command "python cli.py create_index <index_name>" -m 2G --name create_index`
-<br />ex1: `cf run-task api --command "python cli.py create_index" -m 2G --name create_index`
-<br />ex2: `cf run-task api --command "python cli.py create_index archived_murs" -m 2G --name create_archmur_index`
+2) Create index 'xxxx_index' and two aliases ('xxxx_alias' and 'search_alias')
+<br />ex1: `cf run-task api --command "python cli.py create_index case_index" -m 2G --name create_index_case`
+<br />ex2: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
+<br />ex3: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
 <br /><br />
-3) Delete an index
+3) Delete an index by one index
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
-<br />ex: `cf run-task api --command "python cli.py delete_index test_index" -m 2G --name delete_index`
+<br />ex1: `cf run-task api --command "python cli.py delete_index case_index" -m 2G --name delete_index_case`
+<br />ex2: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
+<br />ex3: `cf run-task api --command "python cli.py delete_index arch_mur_index" -m 2G --name delete_index_arch_mur`
 <br /><br />
-4) Display mappings
-<br /> `cf run-task api --command "python cli.py display_mappings" -m 2G --name display_mappings`
-<br />ex: `cf run-task api --command "python cli.py display_mappings" -m 2G --name display_mappings`
+4) Display mapping by one index
+<br />ex1: `cf run-task api --command "python cli.py display_mapping case_index" -m 2G --name display_mapping_case`
+<br />ex2: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
+<br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
 <br /><br />
-### 2. **Upload all legal documents**
-1) Initialize commands to upload legal docs with downtime
-<br /> `cf run-task api --command "python cli.py initialize_current_legal_docs" -m 4G --name initialize_docs_data`
+### 2. **Initialize & Update mapping and load legal data by one index**
+1) Initialize mapping and reload legal data by one index - when first time load legal data, run this command with downtime (2+ hours)
+<br />ex1: `cf run-task api --command "python cli.py initialize_legal_data case_index" -m 4G --name initialize_legal_data_case`
+<br />ex2: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
+<br />ex3: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
 <br /><br />
-2) Refresh current legal_docs with zero downtime
-<br /> `cf run-task api --command "python cli.py refresh_current_legal_docs_zero_downtime" -m 4G --name refresh_data`
+2) Update mapping and_reload legal data by one index - When mapping change, run this command with short downtime(5 mins)(if run this on 'dev' and 'stage' spaces, increase instance first: `cf scale api -i 2 -m 2G`)
+<br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data case_index" -m 4G --name update_mapping_reload_data_case`
+<br />ex2: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
+<br />ex3: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data arch_mur_index" -m 4G --name update_mapping_reload_data_arch_mur`
 <br /><br />
-### 3. **Upload individual legal document**
+### 3. **Reload individual legal data**
 1) Advisory opinions(type=advisory_opinions)
-<br />a) Upload all AO data
+<br />a) Reload all AO data
 <br />`cf run-task api --command "python cli.py load_advisory_opinions" -m 2G --name load_all_advisory_opinions`
-<br /><br />b) Upload AO data from FROM_AO_NO to the newest AO
-<br />`cf run-task api --command "python cli.py load_advisory_opinions [FROM_AO_NO]" -m 2G --name load_one_advisory_opinions`
-<br />ex: `cf run-task api --command "python cli.py load_advisory_opinions 2021-05" -m 2G  --name load_one_advisory_opinions`
+<br /><br />b) Reload AO data from FROM_AO_NO to the newest AO
+<br />ex1: `cf run-task api --command "python cli.py load_advisory_opinions 2023-01" -m 2G  --name load_one_advisory_opinions`
 <br /><br />
 2) Current murs(type=murs and mur_type=current)
-<br />a) Upload all current mur data
+<br />a) Rpload all current mur data
 <br />`cf run-task api --command "python cli.py load_current_murs" -m 2G --name load_all_current_murs`
-<br /><br />b) Upload single current mur
-<br />`cf run-task api --command "python cli.py load_current_murs [MUR_NO]" -m 2G --name load_one_current_mur`
-<br />ex: `cf run-task api --command "python cli.py load_current_murs 7212" -m 2G --name load_one_current_mur`
+<br /><br />b) Reload single current mur
+<br />ex1: `cf run-task api --command "python cli.py load_current_murs 8003" -m 2G --name load_one_current_mur`
 <br /><br />
 3) Alternative Dispute Resolution(type=adrs) 
-<br />a) Upload all adr data
+<br />a) Reload all adr data
 <br />`cf run-task api --command "python cli.py load_adrs" -m 2G --name load_all_adrs`
-<br /><br />b) Upload single adr
-<br />`cf run-task api --command "python cli.py load_adrs [ADR_NO]" -m 2G --name load_one_adrs`
-<br />ex: `cf run-task api --command "python cli.py load_adrs 008" -m 2G --name load_one_adrs`
+<br /><br />b) Reload single adr
+<br />ex1: `cf run-task api --command "python cli.py load_adrs 008" -m 2G --name load_one_adrs`
 <br /><br />
 4) Admin fines (type=admin_fines)
-<br />a) Upload all af data
+<br />a) Reload all af data
 <br />`cf run-task api --command "python cli.py load_admin_fines" -m 2G --name load_all_admin_fines`
-<br /><br />b) Upload single af
-<br />`cf run-task api --command "python cli.py load_admin_fines [AF_NO]" -m 2G --name load_sing_admin_fines`
+<br /><br />b) Reload single af
 <br />ex: `cf run-task api --command "python cli.py load_admin_fines 3314" -m 2G --name load_single_admin_fines`
 <br /><br />
 5) Regulations (type=regulations)
-<br />a) Upload all regulations data
+<br />a) Reload all regulations data
 <br />`cf run-task api --command "python cli.py load_regulations" -m 2G --name load_all_regulations`
 <br /><br />
 6) Statutes (type=statutes)
-<br />a) Upload all statutes data
+<br />a) Reload all statutes data
 <br />`cf run-task api --command "python cli.py load_statutes" -m 2G --name load_all_statutes`
 <br /><br />
 7) Archived murs(type=murs and mur_type=archived)
-<br />a) Upload all archived murs data
+<br />a) Reload all archived murs data
 <br />`cf run-task api --command "python cli.py load_archived_murs" -m 2G --name upload_all_arch_mur`
-<br /><br />b) Upload single archived mur
-<br />`cf run-task api --command "python cli.py load_archived_murs [MUR_NO]" -m 2G --name upload_one_arch_mur`
-<br />ex(load one arch_mur): `cf run-task api --command "python cli.py load_archived_murs 400" -m 2G --name upload_one_arch_mur`
+<br /><br />b) Reload single archived mur
+<br />ex1: `cf run-task api --command "python cli.py load_archived_murs 400" -m 2G --name upload_one_arch_mur`
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
