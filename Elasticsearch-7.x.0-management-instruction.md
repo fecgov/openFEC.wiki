@@ -24,7 +24,8 @@
 <br /><br />ex2: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
 <br /><br />
-2) Update mapping and_reload legal data by one index - When mapping change, run this command with short downtime(5 mins)(if run this on 'dev' and 'stage' spaces, increase instance first: `cf scale api -i 2 -m 2G`)
+2) Update mapping and_reload legal data by one index - When mapping change, run this command with short downtime(5 mins)
+<br />(if on 'dev' and 'stage' spaces, run increase instance command first: `cf scale api -i 2 -m 2G`)
 <br /><br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data case_index" -m 4G --name update_mapping_reload_data_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data arch_mur_index" -m 4G --name update_mapping_reload_data_arch_mur`
@@ -116,8 +117,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
 2) Register or Configure a repository
 <br />ex1: `cf run-task api --command "python cli.py configure_snapshot_repository case_repo" -m 4G --name configure_snapshot_repository_case`
-<br />ex2: `cf run-task api --command "python cli.py configure_snapshot_repository ao_repo" -m 4G --name configure_snapshot_repository_ao`
-<br />ex3: `cf run-task api --command "python cli.py configure_snapshot_repository arch_mur_repo" -m 4G --name configure_snapshot_repository_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py configure_snapshot_repository ao_repo" -m 4G --name configure_snapshot_repository_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py configure_snapshot_repository arch_mur_repo" -m 4G --name configure_snapshot_repository_arch_mur`
 <br /><br />
 3) Delete a repository
 <br />ex1: `cf run-task api --command "python cli.py delete_repository repo_name" -m 4G --name delete_repository`
@@ -126,8 +127,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 1) Display snapshot detail 
 <br /> - Returns all the snapshot details (include uuid) in the repository.
 <br />`cf run-task api --command "python cli.py display_snapshot_detail <snapshot pattern>" -m 2G --name display_snapshot_detail`
-<br />ex1: `cf run-task api --command "python cli.py display_snapshot_detail docs_202010*" -m 2G --name display_snapshot_detail`
-<br />ex2: `cf run-task api --command "python cli.py display_snapshot_detail repository_archived_murs archived_murs*" -m 2G --name display_snapshot_detail`
+<br /><br />ex1: `cf run-task api --command "python cli.py display_snapshot_detail 2023*" -m 2G --name display_snapshot_detail`
+<br />ex2: `cf run-task api --command "python cli.py display_snapshot_detail arch_mur_repo arch_murs*" -m 2G --name display_snapshot_detail`
 <br /><br /> 
 2) Create snapshot
 <br />`cf run-task api --command "python cli.py create_es_snapshot <repository_name> <index_name>" -m 4G --name snapshot_docs`
