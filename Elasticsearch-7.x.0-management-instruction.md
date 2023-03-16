@@ -4,30 +4,30 @@
 <br /><br />
 2) Create index 'xxxx_index' and two aliases ('xxxx_alias' and 'search_alias')
 <br />ex1: `cf run-task api --command "python cli.py create_index case_index" -m 2G --name create_index_case`
-<br />ex2: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
-<br />ex3: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
 <br /><br />
 3) Delete an index by one index
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
 <br />ex1: `cf run-task api --command "python cli.py delete_index case_index" -m 2G --name delete_index_case`
-<br />ex2: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
-<br />ex3: `cf run-task api --command "python cli.py delete_index arch_mur_index" -m 2G --name delete_index_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py delete_index arch_mur_index" -m 2G --name delete_index_arch_mur`
 <br /><br />
 4) Display mapping by one index
 <br />ex1: `cf run-task api --command "python cli.py display_mapping case_index" -m 2G --name display_mapping_case`
-<br />ex2: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
-<br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
 <br /><br />
 ### 2. **Initialize & Update mapping and load legal data by one index**
 1) Initialize mapping and reload legal data by one index - when first time load legal data, run this command with downtime (2+ hours)
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data case_index" -m 4G --name initialize_legal_data_case`
-<br />ex2: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
-<br />ex3: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
 <br /><br />
 2) Update mapping and_reload legal data by one index - When mapping change, run this command with short downtime(5 mins)(if run this on 'dev' and 'stage' spaces, increase instance first: `cf scale api -i 2 -m 2G`)
 <br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data case_index" -m 4G --name update_mapping_reload_data_case`
-<br />ex2: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
-<br />ex3: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data arch_mur_index" -m 4G --name update_mapping_reload_data_arch_mur`
+<br /><br />ex2: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data arch_mur_index" -m 4G --name update_mapping_reload_data_arch_mur`
 <br /><br />
 ### 3. **Reload individual legal data**
 1) Advisory opinions(type=advisory_opinions)
