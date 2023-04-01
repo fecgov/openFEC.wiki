@@ -7,7 +7,7 @@
 <br /><br />ex2: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
 <br /><br />
-3) Delete an index by one index
+3) Delete an index
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
 <br /><br />ex1: `cf run-task api --command "python cli.py delete_index case_index" -m 2G --name delete_index_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
@@ -18,19 +18,32 @@
 <br /><br />ex2: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
 <br /><br />
-### 2. **Initialize & Update mapping and load legal data by one index**
-1) Initialize mapping and reload legal data by one index - when first time load legal data, run this command with downtime (2+ hours)
+### 2. **Initialize legal data by one index when first time or mapping change**
+1) Initialize case_index legal data with downtime < 1.5 hours
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data case_index" -m 4G --name initialize_legal_data_case`
-<br /><br />ex2: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
-<br /><br />ex3: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
 <br /><br />
-2) Update mapping and_reload legal data by one index - When mapping change, run this command with short downtime(5 mins)
+2) Initialize ao_index legal data with downtime < 15 mins.
+<br />ex1: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
+<br /><br />
+3) Initialize arch_mur_index legal data with downtime < 40 mins.
+<br />ex1: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
+<br /><br />
+### 3. **Update mapping and reload legal data by one index when mapping change**
+1) This command only works on ao_index with short downtime < 1 min. 
 <br />(if on 'dev' and 'stage' spaces, run increase instance command first: `cf scale api -i 2 -m 2G`)
-<br /><br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data case_index" -m 4G --name update_mapping_reload_data_case`
-<br /><br />ex2: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
-<br /><br />ex3: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data arch_mur_index" -m 4G --name update_mapping_reload_data_arch_mur`
+<br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
 <br /><br />
-### 3. **Reload individual legal data**
+### 4. **Reload legal data by one index without downtime**
+1) Reload all case_index data without downtime
+<br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index case_index" -m 4G --name reload_all_data_case
+<br /><br />
+2) Reload all ao_index data without downtime
+<br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index ao_index" -m 4G --name reload_all_data_ao
+<br /><br />
+3) Reload all arch_mur_index data without downtime
+<br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index arch_mur_index" -m 4G --name reload_all_data_arch_mur
+<br /><br />
+### 5. **Reload legal data by one document type without downtime**
 1) Advisory opinions(type=advisory_opinions)
 <br />a) Reload all AO data
 <br />`cf run-task api --command "python cli.py load_advisory_opinions" -m 2G --name load_all_advisory_opinions`
@@ -71,39 +84,39 @@
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
-### 4. **Delete individual legal data**
-1) Advisory opinions(type/DOC_TYPE=advisory_opinions)
+### 6. **Delete individual legal data by index and document type**
+1) Advisory opinions(ao_index, type/DOC_TYPE=advisory_opinions)
 <br />a) Delete all AO data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es ao_index advisory_opinions" -m 2G  --name delete_all_advisory_opinions`
 <br /><br />b) Delete single AO
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es ao_index advisory_opinions advisory_opinions_2021-08" -m 2G  --name delete_one_advisory_opinions`
 <br /><br />
-2) Current murs(type/DOC_TYPE=murs and mur_type=current)
+2) Current murs(case_index, type/DOC_TYPE=murs and mur_type=current)
 <br />a) Delete all current mur data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es case_index murs" -m 2G --name delete_all_current_murs`
 <br /><br />b) Delete single current mur
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es case_index murs mur_7212" -m 2G --name delete_one_current_mur`
 <br /><br />
-3) Alternative Dispute Resolution(type=adrs) 
+3) Alternative Dispute Resolution(case_index, type=adrs) 
 <br />a) Delete all adr data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es case_index adrs" -m 2G  --name delete_all_adrs`
 <br /><br />b) Delete single adr
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es case_index adrs adr_008" -m 2G --name delete_one_adr`
 <br /><br />
-4) Admin fines (type=admin_fines)
+4) Admin fines (case_index, type=admin_fines)
 <br />a) Delete all af data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es case_index admin_fines" -m 2G  --name delete_all_admin_fines`
 <br /><br />b) Delete single af
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es case_index admin_fines 35" -m 2G --name delete_single_admin_fines`
 <br /><br />
-5) Regulations (type=regulations)
+5) Regulations (ao_index, type=regulations)
 <br />a) Delete all regulations data
-<br />ex: `cf run-task api --command "python cli.py delete_doctype_from_es case_index regulations" -m 2G  --name delete_all_regulations`
+<br />ex: `cf run-task api --command "python cli.py delete_doctype_from_es ao_index regulations" -m 2G  --name delete_all_regulations`
 <br /><br />
-6) Statutes (type=statutes)
+6) Statutes (ao_index, type=statutes)
 <br />No delete statutes feature
 <br /><br />
-7) Archived murs(type=murs and mur_type=archived)
+7) Archived murs(arch_mur_index, type=murs and mur_type=archived)
 <br />a) Delete all archived murs data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es arch_mur_index murs" -m 2G  --name delete_all_archived_murs`
 <br /><br />b) Delete single archived mur
@@ -111,7 +124,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
-### 5. **Repository management**
+### 7. **Repository management**
 1) Display repository
 <br />`cf run-task api --command "python cli.py display_repositories" -m 2G --name display_repositories`
 <br /><br />
@@ -123,21 +136,25 @@ Open log terminal `cf logs api |grep "<task_name>"`
 3) Delete a repository
 <br />ex1: `cf run-task api --command "python cli.py delete_repository repo_name" -m 4G --name delete_repository`
 <br /><br />
-### 6. **Snapshot and restore management**
+### 8. **Snapshot and restore management**
 1) Display snapshot detail 
-<br /> - Returns all the snapshot details (include uuid) in the repository.
-<br />`cf run-task api --command "python cli.py display_snapshot_detail <snapshot pattern>" -m 2G --name display_snapshot_detail`
-<br /><br />ex1: `cf run-task api --command "python cli.py display_snapshot_detail 2023*" -m 2G --name display_snapshot_detail`
-<br />ex2: `cf run-task api --command "python cli.py display_snapshot_detail arch_mur_repo arch_murs*" -m 2G --name display_snapshot_detail`
+<br /> - Display all the snapshot details (include uuid) in the repository.
+<br />`cf run-task api --command "python cli.py display_snapshot_detail <repo_name> <snapshot pattern>" -m 2G --name display_snapshot_detail`
+<br /><br />ex1: `cf run-task api --command "python cli.py display_snapshot_detail case_repo case_snapshot_2023*" -m 2G --name display_snapshot_detail_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py display_snapshot_detail ao_repo ao_snapshot_2023*" -m 2G --name display_snapshot_detail_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py display_snapshot_detail arch_mur_repo arch_mur*" -m 2G --name display_snapshot_detail_arch_mur`
 <br /><br /> 
 2) Create snapshot
-<br />`cf run-task api --command "python cli.py create_es_snapshot <repository_name> <index_name>" -m 4G --name snapshot_docs`
-<br />ex1: `cf run-task api --command "python cli.py create_es_snapshot repository_docs docs" -m 4G --name snapshot_docs`
-<br />ex2: `cf run-task api --command "python cli.py create_es_snapshot repository_archived_murs archived_murs" -m 4G --name snapshot_archived_murs`
+<br />`cf run-task api --command "python cli.py create_es_snapshot <index_name>" -m 4G --name snapshot_docs`
+<br /><br />ex1: `cf run-task api --command "python cli.py create_es_snapshot case_index" -m 2G --name create_snapshot_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py create_es_snapshot ao_index" -m 2G --name create_snapshot_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py create_es_snapshot arch_mur_index" -m 2G --name create_snapshot_arch_mur`
 <br /><br />
 3) Delete a snapshot
 <br />`cf run-task api --command "python cli.py delete_snapshot repository_docs <snapshot_name>" -m 2G --name delete_snapshot`
-<br />ex: `cf run-task api --command "python cli.py delete_snapshot repository_docs docs_202010272134_auto_backup" -m 2G --name delete_snapshot`
+<br /><br />ex1: `cf run-task api --command "python cli.py delete_snapshot case_repo case_snapshot_202010272134" -m 2G --name delete_snapshot_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py delete_snapshot ao_repo ao_snapshot_202010272132" -m 2G --name delete_snapshot_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py delete_snapshot arch_mur_repo arch_mur_snapshot_202010272132" -m 2G --name delete_snapshot_arch_mur`
 <br /><br />
 4) Restore snapshot without downtime, this command restores 'docs' index snapshot only.
 <br />`cf run-task api --command "python cli.py restore_es_snapshot repository_docs <snapshot_name> <index_name>" -m 4G --name restore_es_snapshot`
