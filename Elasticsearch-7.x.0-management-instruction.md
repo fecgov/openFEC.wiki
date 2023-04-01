@@ -156,16 +156,24 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />ex2: `cf run-task api --command "python cli.py delete_snapshot ao_repo ao_snapshot_202010272132" -m 2G --name delete_snapshot_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py delete_snapshot arch_mur_repo arch_mur_snapshot_202010272132" -m 2G --name delete_snapshot_arch_mur`
 <br /><br />
-4) Restore snapshot without downtime, this command restores 'docs' index snapshot only.
-<br />`cf run-task api --command "python cli.py restore_es_snapshot repository_docs <snapshot_name> <index_name>" -m 4G --name restore_es_snapshot`
-<br />ex: `cf run-task api --command "python cli.py restore_es_snapshot repository_docs docs_202010272132_auto_backup docs" -m 4G --name restore_es_snapshot`
+4) Restore snapshot without downtime by index name and snapshot name.
+<br />`cf run-task api --command "python cli.py restore_es_snapshot <repo_name> <snapshot_name> <index_name>" -m 4G --name restore_es_snapshot`
+<br />ex1: `cf run-task api --command "python cli.py restore_es_snapshot case_repo case_snapshot_202010272132 case_index" -m 2G --name restore_es_snapshot_case
+    -m 2G --name restore_es_snapshot_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py restore_es_snapshot ao_repo ao_snapshot_202010272132 ao_index" -m 2G --name restore_es_snapshot_ao
+    -m 2G --name restore_es_snapshot_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py restore_es_snapshot arch_mur_repo arch_mur_snapshot_202010272132 arch_mur_index" -m 2G --name restore_es_snapshot_arch_mur`
 <br /><br />
 5) Restore snapshot with downtime (takes approximately < a second to restore)
 <br />`cf run-task api --command "python cli.py restore_es_snapshot_downtime repository_docs <snapshot_name <index_name>" -m 4G --name restore_es_snapshot_downtime`
-<br />ex1: `cf run-task api --command "python cli.py restore_es_snapshot_downtime repository_docs docs_202010272130_auto_backup docs" -m 4G --name restore_es_snapshot_downtime`
-<br />ex2: `cf run-task api --command "python cli.py restore_es_snapshot_downtime repository_archived_murs archived_murs_202010272130_auto_backup archived_murs" -m 4G --name restore_es_snapshot_downtime`
+<br /><br />ex1: `cf run-task api --command "python cli.py restore_es_snapshot_downtime
+    case_repo case_snapshot_202010272130 case_index" -m 2G --name restore_es_snapshot_downtime_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py restore_es_snapshot_downtime
+    ao_repo ao_snapshot_202010272130 ao_index" -m 2G --name restore_es_snapshot_downtime_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py restore_es_snapshot_downtime
+    arch_mur_repo arch_mur_snapshot_202010272130 arch_mur_index" -m 2G --name restore_es_snapshot_downtime_arch_mur`
 <br /><br />
-### 7. **Access public and private s3 buckets**
+### 9. **Access public and private s3 buckets**
 =======on **dev** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
@@ -221,6 +229,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/murs/179
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/adrs/008
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/statutes/9001/
+<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/regulations/1.1/
 <br /><br />=====on **stage** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
@@ -248,6 +258,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api-stage.open.fec.gov/v1/legal/docs/murs/179/?api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/statutes/9001/?api_key=DEMO_KEY
+<br />https://api-stage.open.fec.gov/v1/legal/docs/regulations/1.1/?api_key=DEMO_KEY
 <br /><br />=====on **prod** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
@@ -275,6 +287,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api.open.fec.gov/v1/legal/docs/murs/179/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
+<br />https://api.open.fec.gov/v1/legal/docs/statutes/9001/?api_key=DEMO_KEY
+<br />https://api.open.fec.gov/v1/legal/docs/regulations/1.1/?api_key=DEMO_KEY
 <br /><br />
 ### 9. **Pre-load legal docs using headless app**
 1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
@@ -282,7 +296,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />`name: pre-load-legal-doc-kill-12182020`
 <br />`memory: 4G`
 <br />`disk_quota: 4G`
-<br />`command: "(python cli.py initialize_current_legal_docs && echo SUCCESS || echo FAIL) && sleep infinity"`
+<br />`command: "(python cli.py initialize_legal_data case_index && echo SUCCESS || echo FAIL) && sleep infinity"`
 <br />...
 <br />`fec-api-elasticsearch-<space>`
 3) Push headless app to space 
