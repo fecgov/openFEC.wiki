@@ -137,26 +137,32 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />ex1: `cf run-task api --command "python cli.py delete_repository repo_name" -m 4G --name delete_repository`
 <br /><br />
 ### 8. **Snapshot and restore management**
-1) Display snapshot detail 
+1) Display snapshot
+<br /> - Display all the snapshots in the repository.
+<br />ex1:`cf run-task api --command "python cli.py display_snapshots case_repo" -m 2G --name display_snapshots_case`
+<br /><br />ex2: `cf run-task api --command "python cli.py display_snapshots ao_repo" -m 2G --name display_snapshot_ao`
+<br /><br />ex3: `cf run-task api --command "python cli.py display_snapshots arch_mur_repo" -m 2G --name display_snapshot_arch_mur`
+<br /><br /> 
+2) Display snapshot detail 
 <br /> - Display all the snapshot details (include uuid) in the repository.
 <br />`cf run-task api --command "python cli.py display_snapshot_detail <repo_name> <snapshot pattern>" -m 2G --name display_snapshot_detail`
 <br /><br />ex1: `cf run-task api --command "python cli.py display_snapshot_detail case_repo case_snapshot_2023*" -m 2G --name display_snapshot_detail_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py display_snapshot_detail ao_repo ao_snapshot_2023*" -m 2G --name display_snapshot_detail_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py display_snapshot_detail arch_mur_repo arch_mur*" -m 2G --name display_snapshot_detail_arch_mur`
 <br /><br /> 
-2) Create snapshot
+3) Create snapshot
 <br />`cf run-task api --command "python cli.py create_es_snapshot <index_name>" -m 4G --name snapshot_docs`
 <br /><br />ex1: `cf run-task api --command "python cli.py create_es_snapshot case_index" -m 2G --name create_snapshot_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py create_es_snapshot ao_index" -m 2G --name create_snapshot_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py create_es_snapshot arch_mur_index" -m 2G --name create_snapshot_arch_mur`
 <br /><br />
-3) Delete a snapshot
+4) Delete a snapshot
 <br />`cf run-task api --command "python cli.py delete_snapshot repository_docs <snapshot_name>" -m 2G --name delete_snapshot`
 <br /><br />ex1: `cf run-task api --command "python cli.py delete_snapshot case_repo case_snapshot_202010272134" -m 2G --name delete_snapshot_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py delete_snapshot ao_repo ao_snapshot_202010272132" -m 2G --name delete_snapshot_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py delete_snapshot arch_mur_repo arch_mur_snapshot_202010272132" -m 2G --name delete_snapshot_arch_mur`
 <br /><br />
-4) Restore snapshot without downtime by index name and snapshot name.
+5) Restore snapshot without downtime by index name and snapshot name.
 <br />`cf run-task api --command "python cli.py restore_es_snapshot <repo_name> <snapshot_name> <index_name>" -m 4G --name restore_es_snapshot`
 <br />ex1: `cf run-task api --command "python cli.py restore_es_snapshot case_repo case_snapshot_202010272132 case_index" -m 2G --name restore_es_snapshot_case
     -m 2G --name restore_es_snapshot_case`
@@ -164,7 +170,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
     -m 2G --name restore_es_snapshot_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py restore_es_snapshot arch_mur_repo arch_mur_snapshot_202010272132 arch_mur_index" -m 2G --name restore_es_snapshot_arch_mur`
 <br /><br />
-5) Restore snapshot with downtime (takes approximately < a second to restore)
+6) Restore snapshot with downtime (takes approximately < a second to restore)
 <br />`cf run-task api --command "python cli.py restore_es_snapshot_downtime repository_docs <snapshot_name <index_name>" -m 4G --name restore_es_snapshot_downtime`
 <br /><br />ex1: `cf run-task api --command "python cli.py restore_es_snapshot_downtime
     case_repo case_snapshot_202010272130 case_index" -m 2G --name restore_es_snapshot_downtime_case`
