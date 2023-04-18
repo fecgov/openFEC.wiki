@@ -65,7 +65,7 @@ Website will be accessible through this URL construct
 
 `http://<bucket_name>.s3-website-<region>.amazonaws.com/`
 
-##Remove one legal pdf file from s3 bucket
+## Remove one legal pdf file from s3 bucket
 Config AWS CLI on local
 `aws configure`
 ```
@@ -80,7 +80,7 @@ List legal document files
 Remove one legal document pdf file
 `aws s3 rm s3://cg-xxxxxxxxxxx1f74/legal/murs/xxxx/xxxx_01.pdf`
 
-##Other useful sources
+## Other useful sources
 
 - https://federalist-docs.18f.gov/pages/how-federalist-works/cloud-gov-setup/#provisioning-an-s3-bucket
 - https://cloud.gov/docs/services/s3/#allowing-web-access-from-external-applications
