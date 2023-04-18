@@ -65,6 +65,21 @@ Website will be accessible through this URL construct
 
 `http://<bucket_name>.s3-website-<region>.amazonaws.com/`
 
+##Remove one legal pdf file from s3 bucket
+Config AWS CLI on local
+`aws configure`
+```
+AWS Access Key ID: xxxxxxxxxx1f74
+AWS Secret Access Key: xxxxxxxxxx
+Default region name: us-gov-west-1
+Default output format : json
+```
+List legal document files
+`aws s3 ls s3://cg-xxxxxxxxxxx1f74/legal/`
+
+Remove one legal document pdf file
+`aws s3 rm s3://cg-xxxxxxxxxxx1f74/legal/murs/xxxx/xxxx_01.pdf`
+
 ##Other useful sources
 
 - https://federalist-docs.18f.gov/pages/how-federalist-works/cloud-gov-setup/#provisioning-an-s3-bucket
