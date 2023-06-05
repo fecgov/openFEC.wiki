@@ -12,24 +12,22 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br /><br />4) To fix "controller.app can't be opened error", open elasticsearch-7.x.0/config/elasticsearch.yml
 <br />below line 37: `#path.logs: /path/to/logs`
 <br />add: `xpack.ml.enabled: false`
-<br /><br />5) start Elasticsearch
+<br /><br />5) Start Elasticsearch
 <br />`cd elasticsearch-7.x.0/bin`
 <br />`./elasticsearch`
 <br />6) Test your local elasticsearch server on browser: http://127.0.0.1:9200/
 
 ### 2. Setup openFEC repo environment 
 1)Check out branch: **develop** branch
-<br />2) create a new virtual environment and run: `pip install -r requirements.txt` 
-<br />3) set SQLA_CONN to **dev** db
+<br />2) Create a new virtual environment and run: `pip install -r requirements.txt` 
+<br />3) Set SQLA_CONN to **dev** db
 
 ### 3. Create es-index, alias and mapping
 1)Start local elasticsearch server 7.x.0
-<br />2)Create index
-<br />`python cli.py create_index <index_name> [alias1,alias2,...]`
-<br /><br />ex1: create index **docs** and two aliases: docs_alias and docs_search
-<br />`python cli.py create_index`
-<br /><br />ex2: create index: **archived_murs** and two aliases: archived_murs_alias and docs_search
-<br />`python cli.py create_index archived_murs archived_murs_alias,docs_search`
+<br />2)Create index 'xxxx_index' and two aliases ('xxxx_alias' and 'search_alias')
+<br />ex1: `python cli.py create_index case_index`
+<br />ex2: `python cli.py create_index ao_index`
+<br />ex3: `python cli.py create_index arch_mur_index`
 
 ### 4. Display local Elasticsearch resources
 1)Display index and alias
@@ -37,27 +35,33 @@ jre: OpenJDK Runtime Environment 18.9(build 11.0.2+9)
 <br />From browser: http://localhost:9200/_cat/indices?v
 <br />http://localhost:9200/_aliases?pretty
 <br /><br />2)Display mappings
-<br />From terminal: `python cli.py display_mappings`
+<br />From terminal: 
+<br />ex1: `python cli.py display_mapping case_index`
+<br />ex2: `python cli.py display_mapping ao_index`
+<br />ex3: `python cli.py display_mapping arch_mur_index`
 <br />From browser: http://localhost:9200/_mappings
 
 ### 5. Delete index and alias
 `python cli.py delete_index <index_name>`
-<br /><br />ex1: `python cli.py delete_index docs`
-<br />ex2: `python cli.py delete_index archived_murs`
+<br /><br />ex1: `python cli.py delete_index case_index`
+<br />ex2: `python cli.py delete_index ao_index`
+<br />ex3: `python cli.py delete_index arch_mur_index`
 
 ### 6. Upload legal documents to local elasticsearch server
 Notes:
 <br />a)The legal pdf files won't upload to S3 bucket when you upload from local. so there is no S3 connection locally, please ignore some warning messages.
 <br />b)You can un-comment this line (`logger.setLevel(logging.DEBUG)`) on the top of each upload python file to enable DEBUG mode.
-<br />c)All document types (ES mapping type) Under index 'docs':   
-    `'advisory_opinions',`
+<br />c)All document types (ES mapping type) Under index 'case_index':   
     `'murs',`
     `'adrs',`
     `'admin_fines',`
+<br />d)All document types (ES mapping type) Under index 'ao_index':   
+    `'advisory_opinions',`
     `'regulations',`
     `'statutes'`
-<br />d)The document type (ES mapping type) Under index 'archived_murs':
+<br />e)The document type (ES mapping type) Under index 'arch_mur_index':
     `'murs'`
+
 <br /><br />1) Upload AO (advisory_opinions.py)
 <br />`python cli.py load_advisory_opinions YYYY-MM`
 <br />(this command will load AO docs from YYYY-MM to current time)
