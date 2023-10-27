@@ -21,7 +21,7 @@ Welcome to the openFEC wiki!
 - [Deprecation policy](https://github.com/fecgov/openFEC/wiki/Deprecation-policy)
 
 ## Cloud foundry/cloud.gov
-- [Creating S3 Bucket and Website Configuration](https://github.com/fecgov/openFEC/wiki/Creating-S3-Bucket-and-Website-Configuration)
+- [Managing S3 services in Cloud.gov](https://github.com/fecgov/openFEC/wiki/Managing-S3-services-in-Cloud.gov)
 - [Running cf tasks](https://github.com/fecgov/openFEC/wiki/Running-tasks)
 - [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
 - [Set up Redis, Celery on local and test the tasks](https://github.com/fecgov/openFEC/wiki/Set-up-redis-and-celery-on-local-and-test-the-tasks)
