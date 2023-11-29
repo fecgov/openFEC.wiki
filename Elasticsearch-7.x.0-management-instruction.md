@@ -107,7 +107,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />a) Delete all af data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es case_index admin_fines" -m 2G  --name delete_all_admin_fines`
 <br /><br />b) Delete single af
-<br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es case_index admin_fines 35" -m 2G --name delete_single_admin_fines`
+<br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es case_index admin_fines af_35" -m 2G --name delete_single_admin_fines`
 <br /><br />
 5) Regulations (ao_index, type=regulations)
 <br />a) Delete all regulations data
