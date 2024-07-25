@@ -27,8 +27,13 @@ NOTE: This token will work for about four minutes before requiring another one. 
 cf run-task api --command "python cli.py update_public_api_key prod fec-creds-prod '$(< token.txt)'" --name update_public_api_key
 ```
 
+### Next Steps
+After the task runs successfully you should do the following tasks: 
 
-Finally, Re-stage the application using Circleci, deactivate the old key in API Umbrella, and update the fec-accounts wiki: https://github.com/fecgov/fec-accounts/wiki/API-public-and-private-key-information. 
+1. Re-stage cms using Circleci 
+2. Deactivate the old key in API Umbrella once re-stage is complete 
+3. Set the `Restrict Access to HTTP Referers` setting to `*` for the new key in API Umbrella 
+4. Update the fec-accounts wiki: https://github.com/fecgov/fec-accounts/wiki/API-public-and-private-key-information. 
 
 
 
