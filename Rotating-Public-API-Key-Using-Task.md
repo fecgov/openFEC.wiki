@@ -6,7 +6,8 @@ This wiki will show you how to use the `update_public_api_key` task to rotate pu
 cf login -a api.fr.cloud.gov  --sso
 ```
 
-### Target any space: 
+### Target dev space: 
+Other spaces may cause permissions issues.
 
 ```
 cf target -s dev
