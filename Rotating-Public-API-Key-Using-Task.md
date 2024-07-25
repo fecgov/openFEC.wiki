@@ -63,3 +63,8 @@ cf run-task api --command "python cli.py update_public_api_key <space> <service_
 cf run-task api --command "python cli.py update_public_api_key dev fec-creds-dev '$(< token.txt)'" --name update_public_api_key
 ```
 
+#### Stage example: 
+
+```
+cf run-task api --command "python cli.py update_public_api_key stage fec-creds-stage '$(< token.txt)'" --name update_public_api_key
+```
