@@ -57,7 +57,6 @@ Notes:
     `'admin_fines',`
 <br />d)All document types (ES mapping type) Under index 'ao_index':   
     `'advisory_opinions',`
-    `'regulations',`
     `'statutes'`
 <br />e)The document type (ES mapping type) Under index 'arch_mur_index':
     `'murs'`
@@ -66,37 +65,33 @@ Notes:
 <br />`python cli.py load_advisory_opinions YYYY-MM`
 <br />(this command will load AO docs from YYYY-MM to current time)
 <br />ex: `python cli.py load_advisory_opinions 2020-03`
-<br />Test on browser: http://localhost:9200/docs/_doc/2020-05
+<br />Test on browser: http://localhost:9200/ao_index/_doc/2020-05
 <br /><br />2) Upload current murs (current_case.py)
 <br />`python cli.py load_current_murs` (upload all current murs docs)
 <br />`python cli.py load_current_murs <mur_no>` (upload single current mur doc)
 <br />ex: `python cli.py load_current_murs 7212`
-<br />Test on browser: http://localhost:9200/docs/_doc/mur_7212
+<br />Test on browser: http://localhost:9200/case_index/_doc/mur_7212
 <br /><br />3) Upload adrs (current_case.py)
 <br />`python cli.py load_adrs` (upload all adr docs)
 <br />`python cli.py load_adrs <adr_no>` (upload single adr doc)
 <br />ex: `python cli.py load_adrs 008`
-<br />Test on browser: http://localhost:9200/docs/_doc/adr_008
+<br />Test on browser: http://localhost:9200/case_index/_doc/adr_008
 <br /><br />4) Upload admin fines (current_case.py)
 <br />`python cli.py load_admin_fines` (upload all admin fines docs)
 <br />`python cli.py load_admin_fines <admin_fines_no>` (upload single admin fine doc)
 <br />ex: `python cli.py load_admin_fines 3314`
-<br />Test on browser: http://localhost:9200/docs/_doc/af_3314
-<br /><br />5) Upload regulations (regulations.py)
-<br />run: `export FEC_EREGS_API=https://fec-dev-eregs.app.cloud.gov/regulations/api/`
-<br />`python cli.py load_regulations` (upload all regulations docs)
-<br />Test on browser: http://localhost:9200/docs/_doc/9039_3
-<br /><br />6) Upload statutes (statutes.py)
+<br />Test on browser: http://localhost:9200/case_index/_doc/af_3314
+<br /><br />5) Upload statutes (statutes.py)
 <br />`python cli.py load_statutes` (upload all statutes docs)
 <br />There is no way to test statutes on browser. 
 <br />You can use curl command to run in terminal:
-<br />`curl -X GET "localhost:9200/docs/_search?pretty" -H 'Content-Type: application/json' -d'{"query": {"terms": {"_id": [ "/us/usc/t26/s9009", "/us/usc/t52/s30110"] }}}'`
-<br /><br />7) Upload archived MURs (archived_murs.py)
+<br />`curl -X GET "localhost:9200/ao_index/_search?pretty" -H 'Content-Type: application/json' -d'{"query": {"terms": {"_id": [ "/us/usc/t26/s9009", "/us/usc/t52/s30110"] }}}'`
+<br /><br />6) Upload archived MURs (archived_murs.py)
 <br />`python cli.py load_archived_murs` (upload all archived mur docs)
 <br />`python cli.py load_archived_murs <mur_no>` (upload single archived murs doc)
 <br />ex: `python cli.py load_archived_murs 400`
 <br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_400
-<br /><br />8)Show all legal data (under all indices): http://localhost:9200/docs/_doc/_search?
+<br /><br />7)Show all legal data (under all indices): http://localhost:9200/docs/_doc/_search?
 
 ### 7. Test endpoints
 Start server: `./cli.py runserver`
