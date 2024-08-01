@@ -60,7 +60,6 @@ Notes:
     `'statutes'`
 <br />e)The document type (ES mapping type) Under index 'arch_mur_index':
     `'murs'`
-
 <br /><br />1) Upload AO (advisory_opinions.py)
 <br />`python cli.py load_advisory_opinions YYYY-MM`
 <br />(this command will load AO docs from YYYY-MM to current time)
@@ -91,7 +90,10 @@ Notes:
 <br />`python cli.py load_archived_murs <mur_no>` (upload single archived murs doc)
 <br />ex: `python cli.py load_archived_murs 400`
 <br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_400
-<br /><br />7)Show all legal data (under all indices): http://localhost:9200/docs/_doc/_search?
+<br /><br />7)Show the type of analyzer set on an index: `http://localhost:9200/<index_name>/_settings`
+<br />ex: `http://localhost:9200/case_index/_settings`
+<br />ex: `http://localhost:9200/ao_index/_settings`
+<br />ex: `http://localhost:9200/arch_mur_index/_settings`
 
 ### 7. Test endpoints
 Start server: `./cli.py runserver`
