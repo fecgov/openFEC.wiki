@@ -91,9 +91,9 @@ Notes:
 <br />ex: `python cli.py load_archived_murs 400`
 <br />Test on browser: http://localhost:9200/archived_murs/_doc/mur_400
 <br /><br />7)Show the type of analyzer set on an index: `http://localhost:9200/<index_name>/_settings`
-<br />ex: `http://localhost:9200/case_index/_settings`
-<br />ex: `http://localhost:9200/ao_index/_settings`
-<br />ex: `http://localhost:9200/arch_mur_index/_settings`
+<br />ex: http://localhost:9200/case_index/_settings
+<br />ex: http://localhost:9200/ao_index/_settings
+<br />ex: http://localhost:9200/arch_mur_index/_settings
 
 ### 7. Test endpoints
 Start server: `./cli.py runserver`
