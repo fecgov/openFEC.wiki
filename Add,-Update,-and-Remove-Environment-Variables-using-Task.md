@@ -39,7 +39,7 @@ cf run-task api --command "python cli.py remove_env_var <space> <service instanc
 cf env <space>
 ```
 
-### Finally, rebuild the app in CircleCI**
+### Finally, rebuild the app in CircleCI
 
 ***
 
