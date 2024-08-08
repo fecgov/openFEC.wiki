@@ -34,6 +34,12 @@ cf run-task api --command "python cli.py add_update_env_var <space> <service ins
 cf run-task api --command "python cli.py remove_env_var <space> <service instance> <key to remove> '$(< token.txt)'" --name add_update_env_var
 ```
 
+### Confirm changes took with
+```
+cf env <space>
+```
+
+### Finally, rebuild the app in CircleCI**
 
 ***
 
