@@ -30,7 +30,7 @@ cf run-task api --command "python cli.py add_update_env_var <space> <service ins
 ### To remove an environment variable: 
 
 ```
-cf run-task api --command "python cli.py remove_env_var <space> <service instance> <key to remove> '$(< token.txt)'" --name add_update_env_var
+cf run-task api --command "python cli.py remove_env_var <space> <service instance> <key to remove> '$(< token.txt)'" --name remove_env_var
 ```
 
 ### Confirm changes took with
