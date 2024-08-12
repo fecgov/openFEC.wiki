@@ -26,7 +26,7 @@ Welcome to the openFEC wiki!
 - [Switch out cf environment variables](https://github.com/fecgov/openFEC/wiki/Switch-out-cf-environment-variables)
 - [Set up Redis, Celery on local and test the tasks](https://github.com/fecgov/openFEC/wiki/Set-up-redis-and-celery-on-local-and-test-the-tasks)
 - [Rotate public API keys using task](https://github.com/fecgov/openFEC/wiki/Rotating-Public-API-Key-Using-Task)
-- [Update environment variables using task](https://github.com/fecgov/openFEC/wiki/Add,-Update,-and-Remove-Environment-Variables-using-Task)
+- [Update environment variables using task](https://github.com/fecgov/openFEC/wiki/Add,-Update,-or-Remove-Environment-Variables-using-Task)
 
 ## Elasticsearch service on cloud.gov
 - [Elasticsearch 7.x.0 management instruction](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-management-instruction)
