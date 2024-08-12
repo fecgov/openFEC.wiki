@@ -12,6 +12,11 @@ cf login -a api.fr.cloud.gov  --sso
 cf target -s dev
 ```
 
+### Dump old environment variables into a file:
+```
+cf env <app> > old_env_var.json
+
+```
 
 ### Generate an oauth token and save it in a file: 
 
@@ -38,9 +43,14 @@ cf run-task api --command "python cli.py remove_env_var <space> <service instanc
 cf env <app>
 ```
 
-### Finally, rebuild the app in CircleCI
+### Rebuild the app in CircleCI
 
 ***
+
+### Delete the old environment variables 
+```
+rm old_env_var.json
+```
 
 ### Task arguments:
 
