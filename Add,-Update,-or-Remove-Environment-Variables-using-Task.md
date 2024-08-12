@@ -73,5 +73,5 @@ cf run-task api --command "python cli.py add_update_env_var dev fec_creds_dev ex
 #### remove example: 
 
 ```
-cf run-task api --command "python cli.py remove_env_var dev fec_creds_dev example+key '$(< token.txt)'" --name remove_env_var`
+cf run-task api --command "python cli.py remove_env_var dev fec_creds_dev example_key '$(< token.txt)'" --name remove_env_var`
 ```
