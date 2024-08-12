@@ -15,7 +15,6 @@ cf target -s dev
 ### Dump old environment variables into a file:
 ```
 cf env <app> > old_env_var.json
-
 ```
 
 ### Generate an oauth token and save it in a file: 
