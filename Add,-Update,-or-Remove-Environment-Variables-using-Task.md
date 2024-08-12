@@ -44,7 +44,7 @@ cf env <app>
 
 ### Rebuild the app in CircleCI
 
-### Delete the old environment variables 
+### Finally, delete the old environment variables 
 ```
 rm old_env_var.json
 ```
