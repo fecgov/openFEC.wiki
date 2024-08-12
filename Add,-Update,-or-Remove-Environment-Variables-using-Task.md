@@ -6,8 +6,7 @@ This wiki will show you how to use the `remove_env_var` and `add_update_env_var`
 cf login -a api.fr.cloud.gov  --sso
 ```
 
-### Target dev space: 
-Other spaces may cause permissions issues.
+### Target any space: 
 
 ```
 cf target -s dev
