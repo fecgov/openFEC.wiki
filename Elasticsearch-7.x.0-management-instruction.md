@@ -19,13 +19,13 @@
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
 <br /><br />
 ### 2. **Initialize legal data by one index when first time or mapping change**
-1) Initialize case_index legal data with downtime < 1.5 hours
+1) Initialize case_index legal data with downtime 1.5 - 2 hours
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data case_index" -m 4G --name initialize_legal_data_case`
 <br /><br />
-2) Initialize ao_index legal data with downtime < 15 mins.
+2) Initialize ao_index legal data with downtime 15 - 20 mins.
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data ao_index" -m 4G --name initialize_legal_data_ao`
 <br /><br />
-3) Initialize arch_mur_index legal data with downtime < 40 mins.
+3) Initialize arch_mur_index legal data with downtime 40 - 50 mins.
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
 <br /><br />
 ### 3. **Update mapping and reload legal data by one index when mapping change**
