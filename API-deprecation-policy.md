@@ -40,7 +40,7 @@ First, we make `/improved_endpoint/` available, for example, on January 1, 2020.
 Next, we will notify **affected registered API users** (identified in the API umbrella as users of the endpoint, feature, or service in the last 120 days) of the deprecation, advising them to use `/improved_endpoint/` instead. If we want to remove `/ordinary_endpoint/` by March 15, 2020, for example, we should make the deprecation notice available by email and in our API by January 15, 2020. 
 An example initial email to our API users:
 >This email provides information about changes to the Federal Election Commission’s (FEC) API, openFEC. `/ordinary_endpoint/` has been deprecated and will be removed after March 15, 2020 and will no longer be available for use. Please use `/improved_endpoint/` instead. 
->Should you have any questions, please contact APIinfo@fec.gov. You can also review our [deprecation policy](https://github.com/fecgov/openFEC/wiki/Deprecation-policy) for more information.
+>Should you have any questions, please contact APIinfo@fec.gov. You can also review our [deprecation policy](https://github.com/fecgov/openFEC/wiki/API-deprecation-policy/) for more information.
 An example endpoint notice:
 >`/ordinary_endpoint/ Deprecated. To be removed after March 15, 2020. Please use /improved_endpoint/ instead.`
 
