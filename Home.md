@@ -18,7 +18,7 @@ Welcome to the openFEC wiki!
 - [Enabling an expression based sort](https://github.com/fecgov/openFEC/wiki/Enabling-an-expression-based-sort)
 - [Set up redis and celery on local and test the tasks](https://github.com/fecgov/openFEC/wiki/Set-up-redis-and-celery-on-local-and-test-the-tasks)
 - [Updating Python](https://github.com/fecgov/openFEC/wiki/Updating-Python)
-- [Deprecation policy](https://github.com/fecgov/openFEC/wiki/Deprecation-policy)
+- [Deprecation policy](https://github.com/fecgov/openFEC/wiki/API-deprecation-policy/)
 
 ## Cloud foundry/cloud.gov
 - [Managing S3 services in Cloud.gov](https://github.com/fecgov/openFEC/wiki/Managing-S3-services-in-Cloud.gov)
