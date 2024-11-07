@@ -32,9 +32,8 @@ After the task runs successfully you should do the following tasks:
 
 1. Re-stage cms using Circleci 
 2. Deactivate the old key in API Umbrella once re-stage is complete 
-3. Set the `Restrict Access to HTTP Referers` setting to `*` for the new key in API Umbrella 
 4. Update the fec-accounts wiki: https://github.com/fecgov/fec-accounts/wiki/API-public-and-private-key-information. 
-
+4. Deactivate any throttled public keys that are over three months old
 
 
 
