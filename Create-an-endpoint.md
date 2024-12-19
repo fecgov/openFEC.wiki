@@ -84,4 +84,4 @@ Test make sure we don't break features as the code evolves.
  - Also make sure the data is in subset.dump
 
 ### Create a pull request
-Someone on the team will do a check of your code for logic and style review and then pull down your code to try it out locally. Once it has been approved it will be merged into master.
+Someone on the team will do a check of your code for logic and style review and then pull down your code to try it out locally. Once it has been approved it will be merged into develop.
