@@ -86,7 +86,7 @@ To use local database:
 
 ## Running Commands in Service
 
-The above examples the command `docker-compose exec <Service> <Command>` to run commands in service containers. Alternately, commands can be run in the Exec tab of a service. For pytest could be run like this in the openfec container:
+The above examples the command `docker-compose exec <Service> <Command>` to run commands in service containers. Alternately, commands can be run in the Exec tab of a service in docker desktop. For pytest could be run like this in the openfec container:
 
 ![image](https://github.com/user-attachments/assets/0197735e-cfc4-4ca8-b008-a7c44a90f652)
  
