@@ -47,12 +47,12 @@ Optionally set environment variables for running redis/celery and locust locally
    - with cache (faster): `docker-compose build`
    - without cache: `docker-compose build --no-cache`
 
-2. Run Services: 
+2. Start Services: 
 
-   - Run database, flask-app, and elasticsearch (Recommended): `docker-compose up openfec db elasticsearch`
-   - Run services in background: `docker-compose up -d openfec db elasticsearch`
-   - Run all services: `docker-compose up` 
-   - Run a singular service (openfec, db, redis, celery-worker, celery-beat, or elasticsearch): `docker-compose up <Service> -d` 
+   - Start database, flask-app, and elasticsearch (Recommended): `docker-compose up openfec db elasticsearch`
+   - Start services in background: `docker-compose up -d openfec db elasticsearch`
+   - Start all services: `docker-compose up` 
+   - Start a singular service (openfec, db, redis, celery-worker, celery-beat, or elasticsearch): `docker-compose up <Service> -d` 
    - Stop all services: `docker-compose down`
    - Stop a singular service (oopenfec, db, redis, celery-worker, celery-beat, or elasticsearch): `docker-compose down <Service>`
    - Restart all services: `docker-compose restart`
