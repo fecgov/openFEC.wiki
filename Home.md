@@ -34,3 +34,4 @@ Welcome to the openFEC wiki!
 - [Elasticsearch 7.x.0 setup and test locally](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-setup-and-test-locally)
 
 ## Docker Guides
+- [Docker Setup for Local Development](https://github.com/fecgov/openFEC/wiki/Docker-Setup-for-Local-Development)
