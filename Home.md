@@ -36,3 +36,4 @@ Welcome to the openFEC wiki!
 
 ## Docker Guides
 - [Docker Setup for Local Development](https://github.com/fecgov/openFEC/wiki/Docker-Setup-for-Local-Development)
+- [Docker Setup and Test Elasticsearch Locally](https://github.com/fecgov/openFEC/wiki/Docker-Setup-and-Test-Elasticsearch-Locally)
