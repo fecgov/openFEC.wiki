@@ -57,17 +57,16 @@ Optionally set environment variables for running redis/celery and locust locally
    - Restart all services: `docker-compose restart`
 
 
-3. View local version of API at http://127.0.0.1:5000
 
 ## Setting up Local Database and Running Flyway:
 
 To populate local database:
 
 1. Ensure database and API are running: `docker-compose up -d db openfec`
-2. Drop database `docker-compose exec -it db dropdb -U postgres cfdm_test`
+2. Drop database if exists `docker-compose exec -it db dropdb -U postgres cfdm_test`
 3. Recreate database `docker-compose exec -it db createdb -U postgres cfdm_test`
 4. Run task: `docker-compose exec openfec invoke create_sample_db`
-   - Or populate db using flyway: `docker-compose exec openfec flyway migrate -configFiles=/app/data/flyway.toml`
+5. View local version of API at http://127.0.0.1:5000
 
 
 To use local database:
