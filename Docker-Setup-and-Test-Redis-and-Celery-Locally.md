@@ -89,9 +89,10 @@ Note: This will test using local database
 
 ## Test Downloads:
 1. Add `SQLA_CONN` as an environment variable for celery worker to test against dev database: `- SQLA_CONN=${SQLA_CONN}` . If not added it will test against your local database. 
-2. Ensure that celery-beat is not running: `docker-compose down celery-beat` 
-3. Start Necessary Services or restart if already running: `docker-compose up -d --build openfec db celery-worker redis` 
+2. Stop services `docker-compose down` 
+3. Start Necessary Services: `docker-compose up -d openfec db celery-worker redis` 
 4. Go to http://127.0.0.1:8000 and find data to export
 5. Check logs in docker desktop to ensure there are no errors 
+6. Make sure to remove SQLA_CONN environment variable from celery worker when done. 
 
  
