@@ -57,7 +57,7 @@ export AWS_DEFAULT_REGION="xxxxx"
 export FEC_DOWNLOAD_API_KEY="xxxxx" # don't need this if test on 'dev' space
 ```
 
-- Test cron jobs to send Slack message:
+- Test Slack message:
 ```
 export SLACK_HOOK="xxxxx"
 ```
