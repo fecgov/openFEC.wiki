@@ -26,8 +26,7 @@ Required:
        export SQLA_TEST_CONN=postgresql://postgres:password@db:5432/cfdm_unit_test
 ```
 
-Optionally set environment variables for running redis/celery and locust locally, see redis and locust documentation for more details: 
-
+Optionally set environment variables for running redis/celery and locust locally:
 ```
        export AWS_ACCESS_KEY_ID=<XXXX>
        export AWS_SECRET_ACCESS_KEY=<XXXX>
