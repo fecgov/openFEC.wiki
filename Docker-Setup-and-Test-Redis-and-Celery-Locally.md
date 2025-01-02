@@ -93,6 +93,6 @@ Note: This will test using local database
 3. Start Necessary Services: `docker-compose up -d openfec db celery-worker redis` 
 4. Go to http://127.0.0.1:8000 and find data to export
 5. Check logs in docker desktop to ensure there are no errors 
-6. Make sure to remove SQLA_CONN environment variable from celery worker when done. 
+6. Make sure to remove `SQLA_CONN` environment variable from celery worker when done. 
 
  
