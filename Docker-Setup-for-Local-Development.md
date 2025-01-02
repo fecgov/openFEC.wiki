@@ -83,7 +83,7 @@ To use local database:
 1. Ensure services are running:  `docker-compose up -d openfec db elasticsearch`
 2. Run pytest: `docker-compose exec openfec pytest`
 
-## Running locust 
+## Running Locust 
 1. Ensure openfec is running: `docker-compose up -d openfec`
 2. Run locust: 
    - Dev: `docker-compose exec openfec locust --host=https://fec-dev-api.app.cloud.gov/v1/ --logfile=locustfile.log`
