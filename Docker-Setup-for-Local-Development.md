@@ -1,4 +1,4 @@
-This guide will walk through the process of setting up the API locally using Docker. It will show how to configure the environment variables, provide commonly used Docker commands, configure the database, and run pytest. 
+This guide will walk through the process of setting up the API locally using Docker. It will show how to configure the environment variables, provide commonly used Docker commands, configure the database, and run pytest and locust. 
 
 
 ## Project Prerequisites:
@@ -84,6 +84,13 @@ To use local database:
 1. Ensure services are running:  `docker-compose up -d openfec db elasticsearch`
 2. Run pytest: `docker-compose exec openfec pytest`
 
+## Running locust 
+1. Ensure openfec is running: `docker-compose up -d openfec`
+2. Run locust: 
+   - Dev: `docker-compose exec openfec locust --host=https://fec-dev-api.app.cloud.gov/v1/ --logfile=locustfile.log`
+   - Stage: `docker-compose exec openfec locust --host=https://api-stage.open.fec.gov/v1/  --logfile=locustfile.log`
+   - Prod: `docker-compose exec openfec locust --host=https://api.open.fec.gov/v1/ --logfile=locustfile.log`
+3. Open localhost:8089 to run tests
 ## Running Commands in Service
 
 The above examples the command `docker-compose exec <Service> <Command>` to run commands in service containers. Alternately, commands can be run in the Exec tab of a service in docker desktop. For pytest could be run like this in the openfec container:
