@@ -30,6 +30,7 @@ Then edit the credentials dictionary to change **ONLY** the value of the credent
 If you accidentally delete other credentials, it will remove them and there is no backup other than on your local!
 
 Your file should look like:
+
 (Empty)
 ```
 {
