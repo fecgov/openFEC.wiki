@@ -25,15 +25,21 @@ Open the file, find the "user-provided" dictionary, and find the "credentials" d
 
 Delete everything in the file except for the "credentials" dictionary block, that's the text between the `{}` in the credentials dictionary.
 
-Then edit the credentials dictionary to change **ONLY** the value of the credentials that you want to modify. Make sure to only change the credentials you're editing, and leave the rest of them as-is. Your file should look like:
+Then edit the credentials dictionary to change **ONLY** the value of the credentials that you want to modify. Make sure to only change the credentials you're editing, and leave the rest of them as-is. 
+
+If you accidentally delete other credentials, it will remove them and there is no backup other than on your local!
+
+Your file should look like:
+(Empty)
 ```
 {
     "ENV_VAR_NAME": "your-new-super-secret-password",
     "ENV_VAR_NAME_2": "route-to-something",
-    .... don't change all the other ones....
+    .... DON'T change all the other ones....
     "ENV_VAR_NAME_15": "super-secret-password"
 }
 ```
+(Empty)
 
 Save your file and update the service:
 ```
