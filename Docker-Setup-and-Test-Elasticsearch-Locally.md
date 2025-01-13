@@ -1,7 +1,8 @@
 To setup and test Elasticsearch locally: 
 
-1. If the image hasn't been built, run the build process: `docker-compose build`
-2. Start services: `docker-compose up -d openfec db elasticsearch`
+1. Start colima: `colima start` 
+2. If the image hasn't been built, run the build process: `docker-compose build`
+3. Start services: `docker-compose up -d openfec db elasticsearch`
 
 ## Creating Indices:
  - `docker-compose exec openfec python cli.py create_index <index_name>`
