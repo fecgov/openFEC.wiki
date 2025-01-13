@@ -4,13 +4,14 @@ This guide will walk through the process of setting up the API locally using Doc
 ## Project Prerequisites:
 
 1. Clone this repository 
-2. Install [Docker](https://docs.docker.com/get-started/get-docker/?_gl=1*1k67u70*_gcl_au*MTA2MTU3NzgwOS4xNzI4NjU3NDE1*_ga*MjE1Njg4ODg4LjE3Mjg1Njg2NjQ.*_ga_XJWPQMJYHQ*MTczNTY2NDE1NS4xNS4xLjE3MzU2NjQxOTQuMjEuMC4w) for personal use 
-
-3. Install [Brew](https://brew.sh/)
-   - Use brew to download nvm: `brew install nvm`
-   - Use nvm to install our current node version: `nvm install node <node version>` (version can be found in our package-lock.json file) 
-   - In the project directory install dependencies and build the project: `npm install && npm run build`
-
+2. Install [Brew](https://brew.sh/)
+2. Install docker engine using brew: `brew install docker`
+3. Install docker-compose using brew: `brew install docker-compose`
+3. Install colima using brew: `brew install colima`
+4. Install nvm using brew: `brew install nvm`
+5. Use nvm to install our current node version: `nvm install node <node version>` (version can be found in our package-lock.json file) 
+6. In the project directory install dependencies and build the project: `npm install && npm run build`
+7. Start colima: `colima start`
 
 
 ## Environment Variables: 
