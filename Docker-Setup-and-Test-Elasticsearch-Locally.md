@@ -1,6 +1,6 @@
 To setup and test Elasticsearch locally: 
 
-1. Start colima: `colima start` 
+1. Open the rancher desktop application
 2. If the image hasn't been built, run the build process: `docker-compose build`
 3. Start services: `docker-compose up -d openfec db elasticsearch`
 
