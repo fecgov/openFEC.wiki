@@ -78,7 +78,7 @@ export FEC_CMS_ENVIRONMENT=LOCAL
 3. Run CMS: `./manage.py runserver`
 
 ## Build the API
-1. Start colima: `colima start`
+1. Open the rancher desktop application
 2. In the same terminal as step two, build the image if it hasn't been built before: `docker-compose build`
 
 ## Test Cron Jobs:
