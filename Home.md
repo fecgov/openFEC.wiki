@@ -33,8 +33,3 @@ Welcome to the openFEC wiki!
 - [Elasticsearch 7.x.0 service and private s3 bucket setup on 'space'](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-service-and-private-s3-bucket-setup-on-'space')
 - [Elasticsearch 7.x.0 setup and test locally](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-setup-and-test-locally)
 - [Elasticsearch GUI](https://github.com/fecgov/openFEC/wiki/Elasticsearch-GUI)
-
-## Docker Guides
-- [Docker Setup for Local Development](https://github.com/fecgov/openFEC/wiki/Docker-Setup-for-Local-Development)
-- [Docker Setup and Test Elasticsearch Locally](https://github.com/fecgov/openFEC/wiki/Docker-Setup-and-Test-Elasticsearch-Locally)
-- [Docker Setup and Test Redis and Celery Locally](https://github.com/fecgov/openFEC/wiki/Docker-Setup-and-Test-Redis-and-Celery-Locally)
