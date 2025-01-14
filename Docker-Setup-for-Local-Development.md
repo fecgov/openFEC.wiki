@@ -7,11 +7,12 @@ This guide will walk through the process of setting up the API locally using Doc
 2. Install [Brew](https://brew.sh/)
 2. Install docker engine using brew: `brew install docker`
 3. Install docker-compose using brew: `brew install docker-compose`
-3. Install colima using brew: `brew install colima`
+3. Install rancher using brew: `brew install rancher`
 4. Install nvm using brew: `brew install nvm`
 5. Use nvm to install our current node version: `nvm install node <node version>` (version can be found in our package-lock.json file) 
 6. In the project directory install dependencies and build the project: `npm install && npm run build`
-7. Start colima: `colima start`
+7. Open the rancher desktop application
+   - In rancher navigate to the `Extensions` tab on the left, then add the `Logs Explorer` extension  
 
 
 ## Environment Variables: 
@@ -90,11 +91,7 @@ To use local database:
    - Stage: `docker-compose exec openfec locust --host=https://api-stage.open.fec.gov/v1/  --logfile=locustfile.log`
    - Prod: `docker-compose exec openfec locust --host=https://api.open.fec.gov/v1/ --logfile=locustfile.log`
 3. Open localhost:8089 to run tests
-## Running Commands in Service
 
-The above examples the command `docker-compose exec <Service> <Command>` to run commands in service containers. Alternately, commands can be run in the Exec tab of a service in docker desktop. For pytest could be run like this in the openfec container:
-
-![image](https://github.com/user-attachments/assets/0197735e-cfc4-4ca8-b008-a7c44a90f652)
  
 
    
