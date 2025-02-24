@@ -16,7 +16,7 @@ to
 ```
 "url": redis_url(),
 ```
-- Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 61-66
+- Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 91-96
 ```
     # broker_use_ssl={
     #     'ssl_cert_reqs': ssl.CERT_NONE,
