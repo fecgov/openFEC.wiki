@@ -102,7 +102,7 @@ export AWS_PUBLIC_BUCKET="xxxxx"
 export AWS_DEFAULT_REGION="xxxxx"
 export SLACK_HOOK="xxxxx"
 export SQLA_CONN=<space db connection>
-./manage.py runserver
+flask run
 ```
 **Open Terminal #6---cms**
 - Go to fec-cms repo and active Python virtual env
