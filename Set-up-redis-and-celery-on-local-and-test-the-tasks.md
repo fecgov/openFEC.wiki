@@ -7,8 +7,8 @@ App will send message to Slack at end of task.
  
 The task code is in the [tasks folder](https://github.com/fecgov/openFEC/tree/develop/webservices/tasks).  
 
-To test the tasks on local, modify the `webservices/tasks/__init__.py` file temporarily.
-- Disable SSL on local. Change line 81 from 
+To test the tasks on local, modify the `webservices/tasks/celery.py` file temporarily.
+- Disable SSL on local. Change line 37 from 
 ```
 "url": redis_url() + "?ssl=true",
 ```
@@ -16,7 +16,7 @@ to
 ```
 "url": redis_url(),
 ```
-- Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 91-96
+- Comment out the broker_use_ssl and redis_backend_use_ssl variables. line 17-22
 ```
     # broker_use_ssl={
     #     'ssl_cert_reqs': ssl.CERT_NONE,
