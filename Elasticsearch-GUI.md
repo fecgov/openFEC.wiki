@@ -11,3 +11,11 @@ http.cors.allow-headers: X-Requested-With,Content-Type,Content-Length,Authorizat
 ```
 3. Restart elasticsearch 
 4. go to https://app.elasticvue.com/
+
+
+## Connecting Elasticsearch to Dev Environment 
+1. Deploy a proxy app by following these instructions: https://github.com/cloud-gov/aws-elasticsearch-auth-proxy
+2. Login to cloud.gov in terminal and target dev 
+3. run: `./dev cf` to deploy app
+4. create a ssh tunnel: `cf ssh -L 8080:localhost:8080 auth-proxy`
+5. In the elasticvue desktop app connect to dev instance at: `http://127.0.0.1:8080` no authentication is needed 
