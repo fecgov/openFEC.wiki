@@ -20,4 +20,4 @@ http.cors.allow-headers: X-Requested-With,Content-Type,Content-Length,Authorizat
 4. create a ssh tunnel: `cf ssh -L 8080:localhost:8080 auth-proxy`
 5. In the elasticvue desktop app connect to dev instance at: `http://127.0.0.1:8080` no authentication is needed 
 
-Note: Small changes need to be made to the proxy app code, this forked repo contains the needed changes: https://github.com/tmpayton/aws-elasticsearch-auth-proxy
+Note: Small changes need to be made to the proxy app code before deploying, this forked repo contains the needed changes: https://github.com/tmpayton/aws-elasticsearch-auth-proxy
