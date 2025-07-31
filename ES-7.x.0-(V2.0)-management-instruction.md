@@ -3,20 +3,20 @@
 <br />`cf run-task api --command "python cli.py es_display_index_alias" -m 2G --name es_display_index_alias`
 <br /><br />
 2) Create index 'xxxx_index' and two aliases ('xxxx_alias' and 'search_alias')
-<br />ex1: `cf run-task api --command "python cli.py es_create_index rulemaking_index" -m 2G --name es_create_rulemaking_index`
+<br />ex1: `cf run-task api --command "python cli.py es_create_index rm_index" -m 2G --name es_create_rm_index`
 <br /><br />ex2: `cf run-task api --command "python cli.py create_index case_index" -m 2G --name create_index_case`
 <br /><br />ex3: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
 <br /><br />ex4: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
 <br /><br />
 3) Delete an index
 <br /> `cf run-task api --command "python cli.py es_delete_index <index_name>" -m 2G --name es_delete_index`
-<br /><br />ex1: `cf run-task api --command "python cli.py es_delete_index rulemaking_index" -m 2G --name es_delete_rulemaking_index`
+<br /><br />ex1: `cf run-task api --command "python cli.py es_delete_index rm_index" -m 2G --name es_delete_rm_index`
 <br /><br />ex2: `cf run-task api --command "python cli.py delete_index case_index" -m 2G --name delete_index_case`
 <br /><br />ex3: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
 <br /><br />ex4: `cf run-task api --command "python cli.py delete_index arch_mur_index" -m 2G --name delete_index_arch_mur`
 <br /><br />
 4) Display mapping by one index
-<br />ex1: `cf run-task api --command "python cli.py es_display_mapping rulemaking_index" -m 2G --name es_display_mapping_rulemaking`
+<br />ex1: `cf run-task api --command "python cli.py es_display_mapping rm_index" -m 2G --name es_display_mapping_rm
 <br /><br />ex2: `cf run-task api --command "python cli.py display_mapping case_index" -m 2G --name display_mapping_case`
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
 <br /><br />ex4: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
