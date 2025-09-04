@@ -6,17 +6,20 @@
 <br />ex1: `cf run-task api --command "python cli.py create_index case_index" -m 2G --name create_index_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py create_index ao_index" -m 2G --name create_index_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py create_index arch_mur_index" -m 2G --name create_index_arch_mur`
+<br /><br />ex4: `cf run-task api --command "python cli.py create_index rm_index" -m 2G --name create_rm_index`
 <br /><br />
 3) Delete an index
 <br /> `cf run-task api --command "python cli.py delete_index <index_name>" -m 2G --name delete_index`
 <br /><br />ex1: `cf run-task api --command "python cli.py delete_index case_index" -m 2G --name delete_index_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py delete_index ao_index" -m 2G --name delete_index_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py delete_index arch_mur_index" -m 2G --name delete_index_arch_mur`
+<br /><br />ex4: `cf run-task api --command "python cli.py delete_index rm_index" -m 2G --name delete_rm_index`
 <br /><br />
 4) Display mapping by one index
 <br />ex1: `cf run-task api --command "python cli.py display_mapping case_index" -m 2G --name display_mapping_case`
 <br /><br />ex2: `cf run-task api --command "python cli.py display_mapping ao_index" -m 2G --name display_mapping_ao`
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
+<br /><br />ex3: `cf run-task api --command "python cli.py display_mapping rm_index" -m 2G --name display_rm_index_mapping`
 <br /><br />
 ### 2. **Initialize legal data by one index when first time or mapping change**
 1) Initialize case_index legal data with downtime 1.5 - 2 hours
@@ -27,6 +30,9 @@
 <br /><br />
 3) Initialize arch_mur_index legal data with downtime 40 - 50 mins.
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data arch_mur_index" -m 4G --name initialize_legal_data_arch_mur`
+<br /><br />
+4) Initialize rm_index legal data with downtime.
+<br />ex1: `cf run-task api --command "python cli.py initialize_legal_data rm_index" -m 4G --name init_rm_data`
 <br /><br />
 ### 3. **Update mapping and reload legal data by one index when mapping change**
 1) This command only works on ao_index with short downtime < 1 min. 
@@ -42,6 +48,9 @@
 <br /><br />
 3) Reload all arch_mur_index data without downtime
 <br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index arch_mur_index" -m 4G --name reload_all_data_arch_mur
+<br /><br />
+4) Reload all rm_index data without downtime
+<br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index rm_index" -m 4G --name reload_all_data_rm
 <br /><br />
 ### 5. **Reload legal data by one document type without downtime**
 1) Advisory opinions(type=advisory_opinions)
@@ -82,6 +91,12 @@
 <br /><br />b) Reload single archived mur
 <br />ex1: `cf run-task api --command "python cli.py load_archived_murs 400" -m 2G --name upload_one_arch_mur`
 <br /><br />
+8) Rulemaking
+<br />a) Reload all rulemaking data
+<br />`cf run-task api --command "python cli.py load_rulemaking" -m 2G --name load_all_rulemaking`
+<br /><br />b) Reload single rulemaking
+<br />`cf run-task api --command "python cli.py load_rulemaking 2021-01" -m 2G --name upload_one_rulemaking`
+<br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
 ### 6. **Delete individual legal data by index and document type**
@@ -121,6 +136,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_es arch_mur_index murs" -m 2G  --name delete_all_archived_murs`
 <br /><br />b) Delete single archived mur
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_es arch_mur_index murs mur_400" -m 2G --name delete_one_archived_mur`
+<br /><br />
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
