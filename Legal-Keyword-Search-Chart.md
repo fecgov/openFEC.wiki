@@ -14,15 +14,15 @@ xmlns="http://www.w3.org/TR/REC-html40">
 <div style='direction:ltr'>
 
 
-Document type | Text | Name | No | Summary | Documents.text | Documents.description
--- | -- | -- | -- | -- | -- | --
-Statutes | Full text of a   section of a statute | Section subheading | Section number of   a statute | N/A | N/A | N/A
-MUR | N/A | Primary respondent | MUR number | N/A | Full text from all   documents related to a matter under review | Titles of all the   related documents
-ADR | N/A | Primary respondent | ADR number | N/A | Full text from all   documents related to an alternative dispute resolution | Titles of all the   related documents
-AF | N/A | Committee_name | AF number | N/A | Full text from all   documents related to an admin fine case | Titles of all the   related documents
-Archived MUR | N/A | N/A | MUR number | N/A | Full text of the   archived MUR | N/A
-AO | N/A | Requestor | AO number | A short summary of   the advisory opinion subject | Full text from all   documents related to the advisory opinion | Titles of all the   related documents
-
+Document type | Text | Name | No | Summary | Documents.text | Documents.description | Description
+-- | -- | -- | -- | -- | -- | -- | --
+Statutes | Full text of a   section of a statute | Section subheading | Section number of   a statute | N/A | N/A | N/A | N/A | 
+MUR | N/A | Primary respondent | MUR number | N/A | Full text from all   documents related to a matter under review | Titles of all the   related documents | N/A | 
+ADR | N/A | Primary respondent | ADR number | N/A | Full text from all   documents related to an alternative dispute resolution | Titles of all the   related documents | N/A | 
+AF | N/A | Committee_name | AF number | N/A | Full text from all   documents related to an admin fine case | Titles of all the   related documents | N/A | 
+Archived MUR | N/A | N/A | MUR number | N/A | Full text of the   archived MUR | N/A | N/A | 
+AO | N/A | Requestor | AO number | A short summary of   the advisory opinion subject | Full text from all   documents related to the advisory opinion | Titles of all the   related documents | N/A | 
+Rulemaking | N/A | N/A | N/A | N/A | Full text from all documents related to a rulemaking on all levels | N/A | rulemaking description
 
 
 </div>
