@@ -38,13 +38,13 @@
 1) Load case_index legal data
 <br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime case_index" -m 4G --name slow_reload_zero_downtime_case`
 <br /><br />
-2) Initialize ao_index legal data with downtime 15 - 20 mins.
+2) Initialize ao_index legal data
 <br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime ao_index" -m 4G --name slow_reload_zero_downtime_ao`
 <br /><br />
-3) Initialize arch_mur_index legal data with downtime 40 - 50 mins.
+3) Initialize arch_mur_index legal data
 <br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime arch_mur_index" -m 4G --name slow_reload_zero_downtime_arch_mur`
 <br /><br />
-4) Initialize rm_index legal data with downtime.
+4) Initialize rm_index legal data
 <br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime rm_index" -m 4G --name slow_reload_zero_downtime_rm_data`
 <br /><br />
 ### 4. **Update mapping and reload legal data by one index when mapping change**
