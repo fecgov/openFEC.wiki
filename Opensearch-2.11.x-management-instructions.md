@@ -21,7 +21,7 @@
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping arch_mur_index" -m 2G --name display_mapping_arch_mur`
 <br /><br />ex3: `cf run-task api --command "python cli.py display_mapping rm_index" -m 2G --name display_rm_index_mapping`
 <br /><br />
-### 2. **Initialize legal data by one index when first time or mapping change**
+### 2. **Initialize legal data by one index when first time or mapping change (downtime)**
 1) Initialize case_index legal data with downtime 1.5 - 2 hours
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data case_index" -m 4G --name initialize_legal_data_case`
 <br /><br />
@@ -34,12 +34,25 @@
 4) Initialize rm_index legal data with downtime.
 <br />ex1: `cf run-task api --command "python cli.py initialize_legal_data rm_index" -m 4G --name init_rm_data`
 <br /><br />
-### 3. **Update mapping and reload legal data by one index when mapping change**
+### 3. **Load legal data by one index when first time or mapping change (No downtime)**
+1) Load case_index legal data
+<br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime case_index" -m 4G --name slow_reload_zero_downtime_case`
+<br /><br />
+2) Initialize ao_index legal data with downtime 15 - 20 mins.
+<br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime ao_index" -m 4G --name slow_reload_zero_downtime_ao`
+<br /><br />
+3) Initialize arch_mur_index legal data with downtime 40 - 50 mins.
+<br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime arch_mur_index" -m 4G --name slow_reload_zero_downtime_arch_mur`
+<br /><br />
+4) Initialize rm_index legal data with downtime.
+<br />ex1: `cf run-task api --command "python cli.py slow_reload_zero_downtime rm_index" -m 4G --name slow_reload_zero_downtime_rm_data`
+<br /><br />
+### 4. **Update mapping and reload legal data by one index when mapping change**
 1) This command only works on ao_index with short downtime < 1 min. 
 <br />(if on 'dev' and 'stage' spaces, run increase instance command first: `cf scale api -i 2 -m 2G`)
 <br />ex1: `cf run-task api --command "python cli.py update_mapping_and_reload_legal_data ao_index" -m 4G --name update_mapping_reload_data_ao`
 <br /><br />
-### 4. **Reload legal data by one index without downtime**
+### 5. **Reload legal data by one index without downtime**
 1) Reload all case_index data without downtime
 <br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index case_index" -m 4G --name reload_all_data_case
 <br /><br />
@@ -52,7 +65,7 @@
 4) Reload all rm_index data without downtime
 <br />ex1: `cf run-task api --command "python cli.py reload_all_data_by_index rm_index" -m 4G --name reload_all_data_rm
 <br /><br />
-### 5. **Reload legal data by one document type without downtime**
+### 6. **Reload legal data by one document type without downtime**
 1) Advisory opinions(type=advisory_opinions)
 <br />a) Reload all AO data
 <br />`cf run-task api --command "python cli.py load_advisory_opinions" -m 2G --name load_all_advisory_opinions`
@@ -99,7 +112,7 @@
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
-### 6. **Delete individual legal data by index and document type**
+### 7. **Delete individual legal data by index and document type**
 1) Advisory opinions(ao_index, type/DOC_TYPE=advisory_opinions)
 <br />a) Delete all AO data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_opensearch ao_index advisory_opinions" -m 2G  --name delete_all_advisory_opinions`
@@ -140,7 +153,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
-### 7. **Repository management**
+### 8. **Repository management**
 1) Display repository
 <br />`cf run-task api --command "python cli.py display_repositories" -m 2G --name display_repositories`
 <br /><br />
@@ -152,7 +165,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 3) Delete a repository
 <br />ex1: `cf run-task api --command "python cli.py delete_repository repo_name" -m 4G --name delete_repository`
 <br /><br />
-### 8. **Snapshot and restore management**
+### 9. **Snapshot and restore management**
 1) Display snapshot
 <br /> - Display all the snapshots in the repository.
 <br />ex1:`cf run-task api --command "python cli.py display_snapshots case_repo" -m 2G --name display_snapshots_case`
@@ -195,7 +208,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />ex3: `cf run-task api --command "python cli.py restore_opensearch_snapshot_downtime
     arch_mur_repo arch_mur_snapshot_202010272130 arch_mur_index" -m 2G --name restore_opensearch_snapshot_downtime_arch_mur`
 <br /><br />
-### 9. **Access public and private s3 buckets**
+### 10. **Access public and private s3 buckets**
 =======on **dev** space======
 <br />
 1) Public s3 bucket (fec-s3-api): store all legal pdf files
@@ -223,7 +236,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />`aws s3 ls s3://cg-a779d3fe-b4a5-4f36-ac11-704d858e0032/es-backups/` 
 <br /><br />
 
-### 8. **Test endpoints**
+### 11. **Test endpoints**
 =====on **dev** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://fec-dev-api.app.cloud.gov/v1/legal/search/
@@ -312,7 +325,7 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api.open.fec.gov/v1/legal/docs/statutes/9001/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/regulations/1.1/?api_key=DEMO_KEY
 <br /><br />
-### 9. **Pre-load legal docs using headless app**
+### 12. **Pre-load legal docs using headless app**
 1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
 2) Modify `manifest_task_<space>.yml`
 <br />`name: pre-load-legal-doc-kill-12182020`
