@@ -28,8 +28,8 @@ Welcome to the openFEC wiki!
 - [Rotate public API keys using task](https://github.com/fecgov/openFEC/wiki/Rotating-Public-API-Key-Using-Task)
 - [Update environment variables using task](https://github.com/fecgov/openFEC/wiki/Add,-Update,-or-Remove-Environment-Variables-using-Task)
 
-## Elasticsearch service on cloud.gov
-- [Elasticsearch 7.x.0 management instruction](https://github.com/fecgov/openFEC/wiki/ES-7.x.0-(V1.0)-management-instruction)
+## Opensearch service on cloud.gov
+- [Opensearch 3.7.x management instruction](https://github.com/fecgov/openFEC/wiki/Opensearch-3.7.x-management-instructions)
 - [Elasticsearch 7.x.0 service and private s3 bucket setup on 'space'](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-service-and-private-s3-bucket-setup-on-'space')
-- [Elasticsearch 7.x.0 setup and test locally](https://github.com/fecgov/openFEC/wiki/Elasticsearch-7.x.0-setup-and-test-locally)
-- [Elasticsearch GUI](https://github.com/fecgov/openFEC/wiki/Elasticsearch-GUI)
+- [Opensearch 3.7.x setup and test locally](https://github.com/fecgov/openFEC/wiki/Opensearch-3.7.x-setup-and-test-locally)
+- [Elasticsearch GUI](https://github.com/fecgov/openFEC/wiki/ES-GUI-(elasticvue)-instruction)
