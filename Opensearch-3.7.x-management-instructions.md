@@ -90,21 +90,17 @@
 <br /><br />b) Reload single af
 <br />ex: `cf run-task api --command "python cli.py load_admin_fines 3314" -m 2G --name load_single_admin_fines`
 <br /><br />
-5) Regulations (type=regulations)
-<br />a) Reload all regulations data
-<br />`cf run-task api --command "python cli.py load_regulations" -m 2G --name load_all_regulations`
-<br /><br />
-6) Statutes (type=statutes)
+5) Statutes (type=statutes)
 <br />a) Reload all statutes data
 <br />`cf run-task api --command "python cli.py load_statutes" -m 2G --name load_all_statutes`
 <br /><br />
-7) Archived murs(type=murs and mur_type=archived)
+6) Archived murs(type=murs and mur_type=archived)
 <br />a) Reload all archived murs data
 <br />`cf run-task api --command "python cli.py load_archived_murs" -m 2G --name upload_all_arch_mur`
 <br /><br />b) Reload single archived mur
 <br />ex1: `cf run-task api --command "python cli.py load_archived_murs 400" -m 2G --name upload_one_arch_mur`
 <br /><br />
-8) Rulemaking
+7) Rulemaking
 <br />a) Reload all rulemaking data
 <br />`cf run-task api --command "python cli.py load_rulemaking" -m 2G --name load_all_rulemaking`
 <br /><br />b) Reload single rulemaking
@@ -137,22 +133,25 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />b) Delete single af
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_opensearch case_index admin_fines af_35" -m 2G --name delete_single_admin_fines`
 <br /><br />
-5) Regulations (ao_index, type=regulations)
-<br />a) Delete all regulations data
-<br />ex: `cf run-task api --command "python cli.py delete_doctype_from_opensearch ao_index regulations" -m 2G  --name delete_all_regulations`
-<br /><br />
-6) Statutes (ao_index, type=statutes)
+5) Statutes (ao_index, type=statutes)
 <br />No delete statutes feature
 <br /><br />
-7) Archived murs(arch_mur_index, type=murs and mur_type=archived)
+6) Archived murs(arch_mur_index, type=murs and mur_type=archived)
 <br />a) Delete all archived murs data
 <br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_opensearch arch_mur_index murs" -m 2G  --name delete_all_archived_murs`
 <br /><br />b) Delete single archived mur
 <br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_opensearch arch_mur_index murs mur_400" -m 2G --name delete_one_archived_mur`
 <br /><br />
+7) Rule makings(rm_index, type=rulemakings)
+<br />a) Delete all rulemakings data
+<br />ex1: `cf run-task api --command "python cli.py delete_doctype_from_opensearch rm_index rulemakings" -m 2G  --name delete_rm_index`
+<br /><br />b) Delete single rule making
+<br />ex1: `cf run-task api --command "python cli.py delete_single_doctype_from_opensearch rm_index rulemakings 2024-10" -m 2G --name delete_single_rulemaking`
+<br /><br />
 <br /><br />
 Open log terminal `cf logs api |grep "<task_name>"`
 <br /><br />
+
 ### 8. **Repository management**
 1) Display repository
 <br />`cf run-task api --command "python cli.py display_repositories" -m 2G --name display_repositories`
@@ -245,7 +244,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=adrs
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=admin_fines
-<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=regulations
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=statutes
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=archived
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&mur_type=current
@@ -254,7 +252,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=murs
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=action&type=adrs
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=admin_fines
-<br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=regulations
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?q=house&type=statutes
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/search/?type=murs&q=peruse
 <br /><br />2) Endpoint path: `/legal/docs/<doc_type>/<no>`
@@ -265,7 +262,9 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/adrs/008
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/admin_fines/3314
 <br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/statutes/9001/
-<br />https://fec-dev-api.app.cloud.gov/v1/legal/docs/regulations/1.1/
+<br />3) Endpoint path: `rulemaking/search/`
+<br />Show all rulemakings data: https://fec-dev-api.app.cloud.gov/v1/rulemaking/search/
+
 <br /><br />=====on **stage** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://api-stage.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
@@ -274,7 +273,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=adrs&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=admin_fines&api_key=DEMO_KEY
-<br />https://api-stage.open.fec.gov/v1/legal/search/?type=regulations&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=statutes&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&mur_type=archived&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&mur_type=current&api_key=DEMO_KEY
@@ -283,7 +281,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=murs&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?q=action&type=adrs&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=admin_fines&api_key=DEMO_KEY
-<br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=regulations&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?q=house&type=statutes&api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/search/?type=murs&q=peruse&api_key=DEMO_KEY
 <br /><br />2) Endpoint path: `/legal/docs/<doc_type>/<no>`
@@ -294,7 +291,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api-stage.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
 <br />https://api-stage.open.fec.gov/v1/legal/docs/statutes/9001/?api_key=DEMO_KEY
-<br />https://api-stage.open.fec.gov/v1/legal/docs/regulations/1.1/?api_key=DEMO_KEY
+<br />3) Endpoint path: `rulemaking/search/`
+<br />Show all rulemakings data: https://api-stage.open.fec.gov/v1/rulemaking/search/?api_key=DEMO_KEY
 <br /><br />=====on **prod** space====
 <br />1) Endpoint path: `/legal/search/`
 <br />Show all legal data: https://api.open.fec.gov/v1/legal/search/?api_key=DEMO_KEY
@@ -303,7 +301,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api.open.fec.gov/v1/legal/search/?type=murs&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=adrs&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=admin_fines&api_key=DEMO_KEY
-<br />https://api.open.fec.gov/v1/legal/search/?type=regulations&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=statutes&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=murs&mur_type=archived&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=murs&mur_type=current&api_key=DEMO_KEY
@@ -312,7 +309,6 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api.open.fec.gov/v1/legal/search/?q=house&type=murs&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?q=action&type=adrs&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?q=house&type=admin_fines&api_key=DEMO_KEY
-<br />https://api.open.fec.gov/v1/legal/search/?q=house&type=regulations&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?q=house&type=statutes&api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/search/?type=murs&q=peruse&api_key=DEMO_KEY
 <br /><br />2) Endpoint path: `/legal/docs/<doc_type>/<no>`
@@ -323,7 +319,8 @@ Open log terminal `cf logs api |grep "<task_name>"`
 <br />https://api.open.fec.gov/v1/legal/docs/adrs/008/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/admin_fines/3314/?api_key=DEMO_KEY
 <br />https://api.open.fec.gov/v1/legal/docs/statutes/9001/?api_key=DEMO_KEY
-<br />https://api.open.fec.gov/v1/legal/docs/regulations/1.1/?api_key=DEMO_KEY
+<br />3) Endpoint path: `rulemaking/search/`
+<br />Show all rulemakings data: https://api.open.fec.gov/v1/rulemaking/search/?api_key=DEMO_KEY
 <br /><br />
 ### 12. **Pre-load legal docs using headless app**
 1) Make a copy `manifest_task_<space>.yml.template` to `manifest_task_<space>.yml`
