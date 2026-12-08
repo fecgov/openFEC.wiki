@@ -31,4 +31,4 @@ Welcome to the openFEC wiki!
 ## Opensearch service on cloud.gov
 - [Opensearch 3.7.x management instruction](https://github.com/fecgov/openFEC/wiki/Opensearch-3.7.x-management-instructions)
 - [Opensearch 3.7.x setup and test locally](https://github.com/fecgov/openFEC/wiki/Opensearch-3.7.x-setup-and-test-locally)
-- [ElasticVue GUI](https://github.com/fecgov/openFEC/wiki/ES-GUI-(elasticvue)-instruction)
+- [ElasticVue GUI](https://github.com/fecgov/openFEC/wiki/Opensearch-GUI-(elasticvue)-instruction)
